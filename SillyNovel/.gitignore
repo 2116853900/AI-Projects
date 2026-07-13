@@ -1,0 +1,64 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules
+
+# Build outputs
+dist
+dist-electron
+dist-ssr
+release
+release2
+
+# Runtime / user data
+*.db
+config.json
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Audit / test results (contain sensitive project data)
+scripts/
+audit-results-stage*.json
+audit-results-final.json
+linkages.config.json
+
+# Architecture index (auto-generated)
+architecture-summary.json
+
+# UI golden standards (test fixtures)
+UI/*.json
+
+# Misc
+*.local
+stderr.log
+stdout.log
+repack-native.log
+repack2-log.txt
+test-error-report*.zip
