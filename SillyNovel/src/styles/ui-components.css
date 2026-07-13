@@ -1,0 +1,204 @@
+/* SillyNovel 共享 UI 组件 CSS 类库 */
+/* 基于 tokens.css 设计 token，供全局共享使用（非 scoped） */
+
+/* ============================================================
+ * 按钮类
+ * ========================================================== */
+
+/* 主按钮 — 品牌色背景 */
+.ui-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacer-4);
+  padding: var(--spacer-4) var(--spacer-12);
+  background: var(--bg-brand);
+  color: var(--text-onbrand);
+  border: none;
+  border-radius: var(--radius-6);
+  font-size: var(--body-md-font-size);
+  font-weight: var(--body-md-strong-font-weight, 500);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out),
+              background var(--duration-fast) var(--ease-out);
+}
+
+.ui-btn-primary:hover {
+  background: var(--bg-brand-hover);
+  transform: translateY(var(--button-hover-lift));
+}
+
+.ui-btn-primary:active {
+  transform: translateY(0);
+}
+
+.ui-btn-primary:disabled {
+  background: var(--bg-brand-disabled);
+  color: var(--text-onbrand);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 幽灵按钮 — 透明背景带边框 */
+.ui-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacer-4);
+  padding: var(--spacer-4) var(--spacer-12);
+  background: transparent;
+  color: var(--text-default);
+  border: 1px solid var(--border-neutral-l2);
+  border-radius: var(--radius-6);
+  font-size: var(--body-md-font-size);
+  font-weight: var(--body-md-strong-font-weight, 500);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out),
+              background var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+
+.ui-btn-ghost:hover {
+  background: var(--bg-overlay-l1);
+  border-color: var(--border-neutral-l3);
+  transform: translateY(var(--button-hover-lift));
+}
+
+.ui-btn-ghost:active {
+  transform: translateY(0);
+}
+
+.ui-btn-ghost:disabled {
+  color: var(--text-disabled);
+  border-color: var(--border-neutral-l1);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 危险按钮 — 错误色背景 */
+.ui-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacer-4);
+  padding: var(--spacer-4) var(--spacer-12);
+  background: var(--status-error-default);
+  color: var(--text-onaccent);
+  border: none;
+  border-radius: var(--radius-6);
+  font-size: var(--body-md-font-size);
+  font-weight: var(--body-md-strong-font-weight, 500);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out),
+              background var(--duration-fast) var(--ease-out);
+}
+
+.ui-btn-danger:hover {
+  background: var(--status-error-hover);
+  transform: translateY(var(--button-hover-lift));
+}
+
+.ui-btn-danger:active {
+  transform: translateY(0);
+}
+
+.ui-btn-danger:disabled {
+  background: var(--status-error-surface-l1);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ui-btn-primary:focus-visible,
+.ui-btn-ghost:focus-visible,
+.ui-btn-danger:focus-visible {
+  outline: 2px solid var(--border-brand);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+ * 表单元素类
+ * ========================================================== */
+
+.ui-input,
+.ui-textarea,
+.ui-select {
+  width: 100%;
+  padding: var(--spacer-4) var(--spacer-8);
+  background: var(--bg-base-default);
+  color: var(--text-default);
+  border: 1px solid var(--border-neutral-l2);
+  border-radius: var(--radius-4);
+  font-size: var(--body-md-font-size);
+  font-family: var(--font-family-default);
+  transition: border-color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.ui-input:focus,
+.ui-textarea:focus,
+.ui-select:focus {
+  outline: none;
+  border-color: var(--border-brand);
+  box-shadow: var(--input-focus-shadow);
+}
+
+.ui-input:disabled,
+.ui-textarea:disabled,
+.ui-select:disabled {
+  color: var(--text-disabled);
+  border-color: var(--border-neutral-l1);
+  cursor: not-allowed;
+}
+
+/* 多行文本框 — 允许垂直缩放 */
+.ui-textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: var(--body-md-line-height, 1.5);
+}
+
+/* 下拉选择框 — 隐藏原生箭头并注入自定义箭头 */
+.ui-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'><path d='M3 4.5L6 7.5L9 4.5' stroke='%239599A6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right var(--spacer-8) center;
+  padding-right: var(--spacer-24);
+}
+
+.ui-select:disabled {
+  cursor: not-allowed;
+}
+
+/* ============================================================
+ * 空状态类
+ * ========================================================== */
+
+.ui-empty-state {
+  padding: var(--spacer-12) var(--spacer-16);
+  color: var(--text-tertiary);
+  font-size: var(--body-sm-font-size);
+  text-align: center;
+}
+
+/* ============================================================
+ * 加载状态文本类
+ * ========================================================== */
+
+.ui-loading-text {
+  padding: var(--spacer-8) var(--spacer-12);
+  color: var(--text-secondary);
+  font-size: var(--body-sm-font-size);
+  text-align: center;
+}
+
+/* ============================================================
+ * 全局动画关键帧
+ * ========================================================== */
+
+/* 闪烁动画 — 供 AI 光标、生成光标等共享使用（非 scoped 全局定义） */
+@keyframes blink {
+  50% { opacity: 0; }
+}

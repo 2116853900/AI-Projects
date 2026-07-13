@@ -1,0 +1,20 @@
+{
+  "extract_target_dir": "E:/解压测试",
+  "failed_dir": "E:/出现问题",
+  "sort_mode": "mtime",
+  "parallel_count": 4,
+  "log_mask_passwords": true,
+  "log_save_enabled": true,
+  "auto_shutdown": "none",
+  "auto_clear_completed": false,
+  "window_geometry": "",
+  "window_state": "",
+  "last_extract_dir": "",
+  "theme_mode": "dark",
+  "queue_auto_restore": true,
+  "shutdown_countdown": 60,
+  "splitter_sizes": [
+    980,
+    420
+  ]
+}

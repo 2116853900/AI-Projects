@@ -1,0 +1,16 @@
+- [x] `StyleRole` 接口新增 `structuralStyleJson` 和 `authorFingerprintJson` 字段
+- [x] `StyleCard` 接口新增 `structuralStyle` 和 `authorFingerprint` 字段，类型定义完整（8+4 字段，中文键）
+- [x] 数据库迁移文件新增 `structural_style_json` 和 `author_fingerprint_json` 两列
+- [x] 风格卡 INSERT/UPDATE/SELECT SQL 包含新列
+- [x] StyleCard ↔ StyleRow 转换函数正确序列化/反序列化新字段
+- [x] 旧风格卡（新字段为 NULL）加载时 `structuralStyle`/`authorFingerprint` 为 undefined，不报错
+- [x] ContextWeaver 新增 `buildAuthorFingerprintSection` 和 `buildStructuralStyleSection` 函数
+- [x] ContextWeaver system 消息注入顺序为：作者思想指纹 → 结构性子风格 → 技术性风格指纹
+- [x] 任一层为空时跳过注入，不产生空消息
+- [x] 风格分析 Prompt 要求 LLM 输出三层完整 JSON
+- [x] 风格分析解析逻辑将三层 JSON 正确写入风格卡
+- [x] 风格实验室编辑面板新增"结构性子风格"折叠区，含 8 字段子字段输入
+- [x] 风格实验室编辑面板新增"作者思想指纹"折叠区，含 4 字段子字段输入
+- [x] 编辑面板修改后防抖保存到 DB
+- [x] `npm run build` 零类型错误
+- [x] `npm run repack` 打包验证通过

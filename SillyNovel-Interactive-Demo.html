@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SillyNovel - AI 驱动的小说创作桌面应用 | 交互式演示</title>
+<style>
+/* ===== Design Tokens (from tokens.css) ===== */
+:root {
+  --bg-base-default: #1A1B1D;
+  --bg-base-secondary: #222427;
+  --bg-base-tertiary: #2A2D31;
+  --bg-overlay-l1: rgba(224, 226, 242, 0.04);
+  --bg-overlay-l2: rgba(224, 226, 242, 0.06);
+  --bg-overlay-l3: rgba(224, 226, 242, 0.08);
+  --bg-overlay-l4: rgba(224, 226, 242, 0.12);
+  --bg-menu: #202123;
+  --bg-brand: #B83B3B;
+  --bg-brand-hover: #C94A4A;
+  --bg-brand-popup: rgba(184, 59, 59, 0.12);
+  --text-default: #D1D3DB;
+  --text-secondary: #9599A6;
+  --text-tertiary: #666B75;
+  --text-onbrand: #FFFFFF;
+  --text-brand: #B83B3B;
+  --text-brand-hover: #C94A4A;
+  --icon-secondary: #9599A6;
+  --icon-brand: #B83B3B;
+  --border-neutral-l1: rgba(224, 226, 242, 0.1);
+  --border-neutral-l2: rgba(224, 226, 242, 0.16);
+  --border-neutral-l3: rgba(224, 226, 242, 0.2);
+  --border-brand: #B83B3B;
+  --status-primary-default: #387BFF;
+  --status-success-default: #33C192;
+  --status-alert-default: #D29D00;
+  --status-error-default: #F65A5A;
+  --accent-coral: #FF9392;
+  --accent-amber: #DCB364;
+  --accent-lime: #8ACB3A;
+  --accent-teal: #2DD288;
+  --accent-cyan: #04CBE5;
+  --accent-blue: #7BB8FF;
+  --accent-violet: #BFA5FF;
+  --accent-magenta: #EC93FF;
+  --font-family-default: "SF Pro Text", system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-family-heading: "SF Pro", system-ui, -apple-system, sans-serif;
+  --font-family-mono: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  --font-family-serif: "Georgia", "Noto Serif SC", serif;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-full: 9999px;
+  --spacer-4: 4px;
+  --spacer-6: 6px;
+  --spacer-8: 8px;
+  --spacer-12: 12px;
+  --spacer-16: 16px;
+  --spacer-20: 20px;
+  --spacer-24: 24px;
+  --spacer-32: 32px;
+  --spacer-40: 40px;
+  --spacer-48: 48px;
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 0.15s;
+  --duration-normal: 0.25s;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-base-default);
+  color: var(--text-default);
+  font-family: var(--font-family-default);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-base-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border-neutral-l2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-neutral-l3); }
+
+button { cursor: pointer; border: none; background: none; color: inherit; font-family: inherit; }
+
+/* ===== Top Banner ===== */
+.top-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 48px;
+  background: linear-gradient(135deg, rgba(184,59,59,0.15), rgba(184,59,59,0.05));
+  border-bottom: 1px solid var(--border-brand);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacer-24);
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+}
+
+.banner-left { display: flex; align-items: center; gap: var(--spacer-12); }
+.banner-logo {
+  width: 28px; height: 28px;
+  background: var(--bg-brand);
+  border-radius: var(--radius-6);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: var(--text-onbrand); font-size: 14px;
+}
+.banner-title { font-size: 15px; font-weight: 600; color: var(--text-default); }
+.banner-badge {
+  font-size: 11px; padding: 2px 8px;
+  background: var(--bg-brand-popup); color: var(--text-brand);
+  border-radius: var(--radius-full); font-weight: 500;
+}
+.banner-right { display: flex; gap: var(--spacer-8); align-items: center; }
+.banner-meta { font-size: 12px; color: var(--text-secondary); }
+
+/* ===== Layout ===== */
+.page-wrap { padding-top: 48px; }
+
+/* ===== Hero Section ===== */
+.hero {
+  padding: var(--spacer-48) var(--spacer-24);
+  text-align: center;
+  border-bottom: 1px solid var(--border-neutral-l1);
+  background: radial-gradient(ellipse at center top, rgba(184,59,59,0.08), transparent 60%);
+}
+
+.hero h1 {
+  font-size: 36px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--text-default), var(--text-brand));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--spacer-12);
+}
+
+.hero p { font-size: 16px; color: var(--text-secondary); max-width: 720px; margin: 0 auto var(--spacer-24); }
+
+.hero-stats {
+  display: flex; justify-content: center; gap: var(--spacer-32);
+  flex-wrap: wrap;
+}
+
+.hero-stat { text-align: center; }
+.hero-stat-num { font-size: 28px; font-weight: 700; color: var(--text-brand); }
+.hero-stat-label { font-size: 12px; color: var(--text-tertiary); margin-top: var(--spacer-4); }
+
+/* ===== Section ===== */
+.section { padding: var(--spacer-40) var(--spacer-24); max-width: 1280px; margin: 0 auto; }
+.section-title {
+  font-size: 24px; font-weight: 600; margin-bottom: var(--spacer-8);
+  display: flex; align-items: center; gap: var(--spacer-12);
+}
+.section-title::before {
+  content: ''; width: 4px; height: 24px;
+  background: var(--bg-brand); border-radius: 2px;
+}
+.section-desc { color: var(--text-secondary); font-size: 14px; margin-bottom: var(--spacer-24); }
+
+/* ===== App Mock ===== */
+.app-mock {
+  background: var(--bg-base-default);
+  border: 1px solid var(--border-neutral-l1);
+  border-radius: var(--radius-10);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  height: 640px;
+}
+
+/* AppRail */
+.mock-rail {
+  background: var(--bg-base-secondary);
+  border-right: 1px solid var(--border-neutral-l1);
+  display: flex; flex-direction: column; align-items: center;
+  padding: var(--spacer-12) 0;
+}
+
+.mock-rail-item {
+  width: 40px; height: 40px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: var(--radius-6);
+  color: var(--icon-secondary);
+  margin-bottom: var(--spacer-4);
+  transition: all var(--duration-fast) var(--ease-out);
+  position: relative;
+  font-size: 9px; gap: 2px;
+}
+
+.mock-rail-item:hover { background: var(--bg-overlay-l2); color: var(--text-default); }
+.mock-rail-item.active { background: var(--bg-brand-popup); color: var(--text-brand); }
+.mock-rail-item.active::before {
+  content: ''; position: absolute; left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 2px; height: 20px; background: var(--bg-brand);
+  border-radius: 0 2px 2px 0;
+}
+.mock-rail-item svg { width: 18px; height: 18px; }
+.mock-rail-spacer { flex: 1; }
+
+/* App Content */
+.mock-content { display: flex; flex-direction: column; overflow: hidden; }
+
+.mock-toolbar {
+  height: 40px;
+  background: var(--bg-base-secondary);
+  border-bottom: 1px solid var(--border-neutral-l1);
+  display: flex; align-items: center; padding: 0 var(--spacer-16);
+  gap: var(--spacer-8);
+  font-size: 13px; color: var(--text-secondary);
+}
+
+.mock-view { flex: 1; overflow-y: auto; padding: var(--spacer-20); }
+.mock-view::-webkit-scrollbar { width: 6px; }
+
+/* ===== View Panels ===== */
+.view-panel { display: none; animation: fadeIn 0.3s var(--ease-out); }
+.view-panel.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Writer View */
+.writer-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr 240px;
+  gap: var(--spacer-12);
+  height: 100%;
+}
+
+.writer-chapter-tree {
+  background: var(--bg-base-secondary);
+  border-radius: var(--radius-8);
+  padding: var(--spacer-12);
+  overflow-y: auto;
+}
+
+.tree-item {
+  padding: var(--spacer-6) var(--spacer-8);
+  border-radius: var(--radius-4);
+  font-size: 12px; color: var(--text-secondary);
+  cursor: pointer; transition: all var(--duration-fast) var(--ease-out);
+  display: flex; align-items: center; gap: var(--spacer-6);
+}
+.tree-item:hover { background: var(--bg-overlay-l2); color: var(--text-default); }
+.tree-item.active { background: var(--bg-brand-popup); color: var(--text-brand); }
+.tree-item.indent { padding-left: var(--spacer-20); }
+.tree-item svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.writer-editor {
+  background: var(--bg-base-secondary);
+  border-radius: var(--radius-8);
+  padding: var(--spacer-20);
+  overflow-y: auto;
+}
+
+.editor-tabs {
+  display: flex; gap: var(--spacer-4); margin-bottom: var(--spacer-16);
+  border-bottom: 1px solid var(--border-neutral-l1);
+  padding-bottom: var(--spacer-8);
+}
+
+.editor-tab {
+  padding: var(--spacer-4) var(--spacer-12);
+  font-size: 12px; border-radius: var(--radius-4) var(--radius-4) 0 0;
+  color: var(--text-secondary); cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+.editor-tab.active { color: var(--text-brand); border-bottom-color: var(--bg-brand); }
+
+.editor-content { font-family: var(--font-family-serif); font-size: 15px; line-height: 1.9; color: var(--text-default); }
+.editor-content h2 { font-size: 20px; margin: var(--spacer-16) 0 var(--spacer-8); color: var(--text-default); }
+.editor-content p { margin-bottom: var(--spacer-12); text-indent: 2em; }
+.editor-content .cursor-blink {
+  display: inline-block; width: 2px; height: 18px;
+  background: var(--bg-brand); vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.editor-toolbar {
+  display: flex; gap: var(--spacer-8); margin-top: var(--spacer-16);
+  padding-top: var(--spacer-12); border-top: 1px solid var(--border-neutral-l1);
+}
+
+.editor-btn {
+  padding: var(--spacer-6) var(--spacer-12);
+  font-size: 12px; border-radius: var(--radius-6);
+  background: var(--bg-overlay-l2); color: var(--text-default);
+  transition: all var(--duration-fast) var(--ease-out);
+  display: flex; align-items: center; gap: var(--spacer-6);
+}
+.editor-btn:hover { background: var(--bg-brand); color: var(--text-onbrand); transform: translateY(-1px); }
+.editor-btn.primary { background: var(--bg-brand); color: var(--text-onbrand); }
+.editor-btn.primary:hover { background: var(--bg-brand-hover); }
+.editor-btn svg { width: 14px; height: 14px; }
+
+.writer-context {
+  background: var(--bg-base-secondary);
+  border-radius: var(--radius-8);
+  padding: var(--spacer-12);
+  overflow-y: auto;
+}
+
+.context-section { margin-bottom: var(--spacer-16); }
+.context-label {
+  font-size: 11px; font-weight: 600; color: var(--text-tertiary);
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: var(--spacer-6);
+}
+
+.context-card {
+  background: var(--bg-overlay-l1);
+  border-radius: var(--radius-6);
+  padding: var(--spacer-8) var(--spacer-12);
+  margin-bottom: var(--spacer-6);
+  border-left: 3px solid var(--border-neutral-l3);
+  font-size: 12px;
+}
+.context-card.character { border-left-color: var(--accent-blue); }
+.context-card.worldbook { border-left-color: var(--accent-teal); }
+.context-card.style { border-left-color: var(--accent-violet); }
+.context-card-title { font-weight: 600; color: var(--text-default); margin-bottom: var(--spacer-2); }
+.context-card-desc { color: var(--text-secondary); font-size: 11px; }
+
+/* Character View */
+.char-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--spacer-12);
+}
+
+.char-card {
+  background: var(--bg-base-secondary);
+  border-radius: var(--radius-8);
+  padding: var(--spacer-16);
+  transition: all var(--duration-normal) var(--ease-out);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.char-card:hover { border-color: var(--border-brand); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+
+.char-avatar {
+  width: 48px; height: 48px; border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 600; margin-bottom: var(--spacer-12);
+}
+.char-avatar.protagonist { background: var(--bg-brand); color: var(--text-onbrand); }
+.char-avatar.supporting { background: var(--accent-blue); color: var(--bg-base-default); }
+.char-avatar.antagonist { background: var(--status-error-default); color: var(--text-onbrand); }
+
+.char-name { font-size: 14px; font-weight: 600; margin-bottom: var(--spacer-4); }
+.char-role { font-size: 11px; color: var(--text-tertiary); margin-bottom: var(--spacer-8); }
+.char-tags { display: flex; flex-wrap: wrap; gap: var(--spacer-4); }
+.char-tag {
+  font-size: 10px; padding: 2px 6px;
+  background: var(--bg-overlay-l2); border-radius: var(--radius-full);
+  color: var(--text-secondary);
+}
+
+/* Worldbook View */
+.wb-entries { display: flex; flex-direction: column; gap: var(--spacer-8); }
+
+.wb-entry {
+  background: var(--bg-base-secondary);
+  border-radius: var(--radius-8);
+  padding: var(--spacer-12) var(--spacer-16);
+  border-left: 3px solid var(--accent-teal);
+  cursor: pointer; transition: all var(--duration-fast) var(--ease-out);
+}
+.wb-entry:hover { background: var(--bg-base-tertiary); }
+.wb-entry.p0 { border-left-color: var(--bg-brand); }
+.wb-entry.p1 { border-left-color: var(--accent-amber); }
+.wb-entry.p2 { border-left-color: var(--accent-cyan); }
+
+.wb-entry-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacer-6); }
+.wb-entry-title { font-size: 13px; font-weight: 600; }
+.wb-entry-priority {
+  font-size: 10px; padding: 1px 6px; border-radius: var(--radius-full);
+  font-weight: 600;
+}
+.wb-entry-priority.p0 { background: var(--bg-brand-popup); color: var(--text-brand); }
+.wb-entry-priority.p1 { background: rgba(220,179,100,0.15); color: var(--accent-amber); }
+.wb-entry-priority.p2 { background: rgba(4,203,229,0.15); color: var(--accent-cyan); }
+
+.wb-entry-keywords { display: flex; flex-wrap: wrap; gap: var(--spacer-4); margin-top: var(--spacer-6); }
+.wb-keyword {
+  font-size: 10px; padding: 2px 8px;
+  background: var(--bg-overlay-l2); border-radius: var(--radius-full);
+  color: var(--text-secondary);
+}
+
+/* Style Lab View */
+.style-layers { display: flex; flex-direction: column; gap: var(--spacer-12); }
+
+.style-layer {
+  background: var(--bg-base-secondary);
+  border-radius: var(--radius-8);
+  padding: var(--spacer-16);
+  border-left: 4px solid var(--border-neutral-l3);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+.style-layer:hover { transform: translateX(4px); }
+.style-layer.l1 { border-left-color: var(--bg-brand); }
+.style-layer.l2 { border-left-color: var(--accent-violet); }
+.style-layer.l3 { border-left-color: var(--accent-teal); }
+.style-layer.l4 { border-left-color: var(--accent-amber); }
+
+.style-layer-header { display: flex; align-items: center; gap: var(--spacer-12); margin-bottom: var(--spacer-12); }
+.style-layer-badge {
+  width: 28px; height: 28px; border-radius: var(--radius-6);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px;
+}
+.style-layer.l1 .style-layer-badge { background: var(--bg-brand); color: var(--text-onbrand); }
+.style-layer.l2 .style-layer-badge { background: var(--accent-violet); color: var(--bg-base-default); }
+.style-layer.l3 .style-layer-badge { background: var(--accent-teal); color: var(--bg-base-default); }
+.style-layer.l4 .style-layer-badge { background: var(--accent-amber); color: var(--bg-base-default); }
+
+.style-layer-title { font-size: 14px; font-weight: 600; }
+.style-layer-subtitle { font-size: 11px; color: var(--text-tertiary); }
+
+.style-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--spacer-8); }
+.style-field {
+  background: var(--bg-overlay-l1);
+  padding: var(--spacer-8) var(--spacer-12);
+  border-radius: var(--radius-6);
+}
+.style-field-label { font-size: 10px; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: var(--spacer-2); }
+.style-field-value { font-size: 12px; color: var(--text-default); }
+
+/* Theater View */
+.theater-chat {
+  display: flex; flex-direction: column; gap: var(--spacer-16);
+  max-height: 480px; overflow-y: auto; padding: var(--spacer-12);
+}
+
+.chat-message {
+  display: flex; gap: var(--spacer-12);
+  animation: fadeIn 0.4s var(--ease-out);
+}
+.chat-avatar {
+  width: 36px; height: 36px; border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600; flex-shrink: 0;
+}
+.chat-avatar.user { background: var(--status-primary-default); color: var(--text-onbrand); }
+.chat-avatar.character { background: var(--bg-brand); color: var(--text-onbrand); }
+.chat-avatar.god { background: var(--accent-violet); color: var(--bg-base-default); }
+
+.chat-bubble {
+  background: var(--bg-overlay-l2);
+  padding: var(--spacer-12) var(--spacer-16);
+  border-radius: var(--radius-8);
+  font-size: 13px; line-height: 1.7;
+  max-width: 80%;
+}
+.chat-bubble .chat-name { font-weight: 600; font-size: 12px; margin-bottom: var(--spacer-4); color: var(--text-brand); }
+.chat-bubble.character { background: var(--bg-brand-popup); }
+
+.theater-input {
+  display: flex; gap: var(--spacer-8); padding: var(--spacer-12);
+  background: var(--bg-base-secondary); border-radius: var(--radius-8);
+  margin-top: var(--spacer-12);
+}
+.theater-input input {
+  flex: 1; background: var(--bg-overlay-l2); border: 1px solid var(--border-neutral-l1);
+  border-radius: var(--radius-6); padding: var(--spacer-8) var(--spacer-12);
+  color: var(--text-default); font-size: 13px;
+}
+.theater-input input:focus { outline: none; border-color: var(--border-brand); }
+.theater-input button {
+  padding: var(--spacer-8) var(--spacer-16);
+  background: var(--bg-brand); color: var(--text-onbrand);
+  border-radius: var(--radius-6); font-size: 13px; font-weight: 500;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+.theater-input button:hover { background: var(--bg-brand-hover); }
+
+/* Settings View */
+.settings-list { display: flex; flex-direction: column; gap: var(--spacer-8); }
+.settings-group {
+  background: var(--bg-base-secondary);
+  border-radius: var(--radius-8);
+  padding: var(--spacer-16);
+}
+.settings-group-title { font-size: 13px; font-weight: 600; margin-bottom: var(--spacer-12); color: var(--text-default); }
+.settings-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: var(--spacer-8) 0;
+  border-bottom: 1px solid var(--border-neutral-l1);
+  font-size: 12px;
+}
+.settings-row:last-child { border-bottom: none; }
+.settings-label { color: var(--text-secondary); }
+.settings-value { color: var(--text-default); font-weight: 500; font-family: var(--font-family-mono); }
+.settings-value.brand { color: var(--text-brand); }
+
+/* ===== Feature Cards ===== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacer-16);
+}
+
+.feature-card {
+  background: var(--bg-base-secondary);
+  border-radius: var(--radius-10);
+  padding: var(--spacer-24);
+  border: 1px solid var(--border-neutral-l1);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+.feature-card:hover { border-color: var(--border-brand); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+
+.feature-icon {
+  width: 40px; height: 40px; border-radius: var(--radius-8);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--spacer-12);
+  background: var(--bg-brand-popup); color: var(--text-brand);
+}
+.feature-icon svg { width: 20px; height: 20px; }
+.feature-title { font-size: 15px; font-weight: 600; margin-bottom: var(--spacer-6); }
+.feature-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+/* ===== Architecture Diagram ===== */
+.arch-diagram {
+  background: var(--bg-base-secondary);
+  border-radius: var(--radius-10);
+  padding: var(--spacer-32);
+  border: 1px solid var(--border-neutral-l1);
+}
+
+.arch-layer {
+  display: flex; align-items: center; gap: var(--spacer-16);
+  padding: var(--spacer-16);
+  border-radius: var(--radius-8);
+  margin-bottom: var(--spacer-8);
+  position: relative;
+}
+.arch-layer.render { background: rgba(56,123,255,0.08); border-left: 4px solid var(--status-primary-default); }
+.arch-layer.main { background: rgba(184,59,59,0.08); border-left: 4px solid var(--bg-brand); }
+.arch-layer.worker { background: rgba(51,193,146,0.08); border-left: 4px solid var(--status-success-default); }
+.arch-layer.db { background: rgba(220,179,100,0.08); border-left: 4px solid var(--accent-amber); }
+
+.arch-layer-label {
+  font-size: 12px; font-weight: 600; min-width: 100px;
+}
+.arch-layer-content { flex: 1; display: flex; flex-wrap: wrap; gap: var(--spacer-8); }
+.arch-module {
+  background: var(--bg-overlay-l3);
+  padding: var(--spacer-6) var(--spacer-12);
+  border-radius: var(--radius-6);
+  font-size: 12px; font-family: var(--font-family-mono);
+}
+
+.arch-arrow {
+  text-align: center; color: var(--text-tertiary);
+  font-size: 18px; margin: var(--spacer-4) 0;
+}
+
+/* ===== Arbitration Framework ===== */
+.arbitration-box {
+  background: var(--bg-base-secondary);
+  border-radius: var(--radius-10);
+  padding: var(--spacer-24);
+  border: 1px solid var(--border-neutral-l1);
+}
+
+.priority-level {
+  display: flex; align-items: flex-start; gap: var(--spacer-16);
+  padding: var(--spacer-16);
+  border-radius: var(--radius-8);
+  margin-bottom: var(--spacer-8);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+.priority-level:hover { transform: translateX(4px); }
+
+.priority-level.p1 { background: rgba(246,90,90,0.08); border-left: 4px solid var(--status-error-default); }
+.priority-level.p2 { background: rgba(184,59,59,0.08); border-left: 4px solid var(--bg-brand); }
+.priority-level.p3 { background: rgba(191,165,255,0.08); border-left: 4px solid var(--accent-violet); }
+.priority-level.p4 { background: rgba(149,153,166,0.08); border-left: 4px solid var(--text-secondary); }
+
+.priority-badge {
+  width: 32px; height: 32px; border-radius: var(--radius-6);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; flex-shrink: 0;
+}
+.priority-level.p1 .priority-badge { background: var(--status-error-default); color: var(--text-onbrand); }
+.priority-level.p2 .priority-badge { background: var(--bg-brand); color: var(--text-onbrand); }
+.priority-level.p3 .priority-badge { background: var(--accent-violet); color: var(--bg-base-default); }
+.priority-level.p4 .priority-badge { background: var(--text-secondary); color: var(--text-onbrand); }
+
+.priority-content { flex: 1; }
+.priority-title { font-size: 14px; font-weight: 600; margin-bottom: var(--spacer-4); }
+.priority-desc { font-size: 12px; color: var(--text-secondary); }
+
+/* ===== AiPolisher Demo ===== */
+.polish-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacer-16);
+}
+
+.polish-panel {
+  background: var(--bg-base-secondary);
+  border-radius: var(--radius-8);
+  padding: var(--spacer-20);
+  border: 1px solid var(--border-neutral-l1);
+}
+
+.polish-panel-label {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.5px; margin-bottom: var(--spacer-12);
+  display: flex; align-items: center; gap: var(--spacer-6);
+}
+.polish-panel.before .polish-panel-label { color: var(--status-error-default); }
+.polish-panel.after .polish-panel-label { color: var(--status-success-default); }
+
+.polish-text {
+  font-family: var(--font-family-serif);
+  font-size: 14px; line-height: 1.9; color: var(--text-default);
+}
+.polish-text .ai-pattern { background: rgba(246,90,90,0.15); border-radius: 2px; padding: 0 2px; }
+.polish-text .improved { background: rgba(51,193,146,0.15); border-radius: 2px; padding: 0 2px; }
+
+.polish-strategies {
+  display: flex; gap: var(--spacer-8); margin-top: var(--spacer-24);
+  flex-wrap: wrap;
+}
+.polish-strategy {
+  background: var(--bg-base-secondary);
+  border: 1px solid var(--border-neutral-l1);
+  border-radius: var(--radius-8);
+  padding: var(--spacer-12) var(--spacer-16);
+  font-size: 12px;
+  flex: 1; min-width: 200px;
+}
+.polish-strategy-title { font-weight: 600; color: var(--text-brand); margin-bottom: var(--spacer-4); }
+.polish-strategy-desc { color: var(--text-secondary); font-size: 11px; }
+
+/* ===== Design System ===== */
+.token-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--spacer-12);
+}
+
+.token-card {
+  background: var(--bg-base-secondary);
+  border-radius: var(--radius-8);
+  padding: var(--spacer-12);
+  display: flex; align-items: center; gap: var(--spacer-12);
+}
+
+.token-swatch {
+  width: 36px; height: 36px; border-radius: var(--radius-6);
+  border: 1px solid var(--border-neutral-l2); flex-shrink: 0;
+}
+
+.token-info { font-size: 11px; }
+.token-name { color: var(--text-default); font-weight: 500; }
+.token-value { color: var(--text-tertiary); font-family: var(--font-family-mono); }
+
+/* ===== Tech Stack ===== */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--spacer-8);
+}
+
+.tech-item {
+  background: var(--bg-base-secondary);
+  border-radius: var(--radius-8);
+  padding: var(--spacer-12);
+  text-align: center;
+  border: 1px solid var(--border-neutral-l1);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+.tech-item:hover { border-color: var(--border-brand); transform: translateY(-2px); }
+.tech-name { font-size: 13px; font-weight: 600; margin-bottom: var(--spacer-2); }
+.tech-version { font-size: 11px; color: var(--text-tertiary); font-family: var(--font-family-mono); }
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center; padding: var(--spacer-32) var(--spacer-24);
+  border-top: 1px solid var(--border-neutral-l1);
+  color: var(--text-tertiary); font-size: 12px;
+}
+
+/* ===== Interactive Elements ===== */
+.clickable { cursor: pointer; }
+
+.demo-continue-btn {
+  display: inline-flex; align-items: center; gap: var(--spacer-6);
+  padding: var(--spacer-8) var(--spacer-16);
+  background: var(--bg-brand); color: var(--text-onbrand);
+  border-radius: var(--radius-6); font-size: 13px; font-weight: 500;
+  transition: all var(--duration-fast) var(--ease-out);
+  margin-top: var(--spacer-12);
+}
+.demo-continue-btn:hover { background: var(--bg-brand-hover); transform: translateY(-1px); }
+
+.ai-level-selector {
+  display: flex; gap: var(--spacer-4); margin: var(--spacer-12) 0;
+}
+.ai-level-btn {
+  padding: var(--spacer-6) var(--spacer-12);
+  font-size: 12px; border-radius: var(--radius-6);
+  background: var(--bg-overlay-l2); color: var(--text-secondary);
+  transition: all var(--duration-fast) var(--ease-out);
+  border: 1px solid transparent;
+}
+.ai-level-btn:hover { color: var(--text-default); }
+.ai-level-btn.active { background: var(--bg-brand-popup); color: var(--text-brand); border-color: var(--border-brand); }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .app-mock { grid-template-columns: 48px 1fr; height: 480px; }
+  .writer-grid { grid-template-columns: 1fr; }
+  .writer-chapter-tree, .writer-context { display: none; }
+  .polish-demo { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 24px; }
+  .section { padding: var(--spacer-24) var(--spacer-16); }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Banner -->
+<div class="top-banner">
+  <div class="banner-left">
+    <div class="banner-logo">S</div>
+    <span class="banner-title">SillyNovel</span>
+    <span class="banner-badge">v0.1.0</span>
+  </div>
+  <div class="banner-right">
+    <span class="banner-meta">AI 驱动的小说创作桌面应用</span>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+<!-- Hero -->
+<section class="hero">
+  <h1>SillyNovel</h1>
+  <p>AI 驱动的小说创作桌面应用 —— "创作者工作站"。基于 Electron + Vue 3 构建，融合四层风格指纹体系、ContextWeaver 消息编织器、AiPolisher 去 AI 后处理，为创作者提供专业级智能写作体验。</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">6</div><div class="hero-stat-label">核心视图</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">风格指纹层级</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">400+</div><div class="hero-stat-label">设计 Token</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">世界书注入级</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">AI 任务类型</div></div>
+  </div>
+</section>
+
+<!-- App Mock -->
+<section class="section">
+  <div class="section-title">应用界面演示</div>
+  <div class="section-desc">点击左侧导航栏切换视图，体验 SillyNovel 六大核心功能模块</div>
+
+  <div class="app-mock">
+    <!-- AppRail -->
+    <div class="mock-rail">
+      <div class="mock-rail-item active" data-view="writer" title="写作编辑器">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+        <span>写作</span>
+      </div>
+      <div class="mock-rail-item" data-view="characters" title="角色工坊">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>角色</span>
+      </div>
+      <div class="mock-rail-item" data-view="worldbook" title="世界书房">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>世界书</span>
+      </div>
+      <div class="mock-rail-item" data-view="style-lab" title="风格实验室">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        <span>风格</span>
+      </div>
+      <div class="mock-rail-item" data-view="theater" title="交互剧场">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1"/><path d="M2 2l8 18"/><path d="M6 12l4-2"/><path d="M7.5 7.5 11 10"/></svg>
+        <span>剧场</span>
+      </div>
+      <div class="mock-rail-spacer"></div>
+      <div class="mock-rail-item" data-view="settings" title="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>设置</span>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="mock-content">
+      <div class="mock-toolbar">
+        <span id="toolbar-title">写作编辑器</span>
+      </div>
+      <div class="mock-view">
+
+        <!-- Writer View -->
+        <div class="view-panel active" id="view-writer">
+          <div class="writer-grid">
+            <div class="writer-chapter-tree">
+              <div class="tree-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> 第一卷</div>
+              <div class="tree-item indent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 第一章</div>
+              <div class="tree-item indent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> 第二章</div>
+              <div class="tree-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> 第二卷</div>
+            </div>
+            <div class="writer-editor">
+              <div class="editor-tabs">
+                <div class="editor-tab active">第一章 · 暗夜来客</div>
+                <div class="editor-tab">第二章</div>
+              </div>
+              <div class="editor-content">
+                <h2>第一章 · 暗夜来客</h2>
+                <p>雨声在窗外碎成一片。林秋站在公寓七楼的阳台边，看着楼下被路灯染成橘色的积水。她已经在这里站了二十分钟，手里的咖啡早已凉透。</p>
+                <p>手机屏幕亮了一下，又暗了下去。是那条没有署名的消息——"1207号宇宙的单程递归已经启动，你还有三小时。"<span class="cursor-blink"></span></p>
+              </div>
+              <div class="editor-toolbar">
+                <button class="editor-btn primary" onclick="demoContinue()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  续写
+                </button>
+                <button class="editor-btn">仿写</button>
+                <button class="editor-btn">询问角色</button>
+                <button class="editor-btn">世界书</button>
+              </div>
+            </div>
+            <div class="writer-context">
+              <div class="context-section">
+                <div class="context-label">已注入角色</div>
+                <div class="context-card character">
+                  <div class="context-card-title">林秋</div>
+                  <div class="context-card-desc">主角 · 28岁 · 物理学家</div>
+                </div>
+              </div>
+              <div class="context-section">
+                <div class="context-label">已命中世界书</div>
+                <div class="context-card worldbook">
+                  <div class="context-card-title">1207号宇宙</div>
+                  <div class="context-card-desc">P2 关键词触发</div>
+                </div>
+                <div class="context-card worldbook">
+                  <div class="context-card-title">单程递归</div>
+                  <div class="context-card-desc">P2 关键词触发</div>
+                </div>
+              </div>
+              <div class="context-section">
+                <div class="context-label">当前风格</div>
+                <div class="context-card style">
+                  <div class="context-card-title">科幻悬疑风</div>
+                  <div class="context-card-desc">L1-L4 四层指纹已加载</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Characters View -->
+        <div class="view-panel" id="view-characters">
+          <div class="char-grid">
+            <div class="char-card">
+              <div class="char-avatar protagonist">林</div>
+              <div class="char-name">林秋</div>
+              <div class="char-role">主角 · 物理学家</div>
+              <div class="char-tags"><span class="char-tag">28岁</span><span class="char-tag">冷静</span><span class="char-tag">执念</span></div>
+            </div>
+            <div class="char-card">
+              <div class="char-avatar supporting">罗</div>
+              <div class="char-name">罗罗</div>
+              <div class="char-role">配角 · 信使</div>
+              <div class="char-tags"><span class="char-tag">神秘</span><span class="char-tag">谨慎</span></div>
+            </div>
+            <div class="char-card">
+              <div class="char-avatar supporting">许</div>
+              <div class="char-name">许雪萍</div>
+              <div class="char-role">配角 · 研究员</div>
+              <div class="char-tags"><span class="char-tag">理性</span><span class="char-tag">忠诚</span></div>
+            </div>
+            <div class="char-card">
+              <div class="char-avatar antagonist">沉</div>
+              <div class="char-name">沉兵</div>
+              <div class="char-role">反派 · 观察者</div>
+              <div class="char-tags"><span class="char-tag">冷酷</span><span class="char-tag">高维</span></div>
+            </div>
+          </div>
+          <div style="margin-top: 16px; padding: 12px; background: var(--bg-overlay-l1); border-radius: 6px; font-size: 12px; color: var(--text-secondary);">
+            <strong style="color: var(--text-brand);">深度分析</strong> —— 每个角色卡包含 14 个深度字段：核心人格、隐藏人格、外貌、对话风格、场景切片、矛盾点、秘密、称呼方式等，由独立 Worker 进程通过 LLM 蒸馏提取。
+          </div>
+        </div>
+
+        <!-- Worldbook View -->
+        <div class="view-panel" id="view-worldbook">
+          <div class="wb-entries">
+            <div class="wb-entry p0">
+              <div class="wb-entry-header">
+                <div class="wb-entry-title">世界宪法</div>
+                <div class="wb-entry-priority p0">P0 宪法</div>
+              </div>
+              <div style="font-size: 12px; color: var(--text-secondary);">本宇宙的基本法则：所有递归都是单程的，时间不可逆。观察者维度高于被观察维度。</div>
+            </div>
+            <div class="wb-entry p1">
+              <div class="wb-entry-header">
+                <div class="wb-entry-title">1207号宇宙</div>
+                <div class="wb-entry-priority p1">P1 场景</div>
+              </div>
+              <div style="font-size: 12px; color: var(--text-secondary);">一个物理法则与主宇宙镜像对称的平行空间，光速略低，引力常数略有偏差。</div>
+              <div class="wb-entry-keywords">
+                <span class="wb-keyword">平行宇宙</span><span class="wb-keyword">镜像</span><span class="wb-keyword">物理法则</span>
+              </div>
+            </div>
+            <div class="wb-entry p2">
+              <div class="wb-entry-header">
+                <div class="wb-entry-title">单程递归</div>
+                <div class="wb-entry-priority p2">P2 关键词</div>
+              </div>
+              <div style="font-size: 12px; color: var(--text-secondary);">一种不可逆的时间维度操作，启动后无法中止，操作者将被锁定在目标时间线。</div>
+              <div class="wb-entry-keywords">
+                <span class="wb-keyword">递归</span><span class="wb-keyword">时间</span><span class="wb-keyword">不可逆</span>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 16px; padding: 12px; background: var(--bg-overlay-l1); border-radius: 6px; font-size: 12px; color: var(--text-secondary);">
+            <strong style="color: var(--text-brand);">三级注入</strong> —— P0 宪法层（全局常驻）→ P1 场景标签层（场景匹配时注入）→ P2 关键词层（关键词命中时注入），由 ContextWeaver 按优先级自动编织。
+          </div>
+        </div>
+
+        <!-- Style Lab View -->
+        <div class="view-panel" id="view-style-lab">
+          <div class="style-layers">
+            <div class="style-layer l1">
+              <div class="style-layer-header">
+                <div class="style-layer-badge">L1</div>
+                <div><div class="style-layer-title">叙事约束指纹</div><div class="style-layer-subtitle">NarrativeConstraint · 5 字段</div></div>
+              </div>
+              <div class="style-fields">
+                <div class="style-field"><div class="style-field-label">描写精度边界</div><div class="style-field-value">物理细节≤3层</div></div>
+                <div class="style-field"><div class="style-field-label">情感呈现禁区</div><div class="style-field-value">禁直抒胸臆</div></div>
+                <div class="style-field"><div class="style-field-label">信息释放节制</div><div class="style-field-value">每段≤1个新设定</div></div>
+                <div class="style-field"><div class="style-field-label">对话沉默规则</div><div class="style-field-value">关键处留白</div></div>
+                <div class="style-field"><div class="style-field-label">高潮收束克制</div><div class="style-field-value">情绪不爆发</div></div>
+              </div>
+            </div>
+            <div class="style-layer l2">
+              <div class="style-layer-header">
+                <div class="style-layer-badge">L2</div>
+                <div><div class="style-layer-title">技术性风格指纹</div><div class="style-layer-subtitle">StyleFingerprint · 9 字段</div></div>
+              </div>
+              <div class="style-fields">
+                <div class="style-field"><div class="style-field-label">句式节奏</div><div class="style-field-value">短-长-短交替</div></div>
+                <div class="style-field"><div class="style-field-label">结尾法则</div><div class="style-field-value">悬念收束</div></div>
+                <div class="style-field"><div class="style-field-label">对话风格</div><div class="style-field-value">省略主语</div></div>
+                <div class="style-field"><div class="style-field-label">留白法则</div><div class="style-field-value">场景切换处</div></div>
+                <div class="style-field"><div class="style-field-label">叙事温度</div><div class="style-field-value">5 / 10</div></div>
+                <div class="style-field"><div class="style-field-label">技术模式</div><div class="style-field-value">关闭</div></div>
+                <div class="style-field"><div class="style-field-label">情感共鸣</div><div class="style-field-value">孤独感</div></div>
+                <div class="style-field"><div class="style-field-label">附加约束</div><div class="style-field-value">—</div></div>
+              </div>
+            </div>
+            <div class="style-layer l3">
+              <div class="style-layer-header">
+                <div class="style-layer-badge">L3</div>
+                <div><div class="style-layer-title">结构性子风格</div><div class="style-layer-subtitle">StructuralStyle · 8 子对象</div></div>
+              </div>
+              <div class="style-fields">
+                <div class="style-field"><div class="style-field-label">段落模式</div><div class="style-field-value">3句一段</div></div>
+                <div class="style-field"><div class="style-field-label">场景切换</div><div class="style-field-value">空行+符号</div></div>
+                <div class="style-field"><div class="style-field-label">视角处理</div><div class="style-field-value">有限第三人称</div></div>
+                <div class="style-field"><div class="style-field-label">时间处理</div><div class="style-field-value">线性+闪回</div></div>
+              </div>
+            </div>
+            <div class="style-layer l4">
+              <div class="style-layer-header">
+                <div class="style-layer-badge">L4</div>
+                <div><div class="style-layer-title">作者思想指纹</div><div class="style-layer-subtitle">AuthorFingerprint · 4 子对象</div></div>
+              </div>
+              <div class="style-fields">
+                <div class="style-field"><div class="style-field-label">哲学倾向</div><div class="style-field-value">存在主义</div></div>
+                <div class="style-field"><div class="style-field-label">理念传递</div><div class="style-field-value">自由意志</div></div>
+                <div class="style-field"><div class="style-field-label">审美偏好</div><div class="style-field-value">极简冷峻</div></div>
+                <div class="style-field"><div class="style-field-label">隐喻系统</div><div class="style-field-value">镜子/递归</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Theater View -->
+        <div class="view-panel" id="view-theater">
+          <div class="theater-chat" id="theater-chat">
+            <div class="chat-message">
+              <div class="chat-avatar user">你</div>
+              <div class="chat-bubble"><div class="chat-name">你</div>林秋，你为什么决定启动单程递归？你知道这意味着什么。</div>
+            </div>
+            <div class="chat-message">
+              <div class="chat-avatar character">林</div>
+              <div class="chat-bubble character"><div class="chat-name">林秋</div>因为我已经看过那个未来的 147 种版本。每一种里，他都死了。<br><br>如果递归能让我回到他做出选择之前的三小时……那这三小时就是全部。</div>
+            </div>
+            <div class="chat-message">
+              <div class="chat-avatar user">你</div>
+              <div class="chat-bubble"><div class="chat-name">你</div>但你自己回不来。</div>
+            </div>
+            <div class="chat-message">
+              <div class="chat-avatar character">林</div>
+              <div class="chat-bubble character"><div class="chat-name">林秋</div>我知道。<br><br>……这就够了。</div>
+            </div>
+          </div>
+          <div class="theater-input">
+            <input type="text" placeholder="向角色提问…" id="theater-input-field">
+            <button onclick="sendTheaterMessage()">发送</button>
+          </div>
+          <div style="margin-top: 12px; font-size: 11px; color: var(--text-tertiary);">
+            交互剧场支持两种模式：<strong style="color: var(--text-brand);">询问模式</strong>（与角色对话）与 <strong style="color: var(--accent-violet);">上帝模式</strong>（以造物主身份干预剧情）
+          </div>
+        </div>
+
+        <!-- Settings View -->
+        <div class="view-panel" id="view-settings">
+          <div class="settings-list">
+            <div class="settings-group">
+              <div class="settings-group-title">API 配置</div>
+              <div class="settings-row"><div class="settings-label">提供商</div><div class="settings-value">OpenAI 兼容</div></div>
+              <div class="settings-row"><div class="settings-label">端点</div><div class="settings-value">https://api.deepseek.com/v1</div></div>
+              <div class="settings-row"><div class="settings-label">模型</div><div class="settings-value brand">deepseek-v4-flash</div></div>
+              <div class="settings-row"><div class="settings-label">最大 Token</div><div class="settings-value">32000</div></div>
+            </div>
+            <div class="settings-group">
+              <div class="settings-group-title">AI 处理强度</div>
+              <div class="settings-row"><div class="settings-label">去 AI 等级 (aiLevel)</div><div class="settings-value brand">medium</div></div>
+              <div class="settings-row"><div class="settings-label">人味强度 (humanityLevel)</div><div class="settings-value">0.65</div></div>
+              <div class="settings-row"><div class="settings-label">并发上限</div><div class="settings-value">3</div></div>
+            </div>
+            <div class="settings-group">
+              <div class="settings-group-title">数据存储</div>
+              <div class="settings-row"><div class="settings-label">文档资源库</div><div class="settings-value">~/Documents/SillyNovel</div></div>
+              <div class="settings-row"><div class="settings-label">日志输出</div><div class="settings-value">~/AppData/Logs</div></div>
+              <div class="settings-row"><div class="settings-label">软删除回收站</div><div class="settings-value">已启用</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Core Features -->
+<section class="section">
+  <div class="section-title">核心功能</div>
+  <div class="section-desc">SillyNovel 围绕小说创作全流程设计的六大能力体系</div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
+      <div class="feature-title">智能续写与仿写</div>
+      <div class="feature-desc">四种 AI 任务：续写、仿写、分支、剧场。基于光标上下文智能感知，Ctrl+Enter 快捷续写，流式 SSE 实时输出。</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="feature-title">角色深度蒸馏</div>
+      <div class="feature-desc">独立 Worker 进程通过 LLM 从原文提取 14 个深度字段，包含核心人格、隐藏人格、对话风格、场景切片、矛盾点等。</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+      <div class="feature-title">世界书三级注入</div>
+      <div class="feature-desc">P0 宪法层（全局常驻）、P1 场景标签层（场景匹配注入）、P2 关键词层（命中触发），由 ContextWeaver 自动编织。</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/></svg></div>
+      <div class="feature-title">四层风格指纹</div>
+      <div class="feature-desc">L1 叙事约束(5字段) → L2 技术指纹(9字段) → L3 结构子风格(8子对象) → L4 作者指纹(4子对象)，共 26 个风格维度。</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1"/><path d="M2 2l8 18"/></svg></div>
+      <div class="feature-title">交互剧场</div>
+      <div class="feature-desc">询问模式与角色深度对话，上帝模式以造物主身份干预剧情发展，支持多角色同时在场，自动维护人物关系一致性。</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+      <div class="feature-title">AiPolisher 去 AI 后处理</div>
+      <div class="feature-desc">四档强度(off/light/medium/heavy)，三大策略：稀释连接词、拆分长句、移除模板开头。剧场对话不改写，保留原文。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ContextWeaver Arbitration Framework -->
+<section class="section">
+  <div class="section-title">ContextWeaver 裁决框架</div>
+  <div class="section-desc">消息编织器采用四层优先级裁决，确保指令冲突时遵循明确的优先顺序</div>
+  <div class="arbitration-box">
+    <div class="priority-level p1">
+      <div class="priority-badge">P1</div>
+      <div class="priority-content">
+        <div class="priority-title">安全与边界</div>
+        <div class="priority-desc">最高优先级。内容安全红线、合规边界、用户明确设定的禁区规则。任何下层指令与此冲突时，以此为准。</div>
+      </div>
+    </div>
+    <div class="priority-level p2">
+      <div class="priority-badge">P2</div>
+      <div class="priority-content">
+        <div class="priority-title">角色与世界</div>
+        <div class="priority-desc">角色卡设定（人格/外貌/对话风格/秘密）、世界书三级注入（P0宪法/P1场景/P2关键词）、人物关系网络。</div>
+      </div>
+    </div>
+    <div class="priority-level p3">
+      <div class="priority-badge">P3</div>
+      <div class="priority-content">
+        <div class="priority-title">风格与技法</div>
+        <div class="priority-desc">四层风格指纹（L1叙事约束/L2技术指纹/L3结构子风格/L4作者指纹）、风格角色描述、去AI指令(L1)。</div>
+      </div>
+    </div>
+    <div class="priority-level p4">
+      <div class="priority-badge">P4</div>
+      <div class="priority-content">
+        <div class="priority-title">默认生成</div>
+        <div class="priority-desc">最低优先级。LLM 默认生成行为、用户当前输入文本、历史对话上下文（最近 10 轮，超 32000 Token 截断）。</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top: 16px; padding: 16px; background: var(--bg-base-secondary); border-radius: 8px; font-size: 12px; color: var(--text-secondary);">
+    <strong style="color: var(--text-brand);">注入条件</strong> —— 当风格卡有叙事约束/技术指纹、角色卡激活、世界书条目命中、或自定义系统前缀存在时，裁决框架在具体指令之前注入。消息顺序：系统消息（全局指令→L1去AI→风格角色→自定义前缀→裁决框架）→ 用户消息（场景→世界书→P2关系→裁决提示→用户输入）→ 历史（独立消息）。
+  </div>
+</section>
+
+<!-- AiPolisher Demo -->
+<section class="section">
+  <div class="section-title">AiPolisher 去 AI 后处理</div>
+  <div class="section-desc">L3 后处理在流式输出完成后、返回渲染进程前执行（仅 medium/heavy 档触发）</div>
+
+  <div class="ai-level-selector" id="ai-level-selector">
+    <button class="ai-level-btn" data-level="off">off 关闭</button>
+    <button class="ai-level-btn" data-level="light">light 轻度</button>
+    <button class="ai-level-btn active" data-level="medium">medium 中度</button>
+    <button class="ai-level-btn" data-level="heavy">heavy 重度</button>
+  </div>
+
+  <div class="polish-demo">
+    <div class="polish-panel before">
+      <div class="polish-panel-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+        AI 原始输出
+      </div>
+      <div class="polish-text" id="polish-before">
+        <span class="ai-pattern">然而</span>，林秋站在阳台上，<span class="ai-pattern">她的内心充满了复杂的情感</span>。<span class="ai-pattern">值得注意的是</span>，雨水顺着玻璃滑落，<span class="ai-pattern">仿佛在诉说着什么</span>。<span class="ai-pattern">与此同时</span>，她紧握着手机，屏幕上的消息让她陷入沉思。<span class="ai-pattern">总的来说</span>，这个夜晚注定不平凡。
+      </div>
+    </div>
+    <div class="polish-panel after">
+      <div class="polish-panel-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+        AiPolisher 处理后
+      </div>
+      <div class="polish-text" id="polish-after">
+        林秋站在阳台上。<span class="improved">雨水顺着玻璃滑落。</span>她紧握着手机，屏幕上的消息让她陷入沉思。<span class="improved">这个夜晚注定不平凡。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="polish-strategies">
+    <div class="polish-strategy">
+      <div class="polish-strategy-title">策略一 · 稀释连接词</div>
+      <div class="polish-strategy-desc">移除"然而/值得注意的是/与此同时/总的来说"等 AI 模板连接词，让行文更自然。</div>
+    </div>
+    <div class="polish-strategy">
+      <div class="polish-strategy-title">策略二 · 拆分长句</div>
+      <div class="polish-strategy-desc">将过长的复合句拆分为短句，恢复中文小说短-长-短交替的节奏感。</div>
+    </div>
+    <div class="polish-strategy">
+      <div class="polish-strategy-title">策略三 · 移除模板开头</div>
+      <div class="polish-strategy-desc">清除"她的内心充满了复杂的情感"等抽象概括，改为具体行为描写。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Architecture -->
+<section class="section">
+  <div class="section-title">技术架构</div>
+  <div class="section-desc">Electron 三进程架构，所有 LLM 请求由主进程代理，渲染进程禁止直接网络访问</div>
+  <div class="arch-diagram">
+    <div class="arch-layer render">
+      <div class="arch-layer-label">渲染进程</div>
+      <div class="arch-layer-content">
+        <div class="arch-module">Vue 3 + Pinia</div>
+        <div class="arch-module">NaiveUI</div>
+        <div class="arch-module">Milkdown 编辑器</div>
+        <div class="arch-module">vue-router</div>
+        <div class="arch-module">6 大视图</div>
+      </div>
+    </div>
+    <div class="arch-arrow">↕ IPC (preload.ts)</div>
+    <div class="arch-layer main">
+      <div class="arch-layer-label">主进程</div>
+      <div class="arch-layer-content">
+        <div class="arch-module">ContextWeaver</div>
+        <div class="arch-module">AiPolisher</div>
+        <div class="arch-module">LLM 调用层</div>
+        <div class="arch-module">IPC Handler</div>
+        <div class="arch-module">better-sqlite3</div>
+        <div class="arch-module">electron-store</div>
+      </div>
+    </div>
+    <div class="arch-arrow">↕ Worker 通信</div>
+    <div class="arch-layer worker">
+      <div class="arch-layer-label">Worker 进程</div>
+      <div class="arch-layer-content">
+        <div class="arch-module">distill-worker</div>
+        <div class="arch-module">角色蒸馏</div>
+        <div class="arch-module">世界观提取</div>
+        <div class="arch-module">风格指纹提取</div>
+      </div>
+    </div>
+    <div class="arch-arrow">↕ 数据持久化</div>
+    <div class="arch-layer db">
+      <div class="arch-layer-label">数据层</div>
+      <div class="arch-layer-content">
+        <div class="arch-module">SQLite (10 张表)</div>
+        <div class="arch-module">10 个迁移脚本</div>
+        <div class="arch-module">软删除机制</div>
+        <div class="arch-module">JSON 字段存储</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Design System -->
+<section class="section">
+  <div class="section-title">设计系统</div>
+  <div class="section-desc">Carmine Red 品牌色 + 暖灰深色主题，400+ 设计 Token 驱动的像素级还原</div>
+  <div class="token-grid">
+    <div class="token-card"><div class="token-swatch" style="background: #B83B3B"></div><div class="token-info"><div class="token-name">品牌色</div><div class="token-value">#B83B3B</div></div></div>
+    <div class="token-card"><div class="token-swatch" style="background: #1A1B1D"></div><div class="token-info"><div class="token-name">背景基色</div><div class="token-value">#1A1B1D</div></div></div>
+    <div class="token-card"><div class="token-swatch" style="background: #222427"></div><div class="token-info"><div class="token-name">背景次级</div><div class="token-value">#222427</div></div></div>
+    <div class="token-card"><div class="token-swatch" style="background: #D1D3DB"></div><div class="token-info"><div class="token-name">默认文字</div><div class="token-value">#D1D3DB</div></div></div>
+    <div class="token-card"><div class="token-swatch" style="background: #9599A6"></div><div class="token-info"><div class="token-name">次级文字</div><div class="token-value">#9599A6</div></div></div>
+    <div class="token-card"><div class="token-swatch" style="background: #387BFF"></div><div class="token-info"><div class="token-name">状态-主要</div><div class="token-value">#387BFF</div></div></div>
+    <div class="token-card"><div class="token-swatch" style="background: #33C192"></div><div class="token-info"><div class="token-name">状态-成功</div><div class="token-value">#33C192</div></div></div>
+    <div class="token-card"><div class="token-swatch" style="background: #F65A5A"></div><div class="token-info"><div class="token-name">状态-错误</div><div class="token-value">#F65A5A</div></div></div>
+    <div class="token-card"><div class="token-swatch" style="background: #DCB364"></div><div class="token-info"><div class="token-name">强调-琥珀</div><div class="token-value">#DCB364</div></div></div>
+    <div class="token-card"><div class="token-swatch" style="background: #BFA5FF"></div><div class="token-info"><div class="token-name">强调-紫罗兰</div><div class="token-value">#BFA5FF</div></div></div>
+    <div class="token-card"><div class="token-swatch" style="background: #2DD288"></div><div class="token-info"><div class="token-name">强调-青绿</div><div class="token-value">#2DD288</div></div></div>
+    <div class="token-card"><div class="token-swatch" style="background: #04CBE5"></div><div class="token-info"><div class="token-name">强调-青色</div><div class="token-value">#04CBE5</div></div></div>
+  </div>
+</section>
+
+<!-- Tech Stack -->
+<section class="section">
+  <div class="section-title">技术栈</div>
+  <div class="section-desc">现代化 Electron 桌面应用技术选型</div>
+  <div class="tech-grid">
+    <div class="tech-item"><div class="tech-name">Electron</div><div class="tech-version">^31.7.7</div></div>
+    <div class="tech-item"><div class="tech-name">Vue 3</div><div class="tech-version">^3.5.13</div></div>
+    <div class="tech-item"><div class="tech-name">Pinia</div><div class="tech-version">^3.0.4</div></div>
+    <div class="tech-item"><div class="tech-name">NaiveUI</div><div class="tech-version">^2.40.1</div></div>
+    <div class="tech-item"><div class="tech-name">Milkdown</div><div class="tech-version">^7.21.2</div></div>
+    <div class="tech-item"><div class="tech-name">better-sqlite3</div><div class="tech-version">^12.11.1</div></div>
+    <div class="tech-item"><div class="tech-name">vue-router</div><div class="tech-version">^4.5.0</div></div>
+    <div class="tech-item"><div class="tech-name">gpt-tokenizer</div><div class="tech-version">^2.9.0</div></div>
+    <div class="tech-item"><div class="tech-name">electron-store</div><div class="tech-version">^10.1.0</div></div>
+    <div class="tech-item"><div class="tech-name">TypeScript</div><div class="tech-version">~5.7.2</div></div>
+    <div class="tech-item"><div class="tech-name">Vite</div><div class="tech-version">^6.0.5</div></div>
+    <div class="tech-item"><div class="tech-name">vitest</div><div class="tech-version">^4.1.10</div></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+  <p>SillyNovel v0.1.0 — AI 驱动的小说创作桌面应用</p>
+  <p style="margin-top: 4px;">Electron 31 · Vue 3.5 · Pinia 3 · NaiveUI 2.40 · better-sqlite3 12 · Milkdown 7</p>
+  <p style="margin-top: 8px; color: var(--text-brand);">本页面为比赛展示用的交互式 HTML 演示，完整功能请运行桌面应用</p>
+</div>
+
+</div>
+
+<script>
+// ===== View Switching =====
+const railItems = document.querySelectorAll('.mock-rail-item[data-view]');
+const viewPanels = document.querySelectorAll('.view-panel');
+const toolbarTitle = document.getElementById('toolbar-title');
+const viewTitles = {
+  writer: '写作编辑器',
+  characters: '角色工坊',
+  worldbook: '世界书房',
+  'style-lab': '风格实验室',
+  theater: '交互剧场',
+  settings: '设置'
+};
+
+railItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const view = item.dataset.view;
+    railItems.forEach(r => r.classList.remove('active'));
+    item.classList.add('active');
+    viewPanels.forEach(p => p.classList.remove('active'));
+    const panel = document.getElementById('view-' + view);
+    if (panel) panel.classList.add('active');
+    toolbarTitle.textContent = viewTitles[view] || view;
+  });
+});
+
+// ===== Demo Continue Writing =====
+function demoContinue() {
+  const editor = document.querySelector('.editor-content');
+  const existing = editor.innerHTML;
+  const newText = '<p>三小时。她深吸一口气，将凉透的咖啡倒进水槽。镜子里的人影比三个月前瘦了一圈，眼窝深陷，但目光反而比任何时候都清明。</p><p>她知道，1207号宇宙的那个自己，正在做同样的决定。</p>';
+  editor.innerHTML = existing.replace('<span class="cursor-blink"></span>', '') + newText + '<span class="cursor-blink"></span>';
+}
+
+// ===== AI Level Selector =====
+const levelBtns = document.querySelectorAll('.ai-level-btn');
+levelBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    levelBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const level = btn.dataset.level;
+    const afterPanel = document.getElementById('polish-after');
+    const beforePanel = document.getElementById('polish-before');
+
+    if (level === 'off') {
+      afterPanel.innerHTML = beforePanel.innerHTML.replace(/<span class="ai-pattern">/g, '<span style="background:rgba(246,90,90,0.15);border-radius:2px;padding:0 2px;">').replace(/<\/span>/g, '</span>');
+    } else if (level === 'light') {
+      afterPanel.innerHTML = '林秋站在阳台上，<span class="improved">她的内心翻涌着说不清的情绪</span>。雨水顺着玻璃滑落。她紧握着手机，屏幕上的消息让她陷入沉思。这个夜晚注定不平凡。';
+    } else if (level === 'medium') {
+      afterPanel.innerHTML = '林秋站在阳台上。<span class="improved">雨水顺着玻璃滑落。</span>她紧握着手机，屏幕上的消息让她陷入沉思。<span class="improved">这个夜晚注定不平凡。</span>';
+    } else if (level === 'heavy') {
+      afterPanel.innerHTML = '<span class="improved">林秋站在阳台上。</span><span class="improved">雨水顺着玻璃滑落。</span><span class="improved">她紧握着手机。</span><span class="improved">这个夜晚注定不平凡。</span>';
+    }
+  });
+});
+
+// ===== Theater Chat =====
+const theaterResponses = [
+  { name: '林秋', text: '有些选择不需要理由。当你看过足够多的未来，你会发现，唯一的路就在脚下。' },
+  { name: '林秋', text: '……你不会理解的。除非你也曾站在那个阳台边，数过 147 种失去他的方式。' },
+  { name: '林秋', text: '时间不是一条河。它是一面镜子。而我即将打破它。' },
+];
+
+let responseIndex = 0;
+
+function sendTheaterMessage() {
+  const input = document.getElementById('theater-input-field');
+  const chat = document.getElementById('theater-chat');
+  const text = input.value.trim();
+  if (!text) return;
+
+  // Add user message
+  const userMsg = document.createElement('div');
+  userMsg.className = 'chat-message';
+  userMsg.innerHTML = '<div class="chat-avatar user">你</div><div class="chat-bubble"><div class="chat-name">你</div>' + text + '</div>';
+  chat.appendChild(userMsg);
+
+  input.value = '';
+  chat.scrollTop = chat.scrollHeight;
+
+  // Simulate character response
+  setTimeout(() => {
+    const response = theaterResponses[responseIndex % theaterResponses.length];
+    responseIndex++;
+    const charMsg = document.createElement('div');
+    charMsg.className = 'chat-message';
+    charMsg.innerHTML = '<div class="chat-avatar character">林</div><div class="chat-bubble character"><div class="chat-name">' + response.name + '</div>' + response.text + '</div>';
+    chat.appendChild(charMsg);
+    chat.scrollTop = chat.scrollHeight;
+  }, 800);
+}
+
+// Enter key in theater input
+document.getElementById('theater-input-field').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') sendTheaterMessage();
+});
+
+// ===== Tree item click =====
+document.querySelectorAll('.tree-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.tree-item').forEach(t => t.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+// ===== Character card click =====
+document.querySelectorAll('.char-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.char-card').forEach(c => c.style.borderColor = 'transparent');
+    card.style.borderColor = 'var(--border-brand)';
+  });
+});
+</script>
+
+</body>
+</html>

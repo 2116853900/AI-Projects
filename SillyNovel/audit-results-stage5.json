@@ -1,0 +1,66 @@
+[
+  {
+    "id": "S-01",
+    "result": "失败",
+    "actualBehavior": "store 层正常（style.styleCards 有 6 张卡，含预置与用户卡），但 UI 层失败：.style-list-wrapper 不存在（wrapperExists=false），UI 渲染 0 个 .style-card（uiCardCount=0），搜索框/新建/导入按钮全部缺失。StyleLabView 已挂载（mainBodyExists=true, fingerprintSectionExists=true, controlsWrapperExists=true），但 StyleListWrapper 子组件因 setup 抛错未渲染。根因：NaiveProvider.vue 缺少 NMessageProvider，StyleListWrapper 调用 useMessage() 抛 \"[naive/use-message]: No outer <n-message-provider /> founded.\"",
+    "defectType": "UI 渲染缺陷",
+    "severity": "严重",
+    "evidence": "storeOk=true, uiOk=false, styleCardsCount=6, wrapperExists=false, uiCardCount=0, mainBodyExists=true, fingerprintSectionExists=true"
+  },
+  {
+    "id": "S-02",
+    "result": "通过",
+    "actualBehavior": "createEmptyStyleCard 返回新卡（id=style-1783431256972...，含 name/description/sampleText/parameters/createdAt/updatedAt）；saveStyleCard 后 styleCards 从 6 增加到 7（+1）；UI 未同步（.style-list-wrapper 不存在，因 StyleListWrapper 未渲染——见 S-01 缺陷）",
+    "defectType": null,
+    "severity": null,
+    "evidence": "savedCardFields={\"id\":\"style-1783431256972\",\"name\":\"审核_S02_新建_1783431256972\",\"hasParameters\":true,\"hasSampleText\":true,\"createdAt\":1783431256972}, uiWrapperExists=false, uiIncludes=false"
+  },
+  {
+    "id": "S-03",
+    "result": "通过",
+    "actualBehavior": "style.styleCards 含 3 张预置模板（通过 id 前缀 'preset-style-' 识别 3 张 + 名称匹配 3 张）；预置模板：现代都市、科幻冷峻、古风雅韵；UI 未渲染（.style-list-wrapper 不存在——见 S-01 缺陷）",
+    "defectType": null,
+    "severity": null,
+    "evidence": "presets=[{\"id\":\"preset-style-modern\",\"name\":\"现代都市\",\"hasDescription\":true,\"hasSampleText\":true,\"hasParameters\":true},{\"id\":\"preset-style-scifi\",\"name\":\"科幻冷峻\",\"hasDescription\":true,\"hasSampleText\":true,\"hasParameters\":true},{\"id\":\"preset-style-gufeng\",\"name\":\"古风雅韵\",\"hasDescription\":true,\"hasSampleText\":true,\"hasParameters\":true}], uiWrapperExists=false, uiPresetNames=[]"
+  },
+  {
+    "id": "S-04",
+    "result": "失败",
+    "actualBehavior": "store + IPC 层正常：apply 返回 success=true，currentStyleId 从 preset-style-scifi... 切换到 style-wf2-1783418987574...，getActive 持久化返回 style-wf2-1783418987574...，恢复后=preset-style-scifi...。但 UI 激活态无法验证：.style-list-wrapper 不存在（uiWrapperExists=false），.style-card.active 列表为空。根因：StyleListWrapper 未渲染——见 S-01 缺陷",
+    "defectType": "UI 渲染缺陷",
+    "severity": "严重",
+    "evidence": "storeIpcOk=true, uiOk=false, uiWrapperExists=false, activeNames=[]"
+  },
+  {
+    "id": "S-05",
+    "result": "失败",
+    "actualBehavior": "保存持久化正常：本地 styleCards 已更新（name: 审核_S02_新建_1783431256972→审核_S05_已编辑_1783431260943），重新 loadStyleCards 后 DB 持久化生效（name/description/parameters 全部匹配）。但 UI 同步失败：.style-list-wrapper 不存在（uiWrapperExists=false），无法显示新名称。根因：StyleListWrapper 未渲染——见 S-01 缺陷",
+    "defectType": "UI 渲染缺陷",
+    "severity": "严重",
+    "evidence": "persistOk=true, uiOk=false, uiWrapperExists=false, uiNameOk=false, reloadedFields={\"name\":\"审核_S05_已编辑_1783431260943\",\"description\":\"S-05 编辑后的描述，包含独特关键词\",\"parameters\":{}}"
+  },
+  {
+    "id": "S-06",
+    "result": "通过",
+    "actualBehavior": "deleteStyleCard 后 styleCards 从 8 减少到 7（-1）；已删除卡 style-1783431262667... 不再在 styleCards 中；trash.list('style') 从 3 增加到 4（含已删除卡 id，软删除成功）；UI 未渲染——见 S-01 缺陷",
+    "defectType": null,
+    "severity": null,
+    "evidence": "inTrash=true, trashItem={\"id\":\"style-1783431262667\",\"name\":\"审核_S06_删除测试_1783431262667\",\"deleted_at\":\"2026-07-07 13:34:23\"}, uiWrapperExists=false, uiStillIncludes=false"
+  },
+  {
+    "id": "S-07",
+    "result": "通过",
+    "actualBehavior": "export(style-1783431256972...) 写入 JSON 文件；修改 id 后 import(filePath, projectId) 返回 success=true；loadStyleCards 后新卡已加入 styleCards（id=style-imported-178343126...）；数据完整性：description/sampleText/parameters 与源卡完全一致；UI 未渲染——见 S-01 缺陷",
+    "defectType": null,
+    "severity": null,
+    "evidence": "sourceFields={\"id\":\"style-1783431256972\",\"name\":\"审核_S05_已编辑_1783431260943\",\"description\":\"S-05 编辑后的描述，包含独特关键词\",\"sampleText\":\"\",\"parameters\":{}}, importedFields={\"id\":\"style-imported-1783431264317\",\"name\":\"审核_S07_导入_1783431264317\",\"description\":\"S-05 编辑后的描述，包含独特关键词\",\"sampleText\":\"\",\"parameters\":{},\"projectId\":\"wf2-1783418987542\"}, uiWrapperExists=false, uiIncludes=false"
+  },
+  {
+    "id": "S-08",
+    "result": "失败",
+    "actualBehavior": "store 层正常：设置 searchQuery=\"审核_S07_导入_1783431264317\" 后 styleCards 数量不变（8→8），符合预期（store 不过滤，过滤在 StyleListWrapper.computedStyles 中）。但 UI 过滤无法验证：.style-list-wrapper 不存在（beforeUiWrapperExists=false），UI .style-card 列表为空，搜索框不存在。根因：StyleListWrapper 未渲染——见 S-01 缺陷。注：store.searchQuery 字段已正确设置，computedStyles 过滤逻辑存在于构建产物中，但因组件未挂载而无法触发",
+    "defectType": "UI 渲染缺陷",
+    "severity": "严重",
+    "evidence": "storeOk=true, beforeUiWrapperExists=false, uiFiltered=false, uiIncludesTarget=false, searchInputMatched=false"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "B-01",
+    "result": "通过",
+    "actualBehavior": "导航到 #/worldbook 后 worldbook.entries 非空（10 条）；UI 树状结构存在：.left-tree 容器 + 3 个 .tree-divider 分组（P0/P1/P2）+ 10 个 .tree-entry 节点（均含 dataset.entryId 与 priority-pX 优先级条）",
+    "defectType": null,
+    "severity": null,
+    "evidence": "treeEntryCount=10, treeDividerCount=3, dividerPriorities=[\"p0\",\"p1\",\"p2\"], priorityBarsCount=10, sampleEntry={\"id\":\"wb-1783420650743-jii1mu\",\"title\":\"新条目\",\"priority\":\"p2\",\"projectId\":\"wf2-1783418987542\",\"keywordsCount\":0}"
+  },
+  {
+    "id": "B-02",
+    "result": "通过",
+    "actualBehavior": "createEntry 创建条目 id=4b3a7b57-0f53-4b... (entries: 10→54)；编辑面板字段完整：title/priority/injectPos/scope/keywords/content 全部存在；UI 渲染：标题输入框 + 3 个 MetaSelect（优先级/注入位置/生效范围）+ 内容 textarea + 触发词区",
+    "defectType": null,
+    "severity": null,
+    "evidence": "fieldValues={\"title\":\"审核_B02_测试_1783430141873\",\"priority\":\"p2\",\"injectPos\":\"system\",\"scope\":\"global\",\"keywords\":{},\"contentPreview\":\"\"}, metaLabels=[\"优先级\",\"注入位置\",\"生效范围\"], titleInputExists=true, contentTextareaExists=true, keywordChipsExists=true"
+  },
+  {
+    "id": "B-03",
+    "result": "通过",
+    "actualBehavior": "设置 keywords=[\"B03审核词1\",\"B03审核词2\",\"B03审核独特词_1783430144325\"] 并 saveEntry 后，UI 渲染 3 个 .keyword-chip 标签（每个标签含文本 + .keyword-chip-remove 移除按钮）；.keyword-add 添加按钮存在",
+    "defectType": null,
+    "severity": null,
+    "evidence": "chipTexts=[\"B03审核词1\",\"B03审核词2\",\"B03审核独特词_1783430144325\"], currentEntryKeywords={\"0\":\"B03审核词1\",\"1\":\"B03审核词2\",\"2\":\"B03审核独特词_1783430144325\"}, removeBtnsCount=3, addBtnExists=true"
+  },
+  {
+    "id": "B-04",
+    "result": "通过",
+    "actualBehavior": "createEntry 创建新条目 id=fe4c8f0a-5b8c-41...；entries 数组从 54 增加到 55（+1）；UI 树同步渲染 55 个节点；currentEntryId 自动指向新条目",
+    "defectType": null,
+    "severity": null,
+    "evidence": "{\"newId\":\"fe4c8f0a-5b8c-41d4-9504-03bb5080701f\",\"before\":54,\"after\":55,\"found\":true,\"increased\":true,\"treeEntryCount\":55,\"currentSetToNew\":true,\"newEntryProjectId\":\"default-project\"}"
+  },
+  {
+    "id": "B-05",
+    "result": "通过",
+    "actualBehavior": "拖拽排序机制完整：55/55 个 .tree-entry 设置 draggable=true（含 dataset.entryId）；3 个 .tree-divider 设置 dataset.priority（[\"p0\",\"p1\",\"p2\"]）作为 drop 目标；模拟 drop 后条目 priority 从 p2→p0 切换成功（saveEntry 持久化）；tree computed 按 p0/p1/p2 分组渲染",
+    "defectType": null,
+    "severity": null,
+    "evidence": "entriesPriorityGroups={\"p0\":9,\"p1\":24,\"p2\":22}, dropSimulated=true, priorityChanged=true, note=TreeEntry.vue 在 onMounted 设置 draggable=true + dataset.entryId；TreeDivider 设置 dataset.priority；WorldbookView 在 .left-tree 上注册 dragstart/dragover/drop 事件委托"
+  },
+  {
+    "id": "B-06",
+    "result": "通过",
+    "actualBehavior": "设置 searchQuery=\"B03审核独特词_1783430144325\" 后，filteredEntries 从 55 过滤到 1（包含目标条目 4b3a7b57-0f53-4b...）；UI 树节点从 55 减到 1；清空后恢复到 55 条",
+    "defectType": null,
+    "severity": null,
+    "evidence": "{\"testKw\":\"B03审核独特词_1783430144325\",\"targetEntryId\":\"4b3a7b57-0f53-4b85-bc61-ca5653420512\",\"before\":55,\"beforeFiltered\":55,\"beforeTreeCount\":55,\"afterFiltered\":1,\"afterTreeCount\":1,\"filteredIncludesTarget\":true,\"filtered\":true,\"restored\":55,\"restoredTreeCount\":55,\"restoredOk\":true}"
+  },
+  {
+    "id": "B-07",
+    "result": "通过",
+    "actualBehavior": "extractFromText 调用成功，提取 2 条设定（entries: 55→57）；应用未崩溃",
+    "defectType": null,
+    "severity": null,
+    "evidence": "{\"beforeCount\":55,\"afterCount\":57,\"result\":2,\"error\":null,\"actionCalled\":true,\"appStillAlive\":true}"
+  },
+  {
+    "id": "B-08",
+    "result": "通过",
+    "actualBehavior": "highlightTriggered(ids) 立即更新 triggeredIds（0→2）；2 个 .tree-entry 添加 .triggered 类（边框脉冲动画）；RightTriggeredBadge 脉冲点 .pulse-active 激活；2 秒后 triggeredIds 自动清空（0）",
+    "defectType": null,
+    "severity": null,
+    "evidence": "{\"ids\":[\"7db5142a-f827-443d-8a44-3310eb74b817\",\"5d544df2-9283-45fa-9a9d-bca6998033cf\"],\"before\":[],\"immediate\":[\"7db5142a-f827-443d-8a44-3310eb74b817\",\"5d544df2-9283-45fa-9a9d-bca6998033cf\"],\"triggeredIdsUpdated\":true,\"triggeredEntryCount\":2,\"triggeredEntryIds\":[\"5d544df2-9283-45fa-9a9d-bca6998033cf\",\"7db5142a-f827-443d-8a44-3310eb74b817\"],\"triggeredEntriesMatchIds\":true,\"badgeExists\":true,\"badgeDotExists\":true,\"badgeDotPulsing\":true,\"afterTimeout\":[],\"autoCleared\":true}"
+  },
+  {
+    "id": "B-09",
+    "result": "失败",
+    "actualBehavior": "项目隔离验证失败：allConsistent=false, allMatchCurrent=false, uniqueProjectIdsCount=10",
+    "defectType": "数据不一致",
+    "severity": "严重",
+    "evidence": "{\"entriesCount\":10,\"currentProjectId\":\"wf2-1783418987542\",\"uniqueProjectIds\":[\"default-project\",\"wf2-1783418987542\",\"7904ad2d-d185-4826-b2c4-9e49e4cb4a0a\",\"wf1-1783418568030\",\"15036dde-8640-4f27-87aa-4b970a04c3d4\",\"fe23e19d-90a8-4499-8814-4ba06c36c89f\",\"434c9d52-e44b-4ab9-b199-6a432aacd8d5\",\"f3e1218c-18fe-4e3a-8a01-625b079d5777\",\"70411d6f-7059-4bce-924f-cf9ccf64bf9c\",\"dda44eb3-64e0-4c2a-b3d9-cca9cf70c45a\"],\"uniqueProjectIdsCount\":10,\"allMatchCurrent\":false,\"allConsistent\":false,\"sampleProjectIds\":[\"default-project\",\"default-project\",\"default-project\",\"default-project\",\"wf2-1783418987542\"],\"allEntriesCount\":57,\"reloadedCount\":10,\"reloadedAllMatch\":true,\"otherProjectEntriesCount\":47}"
+  }
+]

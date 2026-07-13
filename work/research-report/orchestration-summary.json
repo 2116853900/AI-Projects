@@ -1,0 +1,121 @@
+{
+  "project": {
+    "name": "深度调研报告",
+    "operation": "create",
+    "deviceType": "desktop",
+    "dashboardMode": false,
+    "designRead": "single-page research report / enterprise analysts & decision makers / professional data-driven editorial / information-dense / generic card walls and decorative clutter",
+    "designDials": { "layoutVariance": 2, "motionIntensity": 2, "visualDensity": 4 },
+    "styleDefinitionBrief": null,
+    "styleContinuityAnchors": {
+      "colorSystem": "Dark canvas #1A1B1D with layered surfaces #222427/#2A2D31; brand green #32F08C accent; text #D1D3DB default / #9599A6 secondary; status palette for success/warning/error",
+      "shapeSystem": "Tight radii 2/4/6/8/10px; 1px neutral borders rgba(224,226,242,0.1-0.2); hard-edged geek aesthetic",
+      "typographySystem": "SF Pro Text body (13px base), SF Pro headings (600 weight), JetBrains Mono for numerals/code; heading scale 3xs-3xl",
+      "spacingSystem": "Spacer scale 4/6/8/12/16/24/32/40px; compact information density",
+      "componentLanguage": "ds-* prefix components; stat-card with tabular numerals; table with uppercase headers; tag pills; alert callouts; nav-list sidebar",
+      "surfaceAndDepth": "Border and surface layering first; overlays via bg-overlay-l1..l4 tints; no heavy shadows",
+      "imageryAndIconography": "2px stroke line icons via CSS mask; abstract data visualization imagery; viz token palette for charts",
+      "interactionTone": "Subtle hover bg-overlay lifts; brand green for active/focus states; restrained motion"
+    },
+    "sharedProjectShellContract": null,
+    "generationTree": {
+      "root": {
+        "nodeId": "gen-project-shell",
+        "kind": "project-shell",
+        "pageIds": ["page-report"],
+        "output": null,
+        "sharedRegions": [],
+        "privateRegions": [],
+        "mutableSlots": [],
+        "status": "planned",
+        "children": [
+          {
+            "nodeId": "gen-page-report",
+            "kind": "page-leaf",
+            "pageIds": ["page-report"],
+            "output": "pages/report.html",
+            "sharedRegions": [],
+            "privateRegions": ["full report page"],
+            "mutableSlots": [],
+            "status": "planned",
+            "children": []
+          }
+        ]
+      }
+    }
+  },
+  "designSource": {
+    "operatingMode": "library-bound",
+    "libraryIdentity": {
+      "name": "TRAE",
+      "id": "dl_builtin_trae",
+      "version": null,
+      "scope": "built-in-global",
+      "path": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)",
+      "versionSource": "metadata.json"
+    },
+    "brandPrefix": "",
+    "cssFilePath": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)\\colors_and_type.css",
+    "tokenUnderstandingSource": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\css.json",
+    "designDecisionSummary": {
+      "surface": "dark canvas #1A1B1D, layered #222427/#2A2D31, overlays l1-l4",
+      "brandAccent": "#32F08C green with hover #0FDC78 and popup tint",
+      "text": "#D1D3DB default, #9599A6 secondary, #666B75 tertiary",
+      "typography": "SF Pro Text/SF Pro headings, JetBrains Mono for code/numerals",
+      "radii": "2/4/6/8/10/full",
+      "spacers": "0/4/6/8/12/16/24/32/40",
+      "status": "primary #387BFF, success #33C192, warning #D27E24, error #F65A5A",
+      "viz": "coral/amber/mint/teal/sky/violet/magenta series for charts"
+    },
+    "iconAssets": {
+      "source": "assets/icons",
+      "projectIconDir": "assets/icons/trae",
+      "libraryKey": "trae",
+      "renderMethod": "css-mask",
+      "pathTemplate": "../assets/icons/trae/{name}.svg",
+      "availableNames": ["alert-circle","alert-triangle","alert","arrow-down","arrow-expand","arrow-left","arrow-right","arrow-up-right","arrow-up","bar","bell","box","bug","calendar","check-circle","check","chevron-down","chevron-right","chevron-up","clock","cmd","code","columns","copy","cpu","dashboard","dollar","download","edit","external","eye","file-text","file","files","filter","folder","gear","git","github","globe","grid-2x2","hash","heart","help","home","image","info-circle","info-square","info","key","layers","layout","link","list","lock","log-out","logo","mail","menu","message-circle","message-square","mic","minus","moon","more-h","palette","panel-bottom","pause","play","plug","plus","refresh","ruler","scroll-text","search","send","settings","shield","sidebar-left","sidebar-right","sliders","sparkles","square","star","sun","terminal","trash","trending-down","trending-up","type","upload","user-circle","user","users","wrench","x-circle","x","zap"],
+      "totalCount": 96,
+      "coloringRule": "currentColor by default; override with Library token when needed"
+    },
+    "styleConstraints": {
+      "radiusMax": 10,
+      "spacingBase": 8,
+      "fontSizeBody": 13,
+      "controlHeightDefault": 28
+    },
+    "themeMode": "dark",
+    "productContext": {
+      "kitType": "dark-first developer design system",
+      "productType": "in-depth research / analysis report"
+    }
+  },
+  "pages": [
+    {
+      "nodeId": "page-report",
+      "pageIndex": 1,
+      "title": "深度调研报告",
+      "htmlSrc": "pages/report.html",
+      "pageType": "information-dense",
+      "visualNorthStar": "A dark, data-rich research report that feels like a professional analyst's deliverable — TRAE's signature green-on-dark canvas, JetBrains Mono numerals in stat cards, a sticky left TOC nav-list, full-width data tables with uppercase headers, CSS bar charts using viz tokens, and insight callout alerts. The hero cover pairs an abstract network-visualization image with the report title block. Editorial rhythm with tight radii and border-led surfaces.",
+      "compositionPattern": null,
+      "continuityAnchors": ["dark canvas with green accent", "border-led surfaces tight radii", "JetBrains Mono numerals", "uppercase table headers"],
+      "componentPlan": [
+        { "slug": "page-header", "contractKind": "legacy-json", "contractFile": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)\\components\\page-header.json", "previewFile": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)\\preview\\component-page-header.html" },
+        { "slug": "stat-card", "contractKind": "legacy-json", "contractFile": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)\\components\\stat-card.json", "previewFile": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)\\preview\\component-stat-card.html" },
+        { "slug": "table", "contractKind": "legacy-json", "contractFile": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)\\components\\table.json", "previewFile": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)\\preview\\component-table.html" },
+        { "slug": "nav-list", "contractKind": "legacy-json", "contractFile": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)\\components\\nav-list.json", "previewFile": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)\\preview\\component-nav-list.html" },
+        { "slug": "tag", "contractKind": "legacy-json", "contractFile": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)\\components\\tag.json", "previewFile": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)\\preview\\component-tag.html" },
+        { "slug": "alert", "contractKind": "legacy-json", "contractFile": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)\\components\\alert.json", "previewFile": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)\\preview\\component-alert.html" }
+      ],
+      "imagePlan": [
+        { "filename": "hero-cover.jpg", "role": "critical-hero", "sectionType": "hero", "status": "planned", "owningPage": "page-report" }
+      ],
+      "chartsRequired": true
+    }
+  ],
+  "assets": [
+    { "filename": "hero-cover.jpg", "role": "critical-hero", "status": "planned", "owningPage": "page-report", "semanticDescription": "abstract data network visualization in dark with green glowing nodes" }
+  ],
+  "wiringPlan": [],
+  "hiddenInteractionPlan": []
+}

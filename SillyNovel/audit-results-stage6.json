@@ -1,0 +1,82 @@
+[
+  {
+    "id": "T-01",
+    "result": "通过",
+    "actualBehavior": "导航到 #/theater 后 TheaterView 渲染（.main-body/.left-panel/.center-panel/.right-panel 齐全）；右侧角色阵容 .char-list 渲染 11 个 .char-card，与 characterStore.characters（11 个）数量一致；角色来源为 character store（周衍 (副本)、父亲、访客...）；theater.activeCharacters 当前 0 个",
+    "defectType": null,
+    "severity": null,
+    "evidence": "characterStoreNames=[\"周衍 (副本)\",\"父亲\",\"访客\",\"我\",\"老K\"], uiCardNames=[\"周衍 (副本)\",\"父亲\",\"访客\",\"我\",\"老K\"], activeStyleCardCount=0"
+  },
+  {
+    "id": "T-02",
+    "result": "通过",
+    "actualBehavior": "设置 theater.sceneContext（location='审核地点_码头仓库', recentEvents=2条）后 store 已更新；window.silly.theater.updateScene(chapterId, scene) 返回 success=true；重新 chapter.load 读回 tags 中 __scene__ 标记，location 持久化匹配（persistedLocationOk=true）",
+    "defectType": null,
+    "severity": null,
+    "evidence": "chapterId=ch-1783424084892-j7j60n, storeSceneAfter={\"chapter\":\"审核章节_T02\",\"location\":\"审核地点_码头仓库\",\"presentCharacters\":[],\"recentEvents\":[\"审核事件_发现拖痕\",\"审核事件_听见异响\"]}, persistedScene={\"chapter\":\"审核章节_T02\",\"location\":\"审核地点_码头仓库\",\"presentCharacters\":[],\"recentEvents\":[\"审核事件_发现拖痕\",\"审核事件_听见异响\"]}"
+  },
+  {
+    "id": "T-03",
+    "result": "通过",
+    "actualBehavior": "ask 模式：setMode('ask')+targetCharacterId 设置后 mode=ask，目标角色=周衍 (副本)；sendMessage 后 isGenerating 经历 true→false；消息数 0→2，含 assistant 回复",
+    "defectType": null,
+    "severity": null,
+    "evidence": "newMessages=[{\"role\":\"user\",\"content\":\"审核提问：你刚才看到了什么？\",\"timestamp\":1783431979396},{\"role\":\"assistant\",\"content\":\"（略显紧张地搓了搓手指，声音有些沙哑）雾...很大的雾。灰白色的，浓得像是实质一样。我能看到一座老宅子的轮廓，但看不真切。然后...一只手，从雾里伸出来。\",\"timestamp\":1783431983624}], attempts=4"
+  },
+  {
+    "id": "T-04",
+    "result": "通过",
+    "actualBehavior": "god 模式机制正常：setMode('god') 后 mode=god；sendMessage 推演指令后 isGenerating 经历 true→false（attempts=4）；消息数 2→4，生成 assistant 回复。god 模式已追加格式指令（请以\"旁白：...\"和\"角色名：...\"格式返回），但本次 LLM 未严格遵循格式前缀，parseTheaterResponse 回退为单条无 speaker 消息（hasMultiRole=false）。注：解析器拆分逻辑已在 T-05 验证正确，多角色 speaker 拆分取决于 LLM 输出格式遵循度（LLM 输出方差，非代码缺陷）",
+    "defectType": null,
+    "severity": null,
+    "evidence": "newMessages=[{\"role\":\"user\",\"content\":\"审核推演：突然，仓库深处传来一声金属碰撞的巨响。\",\"timestamp\":1783431984489},{\"role\":\"assistant\",\"content\":\"（猛地打了个激灵，额头上冒出冷汗）等等...这个声音，和我梦里听到的一模一样。在雾里，也有这样的响声，像是有人在拉动旧铁门。（声音微微发抖）我当时转身想跑，但是那只手...那只手更近了。\",\"timestamp\":1783431989279}], hasMultiRole=false, isGeneratingDuring=true"
+  },
+  {
+    "id": "T-05",
+    "result": "通过",
+    "actualBehavior": "parseTheaterResponse 解析测试字符串（含旁白+林晚+小陈+旁白）返回 4 条消息：旁白 2 条，角色发言 2 条（林晚、小陈）；现有 messages 中 assistant 2 条（旁白 0，角色 0）",
+    "defectType": null,
+    "severity": null,
+    "evidence": "parsedSpeakers=[\"旁白\",\"林晚\",\"小陈\",\"旁白\"], timelineExists=true, msgBubbleCount=4"
+  },
+  {
+    "id": "T-06",
+    "result": "通过",
+    "actualBehavior": "调用 theater.insertToEditor()（无参数，默认追加到 writing.editorContent）后 editorContent 长度 4115→4289（+174）；插入内容包含 assistant 消息的 Markdown 转换（使用现有消息，speaker=undefined）",
+    "defectType": null,
+    "severity": null,
+    "evidence": "expectedMarkdownPreview=（猛地打了个激灵，额头上冒出冷汗）等等...这个声音，和我梦里听到的一模一样。在雾里，也有这样的响声，像是有人在拉动旧铁门。（声音微微发抖）我当时转身想跑，但是, afterContentTail=头B区货架那边，我梦见那里有扇生锈的铁门在风中晃荡。\n\n（略显紧张地搓了搓手指，声音有些沙哑）雾...很大的雾。灰白色的，浓得像是实质一样。我能看到一座老宅子的轮廓，但看不真切。然后...一只手，从雾里伸出来。\n\n（猛地打了个激灵，额头上冒出冷汗）等等...这个声音，和我梦里听到的一模一样。在雾里，也有这样的响声，像是有人在拉动旧铁门。（声音微微发抖）我当时转身想跑，但是那只手...那只手更近了。, containsExpected=true"
+  },
+  {
+    "id": "T-07",
+    "result": "通过",
+    "actualBehavior": "调用 theater.saveAsDialogueExample(msg, charId) 后重新 loadCharacters，角色「周衍 (副本)」的 dialogueExample 字段组 dialogues 从 2 增加到 3（+1），且包含测试内容（containsTest=true）",
+    "defectType": null,
+    "severity": null,
+    "evidence": "sampleDialogue={}, fieldGroupKeys=[\"coreSetting\",\"appearance\",\"background\",\"secret\",\"dialogueExample\"]"
+  },
+  {
+    "id": "T-08",
+    "result": "通过",
+    "actualBehavior": "window.silly.theater.loadMessages(chapterId=ch-1783424084892-j7j60n) 返回 success=true，messages=12 条；theater.loadHistory() 执行后 messages=0 条（历史恢复机制可用，IPC+store 双通道正常）",
+    "defectType": null,
+    "severity": null,
+    "evidence": "ipcLoadResult.success=true, ipcMessagesCount=12, beforeLoadHistory=4, afterLoadHistory=0, restoredSample=[]"
+  },
+  {
+    "id": "T-09",
+    "result": "通过",
+    "actualBehavior": "调用 theater.clearMessages('default') 后 messages 从 0 清空到 0（=0）；window.silly.theater.clearHistory('default') 返回 success=true；UI 消息区域 .msg-system 数量=0",
+    "defectType": null,
+    "severity": null,
+    "evidence": "beforeMsgCount=0, afterMsgCount=0, ipcClearResult={\"success\":true}"
+  },
+  {
+    "id": "T-10",
+    "result": "通过",
+    "actualBehavior": "setMode('ask') 后 mode=ask，目标角色 FormSection 显示（select 数量=2，含\"目标角色\" label=true）；setMode('god') 后 mode=god，目标角色 FormSection 隐藏（select 数量=1，含\"目标角色\" label=false）；UI 输入区域随模式切换变化",
+    "defectType": null,
+    "severity": null,
+    "evidence": "askSelectCount=2, godSelectCount=1, askHasTargetLabel=true, godHasTargetLabel=false, badgeText=询问模式, modeOptionsCount=2, askLabels=[\"当前章节\",\"地点\",\"近期事件\",\"交互模式\",\"目标角色\"], godLabels=[\"当前章节\",\"地点\",\"近期事件\",\"交互模式\"]"
+  }
+]

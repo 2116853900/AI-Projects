@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# Rust
+src-native/target/
+*.node
+
+# Electron
+*.exe
+*.dmg
+
+# electron-builder artifacts
+build/*.ico
+resources/icon.png
+release/
+
+# Temp files
+*.tmp
+~*

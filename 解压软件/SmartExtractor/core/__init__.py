@@ -1,0 +1,1 @@
+# SmartExtractor Core Module

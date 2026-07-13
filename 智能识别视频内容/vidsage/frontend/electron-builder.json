@@ -1,0 +1,35 @@
+{
+  "appId": "com.vidsage.app",
+  "productName": "VidSage",
+  "directories": {
+    "output": "build-release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "sign": null,
+    "certificateFile": null,
+    "certificatePassword": null
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true
+  },
+  "electronLanguages": ["en-US", "zh-CN"]
+}

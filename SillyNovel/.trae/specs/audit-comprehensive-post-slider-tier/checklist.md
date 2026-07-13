@@ -1,0 +1,26 @@
+- [x] `creation.ts:276` 的 cohesionDensity 判断条件已从 `!== 8` 改为 `!== 5`
+- [x] `theater.ts:336` 的 cohesionDensity 判断已随 Task 4.1 移除整行
+- [x] PRESETS 5 个内置预设的所有数值字段均为合法档位值（0/2.5/5/7.5/10）
+- [x] `applyPreset` 对 6 个滑块字段调用 `snapToTier` 吸附
+- [x] `loadDraft` 合并 controlItems 后对 6 个滑块字段调用 `snapToTier`
+- [x] `evaluateResult` 中 `narrativePace >= 8` 已改为 `>= 7.5`
+- [x] `evaluateResult` 中 `plotTwistIntensity >= 8` 已改为 `>= 7.5`
+- [x] 剧场模式不再复制 6 个创作滑块字段到 tempCreationInstructions
+- [x] `theater.ts` 的 `temp` 对象类型已改为 `TempCreationInstructions`
+- [x] TheaterView.vue 的 6 个滑块标签映射基于 `getTierIndex` + `SLIDER_TIERS.label`
+- [x] `slider-instructions.ts` 已 import 共享的 `SLIDER_TIERS` 和 `getTierIndex`
+- [x] `slider-instructions.ts` 不再重复定义 TIER_VALUES/getTierIndex/30 条 *_HINTS
+- [x] `truncateHistory` 的 minKeep 已从 10 改为 20（保留 10 轮）
+- [x] `ai.ts:57` 的 validTypes 已追加 `'create'`
+- [x] 新增 migration `003_add_create_to_ai_tasks_type.sql` 扩展 CHECK 约束包含 `'create'`
+- [x] `deep-preset-extract.ts` 提示词要求输出"档位值 0/2.5/5/7.5/10"而非"整数"
+- [x] WorldbookView 删除提示文案改为"删除后可在设置页回收站中恢复"
+- [x] AppRail 始终使用 `var(--bg-base-default)` 背景，移除 isDefaultBg 条件分支
+- [x] ControlPanel.vue 的 `.slider-hint` 死代码 CSS 已删除
+- [x] `.tier-label` 添加了 `user-select: none`、`tabindex="0"`、`role="button"`、`@keydown.enter`
+- [x] `creation.ts` 的 `preGenerationContent` 死代码已删除
+- [x] `system-builders.ts:666` 的 `as any` 已改为 `as string | string[]`
+- [x] `system-builders.ts:713` 的 `as any[]` 已改为 `as string[]`
+- [x] `writing.ts:1028` 的 `type: 'rewrite'` 已改为 `type: 'generate'`
+- [x] vue-tsc 类型检查零错误
+- [x] repack 打包成功

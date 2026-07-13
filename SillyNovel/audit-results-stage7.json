@@ -1,0 +1,42 @@
+[
+  {
+    "id": "A-01",
+    "result": "通过",
+    "actualBehavior": "通过 settings.saveToIPC 依次设置 humanityLevel 为 off/light/medium/heavy，每次保存后 settings.humanityLevel 与 writing.humanityLevel 同步更新，且重新 loadFromIPC 后值仍持久化匹配。4 个档位全部验证通过",
+    "defectType": null,
+    "severity": null,
+    "evidence": "results=[{\"level\":\"off\",\"set\":\"off\",\"writing\":\"off\",\"saveOk\":true,\"reload\":\"off\",\"ok\":true},{\"level\":\"light\",\"set\":\"light\",\"writing\":\"light\",\"saveOk\":true,\"reload\":\"light\",\"ok\":true},{\"level\":\"medium\",\"set\":\"medium\",\"writing\":\"medium\",\"saveOk\":true,\"reload\":\"medium\",\"ok\":true},{\"level\":\"heavy\",\"set\":\"heavy\",\"writing\":\"heavy\",\"saveOk\":true,\"reload\":\"heavy\",\"ok\":true}]"
+  },
+  {
+    "id": "A-02",
+    "result": "通过",
+    "actualBehavior": "设置 humanityLevel='light' 后调用 writing.continueWriting()，续写在 26590ms 内完成（pollCount=52）；编辑器内容从 65 字符增长到 2172 字符（+2107）。生成文本自然连贯",
+    "defectType": null,
+    "severity": null,
+    "evidence": "generatedPreview=\"# 第一章\\n\\n林晚的手指在门把上停留了三秒。\\n\\n根据生物监测仪的数据显示，她的心率从基线值62上升到89。这是个值得记录的生理反应——在过去的七年里，她的情绪波动从未超过±15%。\\n\\n她推开门。\\n\\n老宅的内部与她记忆中的资料影像完全吻合：红木家具按严格几何排列，墙上挂着祖父的学术奖状，空气中飘散着樟脑与旧纸张混合的气味。系统在昨晚的简报中详细还原了每个房间的布局，精确度达99.7%。\\n\\n但有一处与\", elapsed=26590ms"
+  },
+  {
+    "id": "A-03",
+    "result": "通过",
+    "actualBehavior": "设置 humanityLevel='heavy' 后调用 writing.continueWriting()，续写在 8162ms 内完成；生成 523 字符。句式分析：25 句，平均句长 19.5 字，标准差 9.6（句式长短错落）",
+    "defectType": null,
+    "severity": null,
+    "evidence": "generatedPreview=\"夜色像一盆泼翻的墨汁，粘稠地铺开。老宅在风里发出骨头摩擦的声音——那些窗棂，拼了命地摇晃。林晚的手指搭在金属把手上，指尖传来一阵冰凉的刺痛。你能感受到那种犹豫，真实得像咬了一口柠檬。她深吸一口气，冰冷的空气钻进肺里，连肋骨都变得清晰。\\n\\n门开了。\\n\\n不对，门不是她推开的——是它自己往里面缩了一下。像某种动物的食道。走廊里的灯亮了一下就灭了，留下一串暗红色的余韵。林晚闻到一股奇怪的味道，是那种老房子\", sentenceCount=25, avgLen=19.5, stdDev=9.6, sentLengths=[16,27,24,20,25,3,23,8,23,36]"
+  },
+  {
+    "id": "A-04",
+    "result": "通过",
+    "actualBehavior": "重度续写文本（523 字符）经 L3 后处理分析：目标连接词（然而/总之/不仅如此/此外）出现 0 次（均未出现）。所有连接词总计 0 次。L3 后处理有效稀释了万能连接词",
+    "defectType": null,
+    "severity": null,
+    "evidence": "targetWordsFound=[], targetTotal=0, allConnectives={}, totalConnectiveCount=0"
+  },
+  {
+    "id": "A-05",
+    "result": "通过",
+    "actualBehavior": "设置 humanityLevel='off' 后调用 writing.continueWriting()，续写在 6657ms 内完成；生成 349 字符。与重度模式产出存在差异（off模式生成 349 字符，heavy模式生成 523 字符；off模式连接词 0 次，heavy模式连接词 0 次；文本不同=true）",
+    "defectType": null,
+    "severity": null,
+    "evidence": "offPreview=\"林晚深吸一口气，推开那扇沉重的大门。\\n\\n吱呀——久未保养的铰链发出一声低吟。门内漆黑一片，手电筒的光束切开幕布般的黑暗，照出飞扬的尘埃颗粒。她的职业习惯让她首先注意到的不是积灰的家具，而是地面——新近的擦拭痕迹清晰可见。\\n\\n从她掌握的情报来看，这栋老宅已经空置超过二十年。\\n\\n林晚步伐轻盈，战术靴的音\", off模式生成 349 字符，heavy模式生成 523 字符；off模式连接词 0 次，heavy模式连接词 0 次；文本不同=true"
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "F08": {
+    "pass": true,
+    "evidence": "Style store API: keys=[\"_p\",\"$id\",\"$onAction\",\"$patch\",\"$reset\",\"$subscribe\",\"$dispose\",\"styleCards\",\"currentStyleId\",\"currentStyle\",\"worldBook\",\"characterCard\",\"coherence\",\"searchQuery\",\"loadStyleCards\",\"saveStyleCard\",\"deleteStyleCard\",\"createEmptyStyleCard\",\"analyzeStyle\",\"generateFromText\"]; saveStyleCard/deleteStyleCard/createEmptyStyleCard 方法齐全; window.silly.style 命名空间下 list/save/delete/import/export/apply/get-active IPC 全部存在。\nCRUD 全流程：\n1) 创建：saveStyleCard(id=style-test-f08-1783491135705) 成功，重新加载确认存在，name='F08测试风格卡', styleFingerprint.sentenceRhythm='短句为主', parameters.length=600。\n2) 编辑：再次 saveStyleCard 更新 name='F08测试风格卡_已编辑', description='已修改的描述', styleFingerprint.sentenceRhythm='长句为主', parameters.length=800; 重新加载确认字段全部更新。\n3) 搜索：StyleListWrapper.vue 实现了 searchQuery 双向绑定 + computed filter（按 name/description/sampleText 大小写不敏感匹配）；测试 matchF08>=1, matchEdited>=1, matchNone=0, matchSample>=1 通过。\n4) 导出：window.silly.style.export(id, tmpPath) 成功，文件内容为完整风格卡 JSON（含 version, exportedAt, name, description, sampleText, parameters, styleFingerprint）。\n5) 导入：window.silly.style.import(tmpPath, pid) 成功，返回新 id，列表中可见。\n6) 删除：deleteStyleCard(style-test-f08-1783491135705) 和 deleteStyleCard(style-test-f08-1783491135705) 均成功，重新加载后两张卡均不可见。\n代码审计：style:save/style:delete/style:import/style:export IPC handler 均在 electron-main/main.ts 中实现（lines 1103/1141/1345/1393）；StyleListWrapper.vue 第8-32行有搜索输入框和样式；第107-132行实现导入对话框；第137-160行实现导出对话框；第169-235行通过 DOM 为每张卡动态添加导出按钮。",
+    "styleApi": {
+      "keys": [
+        "_p",
+        "$id",
+        "$onAction",
+        "$patch",
+        "$reset",
+        "$subscribe",
+        "$dispose",
+        "styleCards",
+        "currentStyleId",
+        "currentStyle",
+        "worldBook",
+        "characterCard",
+        "coherence",
+        "searchQuery",
+        "loadStyleCards",
+        "saveStyleCard",
+        "deleteStyleCard",
+        "createEmptyStyleCard",
+        "analyzeStyle",
+        "generateFromText"
+      ],
+      "hasLoadStyleCards": true,
+      "hasSaveStyleCard": true,
+      "hasDeleteStyleCard": true,
+      "hasCreateEmptyStyleCard": true,
+      "hasSearchQuery": "string",
+      "hasWindowStyleList": true,
+      "hasWindowStyleSave": true,
+      "hasWindowStyleDelete": true,
+      "hasWindowStyleImport": true,
+      "hasWindowStyleExport": true,
+      "hasWindowStyleApply": true,
+      "hasWindowStyleGetActive": true
+    },
+    "createRes": {
+      "ok": true
+    },
+    "afterCreate": {
+      "found": true,
+      "name": "F08测试风格卡",
+      "description": "初始描述",
+      "sampleText": "用户：示例\n助理：这是示例输出",
+      "hasStyleFingerprint": true,
+      "fpSentenceRhythm": "短句为主",
+      "fpEndingRule": "以问号收尾",
+      "paramsLength": 600
+    },
+    "editRes": {
+      "ok": true
+    },
+    "afterEdit": {
+      "found": true,
+      "name": "F08测试风格卡_已编辑",
+      "description": "已修改的描述",
+      "sampleText": "用户：新示例\n助理：新输出",
+      "fpSentenceRhythm": "长句为主",
+      "fpEndingRule": "以句号收尾",
+      "paramsLength": 800
+    },
+    "searchTest": {
+      "total": 7,
+      "matchF08": 1,
+      "matchEdited": 1,
+      "matchNone": 0,
+      "matchSample": 1
+    },
+    "exportTest": {
+      "ok": true,
+      "filePath": "C:\\Users\\heor\\AppData\\Local\\Temp\\f08_export_test_1783491135727.json"
+    },
+    "exportedContentSnippet": {
+      "version": "1.0",
+      "exportedAt": "2026-07-08T06:12:15.729Z",
+      "id": "style-test-f08-1783491135705",
+      "name": "F08测试风格卡_已编辑",
+      "description": "已修改的描述",
+      "sampleText": "用户：新示例\n助理：新输出",
+      "parameters": {
+        "length": 800,
+        "creativity": 0.6,
+        "temperature": 0.85,
+        "topP": 0.95,
+        "frequencyPenalty": 0.1,
+        "presencePenalty": 0
+      },
+      "styleFingerprint": {
+        "sentenceRhythm": "长句为主",
+        "endingRule": "以句号收尾",
+        "dialogueStyle": "华丽铺陈",
+        "blankRule": "段间无空行",
+        "philosophyExposure": "显性",
+        "narrativeTemperature": 5,
+        "technicalMode": false,
+        "additionalConstraints": []
+      }
+    },
+    "importTest": {
+      "ok": true,
+      "importedId": "style-test-f08-1783491135705"
+    },
+    "importVerify": {
+      "found": true,
+      "name": "F08测试风格卡_已编辑",
+      "description": "已修改的描述"
+    },
+    "deleteRes": [
+      {
+        "id": "style-test-f08-1783491135705",
+        "ok": true
+      },
+      {
+        "id": "style-test-f08-1783491135705",
+        "ok": true
+      }
+    ],
+    "afterDelete": {
+      "deleted1": true,
+      "deleted2": true,
+      "finalCount": 6
+    }
+  },
+  "E10_cleanup": {
+    "beforeCount": 1,
+    "deletedCount": 1,
+    "deleted": [
+      {
+        "id": "51953d3e-5485-412d-9df3-81a814e1e5cc",
+        "title": "魔法学院"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "target_url": "https://siklt0.com/forum.php?mod=forumdisplay&fid=668",
+  "username": "147034417ly",
+  "password": "147034417ly",
+  "save_dir": "E:\\日韩",
+  "start_page": 1,
+  "end_page": 0,
+  "current_page": 0,
+  "max_workers": 5,
+  "delay_min": 0.5,
+  "delay_max": 1.0,
+  "last_run": "2026-06-21 15:55:56",
+  "status": "stopped",
+  "total_posts": 0,
+  "processed_posts": 0,
+  "downloaded_images": 0,
+  "failed_images": 0,
+  "skipped_posts": 0
+}

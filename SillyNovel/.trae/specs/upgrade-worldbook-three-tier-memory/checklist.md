@@ -1,0 +1,20 @@
+- [x] worldbook_entries 表新增 scene_tag / trigger_behaviors / typical_behavior 字段
+- [x] worldbook_relations 表创建,含 char_a_id / char_b_id / public_pattern / private_pattern / inertia_action
+- [x] WorldbookEntry 接口新增 sceneTag / triggerBehaviors / typicalBehavior 字段
+- [x] WorldbookRelation 接口定义完整
+- [x] P0 条目的 typicalBehavior 注入 system 消息（【P0 宪法】前缀）
+- [x] P1 条目的 sceneTag + triggerBehaviors 注入 author_note（【P1 场景】前缀）
+- [x] P1 场景标签自动触发（scene.location 或文本包含 sceneTag 时触发）
+- [x] P2 触发性检索：角色同框时自动检索关系连线注入
+- [x] P2 关系注入格式：【P2 关系·A↔B】公：...；私：...；惯性：...
+- [x] 三层裁决链：P0 覆盖 P1（附加裁决提示）、P2 覆盖 P1（附加裁决提示）
+- [x] worldbook:relation-list/create/update/delete IPC 实现
+- [x] preload.ts + preload.cjs 暴露关系网络 API
+- [x] worldbook store 新增 relations ref + CRUD actions
+- [x] WorldbookView 左侧树三级分区（P0 宪法 / P1 场景 / P2 关系网络）
+- [x] P1 场景行为列表编辑器（增删改触发行为）
+- [x] P0 典型行为文本框
+- [x] P2 关系编辑器（角色 A/B 下拉 + 公私互动模式 + 惯性动作）
+- [x] continueWriting 加载 worldbookRelations 并传递给 ContextWeaver
+- [x] npm run build 零错误
+- [x] npm run repack 打包验证通过

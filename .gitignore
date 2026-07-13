@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+.package-lock.json
+
+# Build outputs
+dist/
+dist-electron/
+release/
+release2/
+build/
+
+# Logs
+*.log
+debug.log
+stderr.log
+stdout.log
+repack-native.log
+
+# Build artifacts
+*.exe
+*.exe.blockmap
+*.bat
+*.vbs
+*.spec
+builder-debug.yml
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Cache
+.cache/
+.temp/
+tmp/
+
+# Environment
+.env
+.env.local
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archives
+*.zip
+*.7z
+*.rar
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/

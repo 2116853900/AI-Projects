@@ -1,0 +1,114 @@
+{
+  "title": "零问题终审运行时遍历报告",
+  "timestamp": "2026-07-08T13:38:00.625Z",
+  "targetUrl": "file:///C:/Users/heor/Documents/AI/SillyNovel/release/SillyNovel/resources/app/dist/index.html#/writer",
+  "summary": {
+    "consoleErrorCount": 0,
+    "exceptionCount": 0,
+    "networkErrorCount": 0,
+    "logErrorCount": 0,
+    "consoleWarningCount": 0,
+    "flowExecutionFailures": 0,
+    "flowTotal": 10,
+    "flowsWithReportedErrors": 0
+  },
+  "consoleErrors": [],
+  "exceptions": [],
+  "networkErrors": [],
+  "logErrors": [],
+  "consoleWarnings": [],
+  "flowResults": [
+    {
+      "name": "流程 1: 应用启动验证",
+      "success": true,
+      "results": [
+        "项目列表: 38 个"
+      ]
+    },
+    {
+      "name": "流程 2: 项目切换验证",
+      "success": true,
+      "results": [
+        "切换项目1(新项目): 成功",
+        "项目1 角色:0 世界书:0",
+        "切换项目2(镜子测试_LLM): 成功",
+        "项目2 角色:4 世界书:19"
+      ]
+    },
+    {
+      "name": "流程 3: 新建项目验证",
+      "success": true,
+      "results": [
+        "新建项目: 成功 id=2f03aaae-4a70-4242-b536-0fe1b6e17f35",
+        "默认章节:1 角色:0",
+        "清理删除: 完成"
+      ]
+    },
+    {
+      "name": "流程 4: 章节创建/编辑/自动保存验证",
+      "success": true,
+      "results": [
+        "创建章节: 成功 id=ch-cdp-test-1783517873144",
+        "加载章节: 成功 title=CDP测试章节",
+        "保存章节内容: 成功",
+        "清理删除: 完成"
+      ]
+    },
+    {
+      "name": "流程 5: 角色卡创建/编辑/保存(含深度字段)",
+      "success": true,
+      "results": [
+        "保存角色: 成功 id=cdp-test-char-1783517873999",
+        "加载角色: 成功",
+        "深度字段校验: alias=测试别名 corePersona=非空 hiddenPersona=非空 realPersona=非空 thoughtFragment=非空 reactionPattern=非空",
+        "appearanceJson: 对象 keys=age,face,hair,clothing,shoes,accessories,posture",
+        "清理删除: 完成"
+      ]
+    },
+    {
+      "name": "流程 6: 世界书条目创建/编辑验证",
+      "success": true,
+      "results": [
+        "保存世界书: 成功",
+        "世界书列表: 1 条",
+        "清理删除: 完成"
+      ]
+    },
+    {
+      "name": "流程 7: 风格卡创建/应用验证",
+      "success": true,
+      "results": [
+        "保存风格卡: 成功",
+        "风格卡列表: 1 张",
+        "styleFingerprint: 存在",
+        "清理删除: 完成"
+      ]
+    },
+    {
+      "name": "流程 8: 剧场消息/历史验证",
+      "success": true,
+      "results": [
+        "剧场历史: 0 条",
+        "theater.loadMessages: success=true"
+      ]
+    },
+    {
+      "name": "流程 9: 深度分析/设置验证",
+      "success": true,
+      "results": [
+        "Pinia store 不可直接访问(正常，需通过 Vue 组件)",
+        "settings.get(apiConfig): 成功 humanityLevel=light",
+        "silly.deep 模块: 存在 keys=evaluate,onDistillProgress,onEvaluateProgress"
+      ]
+    },
+    {
+      "name": "流程 10: 设置页 humanityLevel 修改验证",
+      "success": true,
+      "results": [
+        "修改前 humanityLevel: light",
+        "修改后 humanityLevel: medium",
+        "恢复后 humanityLevel: light (期望: light)"
+      ]
+    }
+  ]
+}

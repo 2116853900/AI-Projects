@@ -1,0 +1,47 @@
+{
+  "data": [
+    {
+      "id": "page-report",
+      "title": "深度调研报告",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1752316800000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/report.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "image-001",
+      "title": "报告封面配图",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1752316800000,
+      "canvasData": {
+        "x": 0,
+        "y": 1484
+      },
+      "devMetadata": {
+        "imageSrc": "assets/hero-cover.jpg"
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "desktop",
+    "projectName": "深度调研报告",
+    "designLibrary": {
+      "name": "TRAE",
+      "id": "dl_builtin_trae",
+      "version": null,
+      "scope": "built-in-global",
+      "path": "c:\\Users\\heor\\.trae-cn\\design_libraries\\dl_builtin_trae\\TRAE(1)",
+      "versionSource": "metadata.json"
+    }
+  }
+}

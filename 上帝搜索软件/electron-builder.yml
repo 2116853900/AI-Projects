@@ -1,0 +1,49 @@
+appId: com.godsearch.aurora
+productName: "上帝搜索"
+copyright: "Copyright © 2024 GodSearch"
+
+directories:
+  buildResources: build
+  output: dist
+
+files:
+  - out/**/*
+  - "!out/renderer/src/**"
+  - package.json
+
+extraResources:
+  - from: resources/
+    to: resources/
+    filter:
+      - "**/*"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  signingHashAlgorithms:
+    - sha256
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "上帝搜索"
+  deleteAppDataOnUninstall: false
+  displayLanguageSelector: false
+  installerLanguages:
+    - zh_CN
+    - en_US
+  menuCategory: "上帝搜索"
+
+asar: true
+asarUnpack:
+  - "**/*.node"
+  - "**/src-native/**"
+
+compression: maximum
+
+afterPack: "./scripts/after-pack.js"

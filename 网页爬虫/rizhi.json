@@ -1,0 +1,18 @@
+[
+  {
+    "timestamp": "2026-06-21 16:28:59",
+    "url": "https://test.com/forum.php",
+    "username": "testuser",
+    "save_dir": "E:\\test",
+    "start_page": "1",
+    "end_page": "0",
+    "max_workers": 20,
+    "delay_min": "0.2",
+    "delay_max": "0.5",
+    "processed_posts": 10,
+    "total_images": 10,
+    "downloaded_images": 10,
+    "failed_images": 0,
+    "status": "completed"
+  }
+]

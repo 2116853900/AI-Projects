@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SillyNovel - Writing Editor</title>
+    <style id="theme-vars">
+/* SillyNovel Brand Design Tokens */
+/* Warm gray neutral scale + Carmine red accent #B83B3B */
+/* Inspired by TRAE IDE layout structure, adapted for novel creation */
+
+:root {
+  /* === Surface === */
+  --bg-base-default: #1A1B1D;
+  --bg-base-secondary: #222427;
+  --bg-base-tertiary: #2A2D31;
+  --bg-overlay-l1: rgba(224, 226, 242, 0.04);
+  --bg-overlay-l2: rgba(224, 226, 242, 0.06);
+  --bg-overlay-l3: rgba(224, 226, 242, 0.08);
+  --bg-overlay-l4: rgba(224, 226, 242, 0.12);
+  --bg-menu: #202123;
+  --bg-tooltip: #1A1B1D;
+
+  /* === Brand Accent — Carmine Red === */
+  --bg-brand: #B83B3B;
+  --bg-brand-hover: #C94A4A;
+  --bg-brand-disabled: rgba(184, 59, 59, 0.2);
+  --bg-brand-popup: rgba(184, 59, 59, 0.12);
+
+  /* === Invert (light on dark) === */
+  --bg-invert-active: #979AA4;
+  --bg-invert: #DADDE5;
+  --bg-invert-hover: #EDEFF2;
+  --bg-invert-disabled: rgba(224, 226, 242, 0.12);
+
+  /* === Text === */
+  --text-default: #D1D3DB;
+  --text-default-hover: #F5F9FE;
+  --text-default-active: #F5F9FE;
+  --text-secondary: #9599A6;
+  --text-secondary-hover: #D1D3DB;
+  --text-secondary-active: #D1D3DB;
+  --text-tertiary: #666B75;
+  --text-disabled: #666B75;
+  --text-onaccent: #0C0C0D;
+  --text-onbrand: #FFFFFF;
+  --text-brand: #B83B3B;
+  --text-brand-hover: #C94A4A;
+
+  /* === Icon === */
+  --icon-default: #D1D3DB;
+  --icon-default-hover: #F5F9FE;
+  --icon-default-active: #F5F9FE;
+  --icon-secondary: #9599A6;
+  --icon-secondary-hover: #D1D3DB;
+  --icon-secondary-active: #D1D3DB;
+  --icon-tertiary: #666B75;
+  --icon-disabled: #666B75;
+  --icon-onaccent: #0C0C0D;
+  --icon-onbrand: #FFFFFF;
+  --icon-brand: #B83B3B;
+  --icon-brand-hover: #C94A4A;
+
+  /* === Border === */
+  --border-neutral-l1: rgba(224, 226, 242, 0.1);
+  --border-neutral-l2: rgba(224, 226, 242, 0.16);
+  --border-neutral-l3: rgba(224, 226, 242, 0.2);
+  --border-contrast: #FFFFFF;
+  --border-brand: #B83B3B;
+
+  /* === Status === */
+  --status-primary-default: #387BFF;
+  --status-primary-hover: #4C88FF;
+  --status-primary-active: #1759DD;
+  --status-primary-surface-l1: rgba(53, 121, 255, 0.18);
+  --status-primary-surface-l2: rgba(53, 121, 255, 0.28);
+  --status-primary-surface-l3: rgba(53, 121, 255, 0.36);
+  --status-success-default: #33C192;
+  --status-success-hover: #5ED4AD;
+  --status-success-active: #27B082;
+  --status-success-surface-l1: rgba(0, 165, 110, 0.18);
+  --status-success-surface-l2: rgba(0, 165, 110, 0.28);
+  --status-success-surface-l3: rgba(0, 165, 110, 0.36);
+  --status-alert-default: #D29D00;
+  --status-alert-hover: #DFB949;
+  --status-alert-active: #AB8820;
+  --status-alert-surface-l1: rgba(210, 157, 0, 0.16);
+  --status-alert-surface-l2: rgba(210, 157, 0, 0.28);
+  --status-alert-surface-l3: rgba(210, 157, 0, 0.36);
+  --status-warning-default: #D27E24;
+  --status-warning-hover: #D78B28;
+  --status-warning-active: #B46510;
+  --status-warning-surface-l1: rgba(210, 126, 36, 0.16);
+  --status-warning-surface-l2: rgba(210, 126, 36, 0.28);
+  --status-warning-surface-l3: rgba(210, 126, 36, 0.36);
+  --status-error-default: #F65A5A;
+  --status-error-hover: #F86262;
+  --status-error-active: #B33636;
+  --status-error-surface-l1: rgba(246, 70, 70, 0.18);
+  --status-error-surface-l2: rgba(246, 70, 70, 0.28);
+  --status-error-surface-l3: rgba(246, 70, 70, 0.36);
+
+  /* === Accent warm palette for category chips === */
+  --accent-coral: #FF9392;
+  --accent-amber: #DCB364;
+  --accent-lime: #8ACB3A;
+  --accent-teal: #2DD288;
+  --accent-cyan: #04CBE5;
+  --accent-blue: #7BB8FF;
+  --accent-slate: #AFB9CF;
+  --accent-violet: #BFA5FF;
+  --accent-magenta: #EC93FF;
+
+  /* === Typography === */
+  --font-family-default: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --font-family-heading: "SF Pro", system-ui, -apple-system, sans-serif;
+  --font-family-mono: "JetBrains Mono", "Fira Code", system-ui, monospace;
+  --font-family-serif: "Georgia", "Noto Serif SC", serif;
+
+  /* Body */
+  --body-xs-font-family: var(--font-family-default);
+  --body-xs-font-size: 10px;
+  --body-xs-font-weight: 400;
+  --body-xs-line-height: 14px;
+  --body-sm-font-family: var(--font-family-default);
+  --body-sm-font-size: 11px;
+  --body-sm-font-weight: 400;
+  --body-sm-line-height: 16px;
+  --body-sm-strong-font-family: var(--font-family-default);
+  --body-sm-strong-font-size: 11px;
+  --body-sm-strong-font-weight: 500;
+  --body-sm-strong-line-height: 16px;
+  --body-md-font-family: var(--font-family-default);
+  --body-md-font-size: 12px;
+  --body-md-font-weight: 400;
+  --body-md-line-height: 18px;
+  --body-md-strong-font-family: var(--font-family-default);
+  --body-md-strong-font-size: 12px;
+  --body-md-strong-font-weight: 500;
+  --body-md-strong-line-height: 18px;
+  --body-base-font-family: var(--font-family-default);
+  --body-base-font-size: 13px;
+  --body-base-font-weight: 400;
+  --body-base-line-height: 20px;
+  --body-base-strong-font-family: var(--font-family-default);
+  --body-base-strong-font-size: 13px;
+  --body-base-strong-font-weight: 500;
+  --body-base-strong-line-height: 20px;
+
+  /* Headings */
+  --heading-3xs-font-family: var(--font-family-default);
+  --heading-3xs-font-size: 11px;
+  --heading-3xs-font-weight: 600;
+  --heading-3xs-line-height: 16px;
+  --heading-2xs-font-family: var(--font-family-default);
+  --heading-2xs-font-size: 12px;
+  --heading-2xs-font-weight: 600;
+  --heading-2xs-line-height: 18px;
+  --heading-xs-font-family: var(--font-family-default);
+  --heading-xs-font-size: 13px;
+  --heading-xs-font-weight: 600;
+  --heading-xs-line-height: 20px;
+  --heading-sm-font-family: var(--font-family-heading);
+  --heading-sm-font-size: 16px;
+  --heading-sm-font-weight: 600;
+  --heading-sm-line-height: 24px;
+  --heading-md-font-family: var(--font-family-heading);
+  --heading-md-font-size: 20px;
+  --heading-md-font-weight: 600;
+  --heading-md-line-height: 28px;
+  --heading-lg-font-family: var(--font-family-heading);
+  --heading-lg-font-size: 22px;
+  --heading-lg-font-weight: 600;
+  --heading-lg-line-height: 30px;
+  --heading-xl-font-family: var(--font-family-heading);
+  --heading-xl-font-size: 24px;
+  --heading-xl-font-weight: 600;
+  --heading-xl-line-height: 32px;
+  --heading-2xl-font-family: var(--font-family-heading);
+  --heading-2xl-font-size: 28px;
+  --heading-2xl-font-weight: 600;
+  --heading-2xl-line-height: 36px;
+  --heading-3xl-font-family: var(--font-family-heading);
+  --heading-3xl-font-size: 32px;
+  --heading-3xl-font-weight: 600;
+  --heading-3xl-line-height: 40px;
+
+  /* Code */
+  --code-editor-font-family: var(--font-family-mono);
+  --code-editor-font-size: 13px;
+  --code-editor-font-weight: 450;
+  --code-editor-line-height: 20px;
+  --code-terminal-font-family: var(--font-family-mono);
+  --code-terminal-font-size: 12px;
+  --code-terminal-font-weight: 450;
+  --code-terminal-line-height: 18px;
+
+  /* === Radius === */
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-full: 9999px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+
+  /* === Spacers === */
+  --spacer-0: 0px;
+  --spacer-4: 4px;
+  --spacer-6: 6px;
+  --spacer-8: 8px;
+  --spacer-12: 12px;
+  --spacer-16: 16px;
+  --spacer-24: 24px;
+  --spacer-32: 32px;
+  --spacer-40: 40px;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-primary: var(--bg-brand);
+    --color-foreground: var(--text-default);
+    --color-background: var(--bg-base-default);
+    --color-muted: var(--text-secondary);
+    --color-accent: var(--bg-brand);
+    --color-card: var(--bg-base-secondary);
+    --color-border: var(--border-neutral-l1);
+  }
+
+  @layer base {
+    body { background: var(--status-background); color: var(--status-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ TITLEBAR ============ -->
+  <div id="titlebar">
+    <div class="titlebar-left">
+      <div class="traffic-lights">
+        <button class="traffic-light close"></button>
+        <button class="traffic-light minimize"></button>
+        <button class="traffic-light maximize"></button>
+      </div>
+      <div class="logo-group">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+        <span class="logo-text">SillyNovel</span>
+      </div>
+      <div class="project-selector">
+        <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"/></svg>
+        <span>我的第一本小说</span>
+        <span class="version-badge">v0.3</span>
+        <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+
+    <div class="titlebar-center">
+      <button class="nav-btn" title="Back">
+        <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button class="nav-btn" title="Forward">
+        <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <div class="search-bar" tabindex="0">
+        <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>搜索...</span>
+        <span class="search-shortcut">Ctrl+K</span>
+      </div>
+    </div>
+
+    <div class="titlebar-right">
+      <button class="toggle-btn" title="Toggle Chapter Sidebar">
+        <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+      </button>
+      <button class="toggle-btn context-toggle-btn" title="Toggle Context Panel" id="contextToggleBtn">
+        <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
+      </button>
+      <div class="avatar">林</div>
+    </div>
+  </div>
+
+  <!-- ============ ACTIVITY RAIL ============ -->
+  <div id="rail">
+    <!-- Write (active) -->
+    <button class="rail-icon active" title="写作编辑器">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+    </button>
+    <!-- Characters -->
+    <button class="rail-icon" title="角色工坊">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+    <!-- World Book -->
+    <button class="rail-icon" title="世界书">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+    </button>
+    <!-- Style Lab -->
+    <button class="rail-icon" title="风格实验室">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+    </button>
+    <!-- Theater -->
+    <button class="rail-icon" title="角色剧场">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1"/><path d="M2 2l8 18"/><path d="M6 12l4-2"/><path d="M7.5 7.5 11 10"/></svg>
+    </button>
+    <div class="rail-spacer"></div>
+    <!-- Settings -->
+    <button class="rail-icon" title="设置">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+  </div>
+
+  <!-- ============ CHAPTER SIDEBAR ============ -->
+  <div id="sidebar">
+    <div class="sidebar-header">
+      <h3>章节导航</h3>
+      <div class="sidebar-actions">
+        <button title="新建章节">
+          <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </button>
+        <button title="折叠全部">
+          <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="chapter-tree">
+      <!-- Book root -->
+      <div class="tree-item volume">
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>我的第一本小说</span>
+      </div>
+
+      <!-- Volume 1 -->
+      <div class="tree-children">
+        <div class="tree-item volume">
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>第一卷：启程</span>
+        </div>
+        <div class="tree-children">
+          <div class="tree-item active">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>第一章 雨夜</span>
+            <span class="wc-badge">12,847</span>
+          </div>
+          <div class="tree-item">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>第二章 相遇</span>
+            <span class="wc-badge">8,432</span>
+          </div>
+          <div class="tree-item">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>第三章 转折</span>
+            <span class="wc-badge">3,210</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Volume 2 -->
+      <div class="tree-children">
+        <div class="tree-item volume">
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>第二卷：暗流</span>
+        </div>
+        <div class="tree-children">
+          <div class="tree-item">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>第四章 迷雾</span>
+            <span class="wc-badge">—</span>
+          </div>
+          <div class="tree-item">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>第五章 真相</span>
+            <span class="wc-badge">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ EDITOR AREA ============ -->
+  <div id="editor">
+    <!-- Tabs -->
+    <div class="editor-tabs">
+      <div class="tab active">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>第一章 雨夜.md</span>
+        <svg class="tab-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </div>
+      <div class="tab">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>第二章 相遇.md</span>
+        <svg class="tab-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </div>
+      <button class="tab-new" title="新建标签页">
+        <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      </button>
+    </div>
+
+    <!-- Main editor surface with novel content -->
+    <div class="editor-surface" style="position:relative">
+      <div class="editor-content">
+        <div class="novel-title">第一章 雨夜</div>
+        <div class="novel-body">
+          <p>深秋的雨夜总是带着一种令人不安的寂静。路灯在雨幕中投下昏黄的光晕，将整条街道笼罩在一片朦胧之中。李铭裹紧了风衣，沿着湿漉漉的人行道快步前行，身后留下一串被雨水模糊的脚印。</p>
+          <p>他已经在这个城市生活了三年，却始终觉得自己只是一个过客。白天在写字楼里日复一日地处理着永远做不完的数据报告，夜晚回到那间不到三十平米的出租屋，面对的只有冰冷的墙壁和窗外永不停歇的雨声。</p>
+          <p>转过一个街角时，他注意到前方巷口有一点微弱的光亮。那是一间他从未留意过的小书店——或者说，曾经是书店的地方。褪色的招牌上写着"渡口书屋"四个字，在雨水冲刷下已经模糊不清。橱窗里亮着一盏老旧的台灯，橘色的灯光透过蒙尘的玻璃，在雨幕中散发着温暖却遥远的气息。</p>
+          <p>李铭的脚步不自觉地放慢了。他不知道自己为什么会被这样一间不起眼的小店吸引，但有一种说不清的直觉告诉他，<span class="selection-highlight">今夜的某些事情将会因此不同</span><span class="cursor"></span>。</p>
+        </div>
+      </div>
+
+      <!-- Floating AI toolbar — compact pill near text selection, draggable -->
+      <div class="floating-toolbar" id="floatingToolbar">
+        <span class="toolbar-drag-handle" title="拖拽移动">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="4" cy="2" r="1" fill="currentColor"/><circle cx="8" cy="2" r="1" fill="currentColor"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="8" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="10" r="1" fill="currentColor"/><circle cx="8" cy="10" r="1" fill="currentColor"/></svg>
+        </span>
+        <button class="toolbar-btn primary" title="AI 续写 (Ctrl+Enter)">续写</button>
+        <div class="toolbar-divider"></div>
+        <button class="toolbar-btn" title="仿写润色">仿写</button>
+        <button class="toolbar-btn" title="询问角色">询问角色</button>
+        <button class="toolbar-btn" title="插入世界书条目">世界书</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CONTEXT PANEL ============ -->
+  <div id="context">
+    <div class="context-header">
+      <h3>上下文面板</h3>
+      <button class="context-collapse-btn" title="折叠面板" id="contextCollapseBtn">
+        <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="context-body">
+
+      <!-- Active World Book Entries -->
+      <div class="context-section">
+        <div class="context-section-title">活跃世界书条目</div>
+
+        <!-- Entry 1: injected — default collapsed -->
+        <div class="wb-entry injected" data-expandable>
+          <div class="wb-entry-row" onclick="this.parentElement.classList.toggle('expanded')">
+            <svg class="wb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <div class="wb-entry-title">渡口书屋</div>
+            <span class="injected-dot-static"></span>
+          </div>
+          <div class="wb-keywords">
+            <span class="keyword-badge">渡口书屋</span>
+            <span class="keyword-badge">书店</span>
+            <span class="keyword-badge">老城区</span>
+          </div>
+          <div class="wb-entry-desc">位于城市老城区巷口的二手书店，店主为一位年迈的老者。书店据传已有五十余年历史，常年弥漫着纸张与旧木的气味。</div>
+        </div>
+
+        <!-- Entry 2: injected — default collapsed -->
+        <div class="wb-entry injected" data-expandable>
+          <div class="wb-entry-row" onclick="this.parentElement.classList.toggle('expanded')">
+            <svg class="wb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <div class="wb-entry-title">深秋雨夜</div>
+            <span class="injected-dot-static"></span>
+          </div>
+          <div class="wb-keywords">
+            <span class="keyword-badge">雨</span>
+            <span class="keyword-badge">秋夜</span>
+            <span class="keyword-badge">寒冷</span>
+            <span class="keyword-badge">孤独</span>
+          </div>
+          <div class="wb-entry-desc">故事开篇的天气设定。深秋季节的夜晚持续降雨，气温约12-15度，能见度低。适合营造孤独、迷茫的氛围。</div>
+        </div>
+
+        <!-- Entry 3: not injected — default collapsed -->
+        <div class="wb-entry" data-expandable>
+          <div class="wb-entry-row" onclick="this.parentElement.classList.toggle('expanded')">
+            <svg class="wb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <div class="wb-entry-title">城市背景</div>
+          </div>
+          <div class="wb-keywords">
+            <span class="keyword-badge">城市</span>
+            <span class="keyword-badge">沿海</span>
+            <span class="keyword-badge">老城区</span>
+          </div>
+          <div class="wb-entry-desc">故事发生在一座不知名的沿海城市。城市兼具现代与传统风貌，老城区保留了大量民国时期的建筑。</div>
+        </div>
+      </div>
+
+      <!-- Scene Characters -->
+      <div class="context-section">
+        <div class="context-section-title">场景角色</div>
+        <div class="scene-characters">
+          <div class="char-card">
+            <div class="char-avatar char-a">李</div>
+            <div class="char-info">
+              <span class="char-name">李铭</span>
+              <span class="char-role">主角 · 视角人物</span>
+            </div>
+          </div>
+          <div class="char-card">
+            <div class="char-avatar char-b">书</div>
+            <div class="char-info">
+              <span class="char-name">老者（书店店主）</span>
+              <span class="char-role">配角 · 未出场</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Style Role -->
+      <div class="context-section">
+        <div class="context-section-title">当前风格角色</div>
+        <div class="style-card">
+          <div class="style-card-header">
+            <div class="style-icon">
+              <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+            </div>
+            <span class="style-name">文学现实主义</span>
+          </div>
+          <div class="style-meta">注重细腻的心理描写与环境氛围营造，语言朴素而不失诗意。叙事节奏舒缓，善于在平凡的日常中捕捉人物的内心世界。</div>
+          <div class="style-tags">
+            <span class="style-tag">心理描写</span>
+            <span class="style-tag">环境渲染</span>
+            <span class="style-tag">舒缓节奏</span>
+            <span class="style-tag">第三人称</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ STATUS BAR ============ -->
+  <div id="statusbar">
+    <div class="status-left">
+      <div class="status-item">
+        <span class="status-dot saved"></span>
+        <span>已保存</span>
+      </div>
+      <div class="status-separator"></div>
+      <div class="status-item">
+        <span>字数: 12,847</span>
+        <div class="word-progress">
+          <div class="word-progress-fill" style="width: 64.2%"></div>
+        </div>
+      </div>
+      <div class="status-separator"></div>
+      <div class="status-item">第一章 雨夜</div>
+    </div>
+    <div class="status-right">
+      <div class="status-item">
+        <span class="status-dot ai-active"></span>
+        <span>DeepSeek-V3</span>
+      </div>
+      <div class="status-separator"></div>
+      <div class="status-item">UTF-8</div>
+      <div class="status-separator"></div>
+      <div class="status-item">第一章 3/5</div>
+    </div>
+  </div>
+
+</div>
+
+    <style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden;background:var(--bg-base-default);color:var(--text-default);font-family:var(--font-family-default);font-size:var(--body-base-font-size);line-height:var(--body-base-line-height)}
+
+/* === APP GRID === */
+#app{display:grid;width:100vw;height:100vh;grid-template-rows:40px 1fr 24px;grid-template-columns:60px 220px 1fr 280px;grid-template-areas:"titlebar titlebar titlebar titlebar" "rail sidebar editor context" "statusbar statusbar statusbar statusbar"}
+/* Collapsed context panel state */
+#app.context-collapsed{grid-template-columns:60px 220px 1fr 0px}
+
+/* === TITLEBAR === */
+#titlebar{grid-area:titlebar;display:flex;align-items:center;justify-content:space-between;padding:0 var(--spacer-16);background:var(--bg-base-default);border-bottom:1px solid var(--border-neutral-l1);user-select:none;-webkit-app-region:drag;z-index:100}
+.titlebar-left{display:flex;align-items:center;gap:var(--spacer-16);-webkit-app-region:no-drag}
+.traffic-lights{display:flex;gap:8px;align-items:center}
+.traffic-light{width:12px;height:12px;border-radius:50%;border:none;cursor:pointer}
+.traffic-light.close{background:#FF5F57}
+.traffic-light.minimize{background:#FEBC2E}
+.traffic-light.maximize{background:#28C840}
+.logo-group{display:flex;align-items:center;gap:var(--spacer-6)}
+.logo-icon{width:18px;height:18px;color:var(--bg-brand)}
+.logo-text{font-family:var(--font-family-heading);font-size:var(--heading-2xs-font-size);font-weight:600;color:var(--text-default)}
+.project-selector{display:flex;align-items:center;gap:var(--spacer-6);padding:4px 10px;border-radius:var(--radius-4);background:var(--bg-overlay-l1);color:var(--text-secondary);font-size:var(--body-sm-font-size);cursor:pointer;border:1px solid var(--border-neutral-l1)}
+.project-selector:hover{background:var(--bg-overlay-l2);color:var(--text-default)}
+.project-selector .version-badge{background:var(--bg-brand);color:var(--text-onbrand);font-size:9px;font-weight:600;padding:1px 5px;border-radius:var(--radius-full)}
+.titlebar-center{display:flex;align-items:center;gap:var(--spacer-8)}
+.nav-btn{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-4);border:none;background:transparent;color:var(--icon-secondary);cursor:pointer}
+.nav-btn:hover{background:var(--bg-overlay-l2);color:var(--icon-default)}
+.search-bar{display:flex;align-items:center;gap:var(--spacer-6);padding:4px 12px 4px 8px;border-radius:var(--radius-4);background:var(--bg-overlay-l1);border:1px solid var(--border-neutral-l1);color:var(--text-secondary);font-size:var(--body-sm-font-size);cursor:pointer}
+.search-bar:hover{background:var(--bg-overlay-l2);color:var(--text-default)}
+.search-bar svg{flex-shrink:0}
+.search-shortcut{margin-left:auto;padding:2px 6px;border-radius:var(--radius-2);background:var(--bg-overlay-l3);color:var(--text-tertiary);font-size:9px;font-family:var(--font-family-default)}
+.titlebar-right{display:flex;align-items:center;gap:var(--spacer-8)}
+.toggle-btn{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-4);border:none;background:transparent;color:var(--icon-secondary);cursor:pointer}
+.toggle-btn:hover{background:var(--bg-overlay-l2);color:var(--icon-default)}
+.toggle-btn.active-toggle{background:var(--bg-brand-popup);color:var(--icon-brand)}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--bg-brand);color:var(--text-onbrand);display:flex;align-items:center;justify-content:center;font-size:var(--body-xs-font-size);font-weight:600;cursor:pointer}
+
+/* === ACTIVITY RAIL === */
+#rail{grid-area:rail;display:flex;flex-direction:column;align-items:center;padding:var(--spacer-12) 0;background:var(--bg-base-secondary);border-right:1px solid var(--border-neutral-l1)}
+.rail-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-6);border:none;background:transparent;color:var(--icon-secondary);cursor:pointer;position:relative;margin-bottom:var(--spacer-4)}
+.rail-icon:hover{background:var(--bg-overlay-l2);color:var(--icon-default)}
+.rail-icon.active{background:var(--bg-brand-popup);color:var(--icon-brand)}
+.rail-icon.active::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--bg-brand);border-radius:0 2px 2px 0}
+.rail-icon svg{width:20px;height:20px}
+.rail-spacer{flex:1}
+
+/* === CHAPTER SIDEBAR === */
+#sidebar{grid-area:sidebar;display:flex;flex-direction:column;background:var(--bg-base-secondary);border-right:1px solid var(--border-neutral-l1);overflow:hidden}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:var(--spacer-12) var(--spacer-12) var(--spacer-8);user-select:none}
+.sidebar-header h3{font-size:var(--heading-3xs-font-size);font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px}
+.sidebar-actions{display:flex;gap:var(--spacer-4)}
+.sidebar-actions button{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-4);border:none;background:transparent;color:var(--icon-tertiary);cursor:pointer}
+.sidebar-actions button:hover{background:var(--bg-overlay-l2);color:var(--icon-default)}
+.chapter-tree{flex:1;overflow-y:auto;padding:var(--spacer-4) var(--spacer-8)}
+.chapter-tree::-webkit-scrollbar{width:6px}
+.chapter-tree::-webkit-scrollbar-thumb{background:transparent;border-radius:3px}
+.chapter-tree:hover::-webkit-scrollbar-thumb{background:var(--border-neutral-l2)}
+.tree-item{display:flex;align-items:center;gap:var(--spacer-6);padding:var(--spacer-4) var(--spacer-8);border-radius:var(--radius-4);cursor:pointer;color:var(--text-secondary);font-size:var(--body-sm-font-size);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree-item:hover{background:var(--bg-overlay-l2);color:var(--text-default)}
+.tree-item.active{background:var(--bg-brand-popup);color:var(--text-default)}
+.tree-item.volume{font-weight:500;color:var(--text-default);font-size:var(--body-sm-strong-font-size)}
+.tree-item svg{flex-shrink:0}
+.tree-item .chevron{width:16px;height:16px;color:var(--icon-tertiary)}
+.tree-item .file-icon{width:14px;height:14px;color:var(--icon-tertiary)}
+.tree-item.active .file-icon{color:var(--icon-brand)}
+.tree-children{padding-left:var(--spacer-16)}
+/* Word count badges in chapter sidebar */
+.wc-badge{margin-left:auto;padding:0 6px;border-radius:var(--radius-full);font-size:9px;font-weight:500;color:var(--text-tertiary);background:var(--bg-overlay-l1);flex-shrink:0;line-height:16px}
+.tree-item.active .wc-badge{color:var(--icon-brand);background:var(--bg-brand-popup)}
+
+/* === EDITOR AREA === */
+#editor{grid-area:editor;display:flex;flex-direction:column;overflow:hidden}
+.editor-tabs{display:flex;align-items:center;height:36px;background:var(--bg-base-secondary);border-bottom:1px solid var(--border-neutral-l1);overflow-x:auto;flex-shrink:0}
+.editor-tabs::-webkit-scrollbar{height:0}
+.tab{display:flex;align-items:center;gap:var(--spacer-6);padding:0 var(--spacer-12);height:100%;cursor:pointer;color:var(--text-secondary);font-size:var(--body-sm-font-size);border-right:1px solid var(--border-neutral-l1);white-space:nowrap;position:relative}
+.tab:hover{color:var(--text-default);background:var(--bg-overlay-l1)}
+.tab.active{color:var(--text-default);background:var(--bg-base-default)}
+.tab.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--bg-brand)}
+.tab .tab-icon{width:14px;height:14px;color:var(--icon-tertiary)}
+.tab.active .tab-icon{color:var(--icon-brand)}
+.tab .tab-close{width:16px;height:16px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-2);color:var(--icon-tertiary);cursor:pointer;opacity:0;transition:opacity 0.15s}
+.tab:hover .tab-close,.tab.active .tab-close{opacity:1}
+.tab .tab-close:hover{background:var(--bg-overlay-l3);color:var(--icon-default)}
+.tab .modified-dot{width:8px;height:8px;border-radius:50%;background:var(--icon-brand);flex-shrink:0}
+.tab-new{display:flex;align-items:center;justify-content:center;width:36px;height:100%;cursor:pointer;color:var(--icon-tertiary);border:none;background:transparent}
+.tab-new:hover{background:var(--bg-overlay-l1);color:var(--icon-default)}
+
+/* === MAIN EDITOR SURFACE === */
+/* Reduced padding: 48px sides; max-width 740px; subtle paper texture */
+.editor-surface{flex:1;overflow-y:auto;display:flex;justify-content:center;padding:var(--spacer-40) 48px var(--spacer-80);background:linear-gradient(135deg, var(--bg-base-default) 0%, rgba(255,255,255,0.01) 100%)}
+.editor-surface::-webkit-scrollbar{width:6px}
+.editor-surface::-webkit-scrollbar-thumb{background:transparent;border-radius:3px}
+.editor-surface:hover::-webkit-scrollbar-thumb{background:var(--border-neutral-l2)}
+.editor-content{max-width:740px;width:100%}
+.novel-title{font-family:var(--font-family-serif);font-size:28px;font-weight:400;color:var(--text-default);text-align:center;margin-bottom:var(--spacer-32);line-height:1.4}
+.novel-body{font-family:var(--font-family-serif);font-size:16px;line-height:1.9;color:var(--text-default);text-align:justify}
+.novel-body p{margin-bottom:var(--spacer-16);text-indent:2em}
+.novel-body .selection-highlight{background:var(--bg-brand-popup);border-radius:2px;padding:0 1px}
+.novel-body .cursor{display:inline-block;width:2px;height:1.2em;background:var(--bg-brand);vertical-align:text-bottom;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* === FLOATING TOOLBAR — compact pill near selection === */
+.floating-toolbar{position:absolute;background:var(--bg-base-tertiary);border:1px solid var(--border-neutral-l2);border-radius:20px;padding:4px 4px 4px 2px;display:flex;align-items:center;gap:var(--spacer-2);box-shadow:0 4px 16px rgba(0,0,0,0.3);z-index:50;top:180px;left:380px;user-select:none}
+.floating-toolbar .toolbar-drag-handle{display:flex;align-items:center;justify-content:center;width:20px;height:20px;cursor:grab;color:var(--text-tertiary);border-radius:var(--radius-4);flex-shrink:0;margin-right:2px;transition:color 0.15s,background 0.15s}
+.floating-toolbar .toolbar-drag-handle:hover{color:var(--text-secondary);background:var(--bg-overlay-l2)}
+.floating-toolbar .toolbar-drag-handle:active{cursor:grabbing}
+.toolbar-btn{display:flex;align-items:center;padding:4px 10px;border-radius:16px;border:none;background:transparent;color:var(--text-default);font-size:11px;cursor:pointer;white-space:nowrap;font-family:var(--font-family-default)}
+.toolbar-btn:hover{background:var(--bg-overlay-l2)}
+.toolbar-btn.primary{background:var(--bg-brand);color:var(--text-onbrand);font-weight:500}
+.toolbar-btn.primary:hover{background:var(--bg-brand-hover)}
+.toolbar-divider{width:1px;height:12px;background:var(--border-neutral-l2)}
+
+/* === CONTEXT PANEL === */
+#context{grid-area:context;display:flex;flex-direction:column;background:var(--bg-base-secondary);border-left:1px solid var(--border-neutral-l1);overflow:hidden;transition:width 0.25s ease,padding 0.25s ease,opacity 0.2s ease}
+/* Collapsed state */
+#app.context-collapsed #context{width:0;padding:0;overflow:hidden;border-left:none;opacity:0}
+.context-header{display:flex;align-items:center;justify-content:space-between;padding:var(--spacer-12) var(--spacer-12) var(--spacer-8);user-select:none}
+.context-header h3{font-size:var(--heading-3xs-font-size);font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px}
+.context-collapse-btn{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-4);border:none;background:transparent;color:var(--icon-tertiary);cursor:pointer}
+.context-collapse-btn:hover{background:var(--bg-overlay-l2);color:var(--icon-default)}
+.context-body{flex:1;overflow-y:auto;padding:var(--spacer-8) var(--spacer-12)}
+.context-body::-webkit-scrollbar{width:6px}
+.context-body::-webkit-scrollbar-thumb{background:transparent;border-radius:3px}
+.context-body:hover::-webkit-scrollbar-thumb{background:var(--border-neutral-l2)}
+.context-section{margin-bottom:var(--spacer-16)}
+.context-section-title{font-size:var(--body-xs-font-size);font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:var(--spacer-8)}
+
+/* World book entries — default collapsed */
+.wb-entry{padding:var(--spacer-8) var(--spacer-10);background:var(--bg-overlay-l1);border-radius:var(--radius-4);border-left:3px solid var(--border-neutral-l1);margin-bottom:var(--spacer-6)}
+.wb-entry.injected{border-left-color:var(--bg-brand);background:var(--bg-brand-popup)}
+.wb-entry-row{display:flex;align-items:center;gap:var(--spacer-6);cursor:pointer}
+.wb-chevron{width:12px;height:12px;color:var(--icon-tertiary);flex-shrink:0;transition:transform 0.15s ease}
+.wb-entry.expanded .wb-chevron{transform:rotate(180deg)}
+.wb-entry-title{font-size:var(--body-sm-strong-font-size);color:var(--text-default)}
+.wb-entry-desc{font-size:var(--body-xs-font-size);color:var(--text-tertiary);line-height:var(--body-sm-line-height);margin-bottom:var(--spacer-6);max-height:0;overflow:hidden;opacity:0;transition:max-height 0.2s ease,opacity 0.2s ease,margin 0.2s ease}
+.wb-entry.expanded .wb-entry-desc{max-height:200px;opacity:1;margin-top:var(--spacer-6)}
+.wb-keywords{display:flex;flex-wrap:wrap;gap:var(--spacer-4);max-height:0;overflow:hidden;opacity:0;transition:max-height 0.2s ease,opacity 0.2s ease}
+/* Always show keywords on injected entries for at-a-glance info */
+.wb-entry.injected .wb-keywords,
+.wb-entry.expanded .wb-keywords{max-height:200px;opacity:1}
+.keyword-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--radius-full);font-size:9px;font-weight:600;background:var(--bg-overlay-l3);color:var(--text-secondary);border:1px solid var(--border-neutral-l1)}
+.wb-entry.injected .keyword-badge{border-color:var(--bg-brand);color:var(--icon-brand)}
+/* Static injected dot — no pulsing animation */
+.injected-dot-static{width:6px;height:6px;border-radius:50%;background:var(--bg-brand);flex-shrink:0;margin-left:auto}
+
+/* Scene characters */
+.scene-characters{display:flex;flex-direction:column;gap:var(--spacer-6)}
+.char-card{display:flex;align-items:center;gap:var(--spacer-8);padding:var(--spacer-8);background:var(--bg-overlay-l1);border-radius:var(--radius-4);cursor:pointer}
+.char-card:hover{background:var(--bg-overlay-l2)}
+.char-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--body-sm-strong-font-size);font-weight:600;color:var(--text-onbrand);flex-shrink:0}
+.char-avatar.char-a{background:var(--accent-blue)}
+.char-avatar.char-b{background:var(--accent-coral)}
+.char-avatar.char-c{background:var(--accent-teal)}
+.char-info{display:flex;flex-direction:column}
+.char-name{font-size:var(--body-sm-strong-font-size);color:var(--text-default)}
+.char-role{font-size:var(--body-xs-font-size);color:var(--text-tertiary)}
+
+/* Style role card */
+.style-card{padding:var(--spacer-10);background:var(--bg-overlay-l1);border-radius:var(--radius-6);border:1px solid var(--border-neutral-l1)}
+.style-card-header{display:flex;align-items:center;gap:var(--spacer-6);margin-bottom:var(--style-icon);margin-bottom:var(--spacer-8)}
+.style-icon{width:28px;height:28px;border-radius:var(--radius-4);background:var(--bg-brand-popup);color:var(--icon-brand);display:flex;align-items:center;justify-content:center}
+.style-name{font-size:var(--body-sm-strong-font-size);color:var(--text-default)}
+.style-meta{font-size:var(--body-xs-font-size);color:var(--text-tertiary);line-height:var(--body-sm-line-height)}
+.style-tags{display:flex;flex-wrap:wrap;gap:var(--spacer-4);margin-top:var(--spacer-8)}
+.style-tag{padding:2px 8px;border-radius:var(--radius-full);font-size:9px;background:var(--bg-overlay-l2);color:var(--text-secondary)}
+
+/* === STATUS BAR === */
+#statusbar{grid-area:statusbar;display:flex;align-items:center;justify-content:space-between;padding:0 var(--spacer-12);background:var(--bg-base-secondary);border-top:1px solid var(--border-neutral-l1);font-size:var(--body-xs-font-size);color:var(--text-tertiary);user-select:none}
+.status-left{display:flex;align-items:center;gap:var(--spacer-12)}
+.status-right{display:flex;align-items:center;gap:var(--spacer-12)}
+.status-item{display:flex;flex-direction:column;align-items:flex-start;cursor:default}
+.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.status-dot.saved{background:var(--status-success-default)}
+.status-dot.unsaved{background:var(--status-alert-default)}
+.status-dot.ai-active{background:var(--status-primary-default);animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:0.5}50%{opacity:1}}
+.status-separator{width:1px;height:12px;background:var(--border-neutral-l1)}
+/* Word count progress bar in status bar */
+.word-progress{width:100%;height:2px;background:var(--bg-overlay-l3);border-radius:1px;margin-top:2px;overflow:hidden}
+.word-progress-fill{height:100%;background:var(--bg-brand);border-radius:1px;transition:width 0.3s ease}
+
+/* === SVG ICON HELPERS === */
+.icon-16{width:16px;height:16px}
+.icon-20{width:20px;height:20px}
+    </style>
+
+    <script>
+    // Context panel collapse toggle
+    document.getElementById('contextCollapseBtn').addEventListener('click', function() {
+      var app = document.getElementById('app');
+      app.classList.toggle('context-collapsed');
+      var btn = document.getElementById('contextToggleBtn');
+      btn.classList.toggle('active-toggle');
+    });
+    document.getElementById('contextToggleBtn').addEventListener('click', function() {
+      var app = document.getElementById('app');
+      app.classList.toggle('context-collapsed');
+      this.classList.toggle('active-toggle');
+    });
+
+    // Floating toolbar drag
+    (function() {
+      var toolbar = document.getElementById('floatingToolbar');
+      var handle = toolbar.querySelector('.toolbar-drag-handle');
+      var surface = document.querySelector('.editor-surface');
+      var isDragging = false, startX, startY, startLeft, startTop;
+
+      handle.addEventListener('mousedown', function(e) {
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        startLeft = toolbar.offsetLeft;
+        startTop = toolbar.offsetTop;
+        toolbar.style.transition = 'none';
+        e.preventDefault();
+      });
+
+      document.addEventListener('mousemove', function(e) {
+        if (!isDragging) return;
+        var rect = surface.getBoundingClientRect();
+        var dx = e.clientX - startX;
+        var dy = e.clientY - startY;
+        var newLeft = Math.max(0, Math.min(rect.width - toolbar.offsetWidth, startLeft + dx));
+        var newTop = Math.max(0, Math.min(rect.height - toolbar.offsetHeight, startTop + dy));
+        toolbar.style.left = newLeft + 'px';
+        toolbar.style.top = newTop + 'px';
+      });
+
+      document.addEventListener('mouseup', function() {
+        if (isDragging) {
+          isDragging = false;
+          toolbar.style.transition = '';
+        }
+      });
+    })();
+    </script>
+</body>
+</html>

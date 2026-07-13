@@ -1,0 +1,41 @@
+{
+  "T1": {
+    "pass": true,
+    "evidence": "P_B 角色列表 0 条，不包含 RA(4e6c8c39-b467-4062-8d23-f674bd5180db)。角色: []"
+  },
+  "T2": {
+    "pass": true,
+    "evidence": "P_B 世界书 0 条，不包含 WA(ed7682bb-f5bb-4ba2-9e82-432f054f96e3)。条目: []"
+  },
+  "T3": {
+    "pass": true,
+    "evidence": "P_B 风格卡 0 条 不包含 SA; currentStyleId=null (已重置); 切回 P_A 后 SA 可见",
+    "styleCardsCount": 0,
+    "currentStyleId": null
+  },
+  "T4": {
+    "pass": true,
+    "evidence": "P_B 剧场 0 条消息, 不包含测试消息; 切回 P_A 0 条, 测试消息已消失",
+    "messagesCount": 0
+  },
+  "T5": {
+    "pass": true,
+    "evidence": "currentProjectId=c7ff5129-b1c0-4029-9d8a-2d57a7e7b65b; 角色 store=0 vs DB=0 ✓; 风格 store=0 vs DB=0 ✓; 世界书=0; 剧场=0",
+    "dbMatch": true
+  },
+  "T6": {
+    "pass": true,
+    "evidence": "角色=0, 世界书=0, 风格卡=0, 剧场=0",
+    "emptyStores": true
+  },
+  "T7": {
+    "pass": true,
+    "evidence": "删除前 currentProjectId=77fad3aa-4cc2-4710-967f-e3c1e8bcd26d; 删除后=9ced28a3-2ef8-4605-8679-5eba430ba3ca (已切换); 角色=0 风格卡=0 剧场=0"
+  },
+  "T8": {
+    "pass": true,
+    "evidence": "10次切换后 currentProjectId=9ced28a3-2ef8-4605-8679-5eba430ba3ca (期望 9ced28a3-2ef8-4605-8679-5eba430ba3ca); 应用存活=true; 角色=0 风格卡=0; heap 10MB → 10MB",
+    "finalProjectId": "9ced28a3-2ef8-4605-8679-5eba430ba3ca",
+    "appAlive": true
+  }
+}

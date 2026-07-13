@@ -1,0 +1,43 @@
+.glass {
+  background: var(--bg-glass);
+}
+
+.glass-light {
+  background: var(--bg-tertiary);
+}
+
+.glass-heavy {
+  background: var(--bg-primary);
+}
+
+.glass-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+}
+
+.acrylic-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.acrylic-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-primary);
+  z-index: -1;
+}
+
+.mica-surface {
+  position: relative;
+  background: var(--bg-secondary);
+}
+
+.window-drag-region {
+  -webkit-app-region: drag;
+}
+
+.window-no-drag {
+  -webkit-app-region: no-drag;
+}

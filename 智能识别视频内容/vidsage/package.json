@@ -1,0 +1,13 @@
+{
+  "name": "vidsage-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "cd frontend && npm install && cd ..",
+    "dev": "cd frontend && npm run electron:dev",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "pwsh scripts/build-backend.ps1",
+    "dist": "cd frontend && npm run dist",
+    "dist:full": "pwsh scripts/build-backend.ps1 && cd frontend && npm run dist"
+  }
+}

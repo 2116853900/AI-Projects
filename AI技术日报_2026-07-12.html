@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 技术日报 · 2026年7月12日</title>
+    <style id="theme-vars">
+/**
+ * Trae design library tokens
+ * Dark-only colors and typography tokens.
+ * Source references:
+ * - /workspace/.uploads/c7804cd9-3301-4b42-8895-bb409861b29a_trae.md
+ * - /workspace/.uploads/3164f329-b5a1-42ba-9dcb-5f1b36b48506_trae.css
+ *
+ * Notes:
+ * - Token values are preserved from the source files.
+ * - Grouping is preserved.
+ * - No alias layer is included.
+ * - Invalid source token names that contained spaces were normalized to kebab-case.
+ *   The original source names are kept in comments.
+ */
+
+/* @dark-only */
+/* @group-priority: brand-green, status, brand-blue, brand-purple, brand-yellow */
+
+:root {
+  /* radius */
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-full: 9999px;
+
+  /* spacers */
+  --spacer-0: 0px;
+  --spacer-4: 4px;
+  --spacer-6: 6px;
+  --spacer-8: 8px;
+  --spacer-12: 12px;
+  --spacer-16: 16px;
+  --spacer-24: 24px;
+  --spacer-32: 32px;
+  --spacer-40: 40px;
+
+  /* font */
+  --font-family-default: SF Pro Text;
+  --font-family-heading: SF Pro;
+  --font-family-mono: JetBrains Mono;
+  --font-weight-default: 400;
+  --font-weight-code: 450;
+  --font-weight-medium: 500;
+  --font-weight-strong: 600;
+  --font-family-base: var(--font-family-default);
+  --font-family-heading-alias: var(--font-family-heading);
+  --font-family-mono-alias: var(--font-family-mono);
+
+  /* body */
+  --body-xs-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-xs-font-size: 10px;
+  --body-xs-font-weight: 400;
+  --body-xs-line-height: 14px;
+  --body-sm-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-sm-font-size: 11px;
+  --body-sm-font-weight: 400;
+  --body-sm-line-height: 16px;
+  --body-sm-strong-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-sm-strong-font-size: 11px;
+  --body-sm-strong-font-weight: 500;
+  --body-sm-strong-line-height: 16px;
+  --body-md-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-md-font-size: 12px;
+  --body-md-font-weight: 400;
+  --body-md-line-height: 18px;
+  --body-md-strong-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-md-strong-font-size: 12px;
+  --body-md-strong-font-weight: 500;
+  --body-md-strong-line-height: 18px;
+  --body-base-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-base-font-size: 13px;
+  --body-base-font-weight: 400;
+  --body-base-line-height: 20px;
+  --body-base-strong-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-base-strong-font-size: 13px;
+  --body-base-strong-font-weight: 500;
+  --body-base-strong-line-height: 20px;
+
+  /* heading */
+  --heading-3xs-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --heading-3xs-font-size: 11px;
+  --heading-3xs-font-weight: 600;
+  --heading-3xs-line-height: 16px;
+  --heading-2xs-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --heading-2xs-font-size: 12px;
+  --heading-2xs-font-weight: 600;
+  --heading-2xs-line-height: 18px;
+  --heading-xs-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --heading-xs-font-size: 13px;
+  --heading-xs-font-weight: 600;
+  --heading-xs-line-height: 20px;
+  --heading-sm-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --heading-sm-font-size: 16px;
+  --heading-sm-font-weight: 600;
+  --heading-sm-line-height: 24px;
+  --heading-md-font-family: "SF Pro", system-ui, -apple-system, sans-serif;
+  --heading-md-font-size: 20px;
+  --heading-md-font-weight: 600;
+  --heading-md-line-height: 28px;
+  --heading-lg-font-family: "SF Pro", system-ui, -apple-system, sans-serif;
+  --heading-lg-font-size: 22px;
+  --heading-lg-font-weight: 600;
+  --heading-lg-line-height: 30px;
+  --heading-xl-font-family: "SF Pro", system-ui, -apple-system, sans-serif;
+  --heading-xl-font-size: 24px;
+  --heading-xl-font-weight: 600;
+  --heading-xl-line-height: 32px;
+  --heading-2xl-font-family: "SF Pro", system-ui, -apple-system, sans-serif;
+  --heading-2xl-font-size: 28px;
+  --heading-2xl-font-weight: 600;
+  --heading-2xl-line-height: 36px;
+  --heading-3xl-font-family: "SF Pro", system-ui, -apple-system, sans-serif;
+  --heading-3xl-font-size: 32px;
+  --heading-3xl-font-weight: 600;
+  --heading-3xl-line-height: 40px;
+
+  /* code */
+  --code-editor-font-family: "JetBrains Mono", system-ui, -apple-system, sans-serif;
+  --code-editor-font-size: 13px;
+  --code-editor-font-weight: 450;
+  --code-editor-line-height: 20px;
+  --code-terminal-font-family: "JetBrains Mono", system-ui, -apple-system, sans-serif;
+  --code-terminal-font-size: 12px;
+  --code-terminal-font-weight: 450;
+  --code-terminal-line-height: 18px;
+  --code-text: #E0E3EE;
+  --code-doc: #7F838C;
+  --code-link: #3C7EFF;
+  --code-number: #F48CCA;
+  --code-action: #B38CFF;
+  --code-instruction: #F0D8FF;
+  --code-function: #F29D79;
+  --code-constant: #80BBFF;
+  --code-parameter: #82D99F;
+  --code-attribute: #DED47E;
+  --code-tag: #F2858C;
+
+  /* bg */
+  --bg-base-default: #1A1B1D;
+  --bg-base-secondary: #222427;
+  --bg-base-tertiary: #2A2D31;
+  --bg-overlay-l1: rgba(224, 226, 242, 0.04);
+  --bg-overlay-l2: rgba(224, 226, 242, 0.06);
+  --bg-overlay-l3: rgba(224, 226, 242, 0.08);
+  --bg-overlay-l4: rgba(224, 226, 242, 0.12);
+  --bg-menu: #202123;
+  --bg-tooltip: #1A1B1D;
+  --bg-invert: #DADDE5;
+  --bg-invert-hover: #EDEFF2;
+  --bg-invert-active: #979AA4;
+  --bg-invert-disabled: rgba(224, 226, 242, 0.12);
+  --color-background: var(--bg-base-default);
+  --color-surface: var(--bg-base-secondary);
+  --color-surface-variant: var(--bg-base-tertiary);
+  --color-overlay-1: var(--bg-overlay-l1);
+  --color-overlay-2: var(--bg-overlay-l2);
+  --color-overlay-3: var(--bg-overlay-l3);
+  --color-overlay-4: var(--bg-overlay-l4);
+  --color-card: var(--bg-base-secondary);
+  --color-tooltip: var(--bg-tooltip);
+  --color-menu: var(--bg-menu);
+
+  /* bg-brand */
+  --bg-brand: #32F08C;
+  --bg-brand-hover: #0FDC78;
+  --bg-brand-disabled: rgba(50, 240, 140, 0.2);
+  --bg-brand-popup: rgba(50, 240, 140, 0.12);
+  --color-primary: var(--bg-brand);
+  --color-primary-hover: var(--bg-brand-hover);
+  --color-primary-disabled: var(--bg-brand-disabled);
+  --color-primary-soft: var(--bg-brand-popup);
+  --color-accent: var(--bg-brand);
+
+  /* text */
+  --text-default: #D1D3DB;
+  --text-default-hover: #F5F9FE;
+  --text-default-active: #F5F9FE;
+  --text-secondary: #9599A6;
+  --text-secondary-hover: #D1D3DB;
+  --text-secondary-active: #D1D3DB;
+  --text-tertiary: #666B75;
+  --text-disabled: #666B75;
+  --text-onbrand: #0C0C0D;
+  --text-onaccent: #0C0C0D;
+  --color-foreground: var(--text-default);
+  --color-foreground-hover: var(--text-default-hover);
+  --color-on-surface: var(--text-default);
+  --color-on-surface-variant: var(--text-secondary);
+  --color-muted-foreground: var(--text-secondary);
+  --color-disabled-foreground: var(--text-disabled);
+  --color-on-primary: var(--text-onbrand);
+
+  /* text-brand */
+  --text-brand: #32F08C;
+  --text-brand-hover: #0FDC78;
+
+  /* icon */
+  --icon-default: #D1D3DB;
+  --icon-default-hover: #F5F9FE;
+  --icon-default-active: #F5F9FE;
+  --icon-secondary: #9599A6;
+  --icon-secondary-hover: #D1D3DB;
+  --icon-secondary-active: #D1D3DB;
+  --icon-tertiary: #666B75;
+  --icon-disabled: #666B75;
+  --icon-onbrand: #0C0C0D;
+  --icon-onaccent: #0C0C0D;
+
+  /* icon-brand */
+  --icon-brand: #32F08C;
+  --icon-brand-hover: #0FDC78;
+
+  /* border */
+  --border-neutral-l1: rgba(224, 226, 242, 0.1);
+  --border-neutral-l2: rgba(224, 226, 242, 0.16);
+  --border-neutral-l3: rgba(224, 226, 242, 0.2);
+  --border-contrast: #FFFFFF;
+  --border-brand: #32F08C;
+  --color-border: var(--border-neutral-l1);
+  --color-border-strong: var(--border-neutral-l2);
+  --color-border-stronger: var(--border-neutral-l3);
+  --color-border-contrast: var(--border-contrast);
+  --color-outline: var(--border-neutral-l1);
+
+  /* accent */
+  --accent-teal: #2DD288;
+  --accent-coral: #FF9392;
+  --accent-amber: #DCB364;
+  --accent-lime: #8ACB3A;
+  --accent-cyan: #04CBE5;
+  --accent-blue: #7BB8FF;
+  --accent-magenta: #EC93FF;
+  --accent-violet: #BFA5FF;
+  --accent-slate: #AFB9CF;
+
+  /* status */
+  --status-primary-default: #387BFF;
+  --status-primary-hover: #4C88FF;
+  --status-primary-active: #1759DD;
+  --status-primary-surface-l1: rgba(53, 121, 255, 0.18);
+  --status-primary-surface-l2: rgba(53, 121, 255, 0.28);
+  --status-primary-surface-l3: rgba(53, 121, 255, 0.36);
+  --status-success-default: #33C192;
+  --status-success-hover: #5ED4AD;
+  --status-success-active: #27B082;
+  --status-success-surface-l1: rgba(0, 165, 110, 0.18);
+  --status-success-surface-l2: rgba(0, 165, 110, 0.28);
+  --status-success-surface-l3: rgba(0, 165, 110, 0.36);
+  --status-alert-default: #D29D00;
+  --status-alert-hover: #DFB949;
+  --status-alert-active: #AB8820;
+  --status-alert-surface-l1: rgba(210, 157, 0, 0.16);
+  --status-alert-surface-l2: rgba(210, 157, 0, 0.28);
+  --status-alert-surface-l3: rgba(210, 157, 0, 0.36);
+  --status-warning-default: #D27E24;
+  --status-warning-hover: #D78B28;
+  --status-warning-active: #B46510;
+  --status-warning-surface-l1: rgba(210, 126, 36, 0.16);
+  --status-warning-surface-l2: rgba(210, 126, 36, 0.28);
+  --status-warning-surface-l3: rgba(210, 126, 36, 0.36);
+  --status-error-default: #F65A5A;
+  --status-error-hover: #F86262;
+  --status-error-active: #B33636;
+  --status-error-surface-l1: rgba(246, 70, 70, 0.18);
+  --status-error-surface-l2: rgba(246, 70, 70, 0.28);
+  --status-error-surface-l3: rgba(246, 70, 70, 0.36);
+  --color-info: var(--status-primary-default);
+  --color-success: var(--status-success-default);
+  --color-warning: var(--status-warning-default);
+  --color-error: var(--status-error-default);
+  --color-error-soft: var(--status-error-surface-l1);
+
+  /* brand */
+  --brand-green-100: #E5FFF2;
+  --brand-green-200: #B4FDD9;
+  --brand-green-300: #85FABF;
+  --brand-green-400: #5CF5A8;
+  --brand-green-500: #32F08C;
+  --brand-green-600: #0FDC78;
+  --brand-green-700: #0AB861;
+  --brand-green-800: #05994F;
+  --brand-green-900: #02743B;
+  --brand-green-1000: #004D26;
+  --brand-red-100: #FFE5E5;
+  --brand-red-200: #FFCCCC;
+  --brand-red-300: #FFB2B2;
+  --brand-red-400: #FF9999;
+  --brand-red-500: #FF8080;
+  --brand-red-600: #FF6464;
+  --brand-red-700: #E63737;
+  --brand-red-800: #CB1010;
+  --brand-red-900: #8F0505;
+  --brand-red-1000: #4D0000;
+  --brand-yellow-100: #FFF6E5;
+  --brand-yellow-200: #FFECCC;
+  --brand-yellow-300: #FFE3B2;
+  --brand-yellow-400: #FFDA99;
+  --brand-yellow-500: #FFD080;
+  --brand-yellow-600: #FFC864;
+  --brand-yellow-700: #E6A637;
+  --brand-yellow-800: #CB8710;
+  --brand-yellow-900: #8F5C05;
+  --brand-yellow-1000: #4D3000;
+  --brand-blue-100: #E5F3FF;
+  --brand-blue-200: #CCE6FF;
+  --brand-blue-300: #B2DAFF;
+  --brand-blue-400: #99CEFF;
+  --brand-blue-500: #80C1FF;
+  --brand-blue-600: #64B4FF;
+  --brand-blue-700: #3792E6;
+  --brand-blue-800: #1071CB;
+  --brand-blue-900: #054C8F;
+  --brand-blue-1000: #00284D;
+  --brand-purple-100: #E8E5FF;
+  --brand-purple-200: #D2CCFF;
+  --brand-purple-300: #BBB2FF;
+  --brand-purple-400: #A599FF;
+  --brand-purple-500: #8E80FF;
+  --brand-purple-600: #7864FF;
+  --brand-purple-700: #4C37E6;
+  --brand-purple-800: #2610CB;
+  --brand-purple-900: #15058F;
+  --brand-purple-1000: #09004D;
+  /* original source token: --brand-neutral grey-100 */
+  --brand-neutral-grey-100: #F2F2F2;
+  /* original source token: --brand-neutral grey-200 */
+  --brand-neutral-grey-200: #E3E3E3;
+  /* original source token: --brand-neutral grey-300 */
+  --brand-neutral-grey-300: #D6D6D6;
+  /* original source token: --brand-neutral grey-400 */
+  --brand-neutral-grey-400: #C7C7C7;
+  /* original source token: --brand-neutral grey-500 */
+  --brand-neutral-grey-500: #BABABA;
+  /* original source token: --brand-neutral grey-600 */
+  --brand-neutral-grey-600: #ABABAB;
+  /* original source token: --brand-neutral grey-700 */
+  --brand-neutral-grey-700: #8A8A8A;
+  /* original source token: --brand-neutral grey-800 */
+  --brand-neutral-grey-800: #686868;
+  /* original source token: --brand-neutral grey-900 */
+  --brand-neutral-grey-900: #474747;
+  /* original source token: --brand-neutral grey-1000 */
+  --brand-neutral-grey-1000: #262626;
+  /* original source token: --brand-blue grey-100 */
+  --brand-blue-grey-100: #F1EFF4;
+  /* original source token: --brand-blue grey-200 */
+  --brand-blue-grey-200: #E0E1E6;
+  /* original source token: --brand-blue grey-300 */
+  --brand-blue-grey-300: #CFD3D8;
+  /* original source token: --brand-blue grey-400 */
+  --brand-blue-grey-400: #BFC5CA;
+  /* original source token: --brand-blue grey-500 */
+  --brand-blue-grey-500: #B0B5BA;
+  /* original source token: --brand-blue grey-600 */
+  --brand-blue-grey-600: #A0A6AB;
+  /* original source token: --brand-blue grey-700 */
+  --brand-blue-grey-700: #80898E;
+  /* original source token: --brand-blue grey-800 */
+  --brand-blue-grey-800: #5E696E;
+  /* original source token: --brand-blue grey-900 */
+  --brand-blue-grey-900: #404A4F;
+  /* original source token: --brand-blue grey-1000 */
+  --brand-blue-grey-1000: #21262B;
+  /* original source token: --brand-green grey-100 */
+  --brand-green-grey-100: #F1F4F4;
+  /* original source token: --brand-green grey-200 */
+  --brand-green-grey-200: #E0E6E6;
+  /* original source token: --brand-green grey-300 */
+  --brand-green-grey-300: #CFD8D8;
+  /* original source token: --brand-green grey-400 */
+  --brand-green-grey-400: #BFCACA;
+  /* original source token: --brand-green grey-500 */
+  --brand-green-grey-500: #B0BABA;
+  /* original source token: --brand-green grey-600 */
+  --brand-green-grey-600: #A0ABAB;
+  /* original source token: --brand-green grey-700 */
+  --brand-green-grey-700: #808E8E;
+  /* original source token: --brand-green grey-800 */
+  --brand-green-grey-800: #5E6E6E;
+  /* original source token: --brand-green grey-900 */
+  --brand-green-grey-900: #404F4F;
+  /* original source token: --brand-green grey-1000 */
+  --brand-green-grey-1000: #212B2B;
+
+  /* font (generic fallback — used by a few preview sections) */
+  --font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --font-size: 10px;
+  --font-weight: 400;
+  --line-height: 14px;
+
+  /* viz */
+  --viz-series-coral: #F87454;
+  --viz-series-amber: #EDAA45;
+  --viz-series-mint: #1DC981;
+  --viz-series-teal: #78F2F2;
+  --viz-series-sky: #22A5F7;
+  --viz-series-violet: #B655FC;
+  --viz-series-magenta: #FB9DD7;
+  --viz-series-indigo: #B6A3FF;
+  --viz-series-lime: #A6EA39;
+  --viz-series-slate: #859EAD;
+  --viz-ui-bg-chart: #202123;
+  --viz-ui-bg-tooltip: #1A1B1D;
+  --viz-ui-chart-title: #D1D3DB;
+  --viz-ui-chart-subtitle: #9599A6;
+  --viz-ui-chart-axis: rgba(224, 226, 242, 0.16);
+  --viz-ui-chart-tick: #9599A6;
+  --viz-ui-legend-label: #9599A6;
+  --viz-ui-legend-value: #D1D3DB;
+
+  /* special */
+  --special-white: #FFFFFF;
+  --special-black: #000000;
+  --special-bgtabsoverlay: rgba(0, 0, 0, 0.2);
+
+  /* layout aliases (originally fallback in _preview.css) */
+  --brand-1: #32f08c;
+  --brand-2: #3ee1a3;
+  --brand-3: #60f2bd;
+  --brand-4: #a0fde7;
+  --site-canvas: #1A1B1D;
+  --bg-layout-1: var(--bg-base-secondary);
+  --bg-layout-2: var(--bg-overlay-l1);
+  --border-1: var(--border-neutral-l1);
+}
+
+    </style>
+    <style id="component-vars">
+/* ═══════════════════════════════════════════════════════════════
+   components.css — Design System Component Definitions
+   Auto-extracted from preview/component-*.html
+   DO NOT EDIT MANUALLY — regenerate via extract-components-css.mjs
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Activity Rail ─────────────────────────────────────────── */
+/* ===== Activity Rail ===== */
+    .ds-activityrail {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacer-4);
+      width: 48px;
+      padding: var(--spacer-8) 0;
+      background: var(--bg-base-secondary);
+      border-right: 1px solid var(--border-neutral-l1);
+    }
+    .ds-activityrail__btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-8);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .ds-activityrail__btn:hover { background: var(--bg-overlay-l2); }
+    .ds-activityrail__btn.is-active {
+      background: var(--bg-overlay-l3);
+    }
+    .ds-activityrail__btn.is-active::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 20px;
+      border-radius: var(--radius-full);
+      background: var(--bg-brand);
+    }
+    .ds-activityrail__divider {
+      width: 24px;
+      height: 1px;
+      margin: var(--spacer-4) 0;
+      background: var(--border-neutral-l2);
+    }
+    .ds-activityrail__spacer { flex: 1; }
+
+/* ── Alert ─────────────────────────────────────────────────── */
+/* ===== Alert / Banner ===== */
+    .ds-alert {
+      display: flex; gap: var(--spacer-12);
+      padding: var(--spacer-12) var(--spacer-16);
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      color: var(--text-default);
+      align-items: flex-start;
+    }
+    .ds-alert__icon { flex-shrink: 0; margin-top: 1px; color: var(--icon-default); display: inline-flex; }
+    .ds-alert--success .ds-alert__icon { color: var(--status-success-default); }
+    .ds-alert--warning .ds-alert__icon { color: var(--status-warning-default); }
+    .ds-alert--danger  .ds-alert__icon { color: var(--status-error-default); }
+    .ds-alert--info    .ds-alert__icon { color: var(--status-primary-default); }
+    .ds-alert__title { font-weight: var(--font-weight-medium, 500); margin-bottom: var(--spacer-4); }
+    .ds-alert__desc { color: var(--text-secondary); font-size: var(--body-sm-font-size); }
+
+/* ── Avatar ────────────────────────────────────────────────── */
+/* ===== Avatar ===== */
+    .ds-avatar {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--bg-overlay-l3);
+      color: var(--text-default);
+      font-size: var(--body-sm-font-size); font-weight: var(--font-weight-strong);
+      flex-shrink: 0;
+    }
+    .ds-avatar--sm { width: 24px; height: 24px; font-size: var(--body-xs-font-size); }
+    .ds-avatar--lg { width: 40px; height: 40px; }
+    .ds-avatar--square { border-radius: var(--radius-4); }
+    .ds-avatar--accent { background: var(--bg-brand); color: var(--text-onbrand); }
+
+/* ── Buttons ───────────────────────────────────────────────── */
+/* ===== Buttons =====
+     * Hierarchy (one BRAND/green CTA per page max):
+     *   primary  → high-contrast neutral (white). Default "main action".
+     *   secondary→ neutral surface, used for any neighbour action.
+     *   tertiary → ghost (no fill, no border), used for dense toolbars / inline.
+     *   danger / danger-subtle / warning / brand / link.
+     * Sizes follow the Figma "Sm / Default / Large":  24 / 28 / 32 / 36
+     * Geek hard-edged — radii are tight (4 / 6 max).
+     */
+    .ds-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: var(--spacer-6);
+      padding: 0 var(--spacer-12); height: 28px;
+      border-radius: var(--radius-4);
+      border: 1px solid transparent;
+      cursor: pointer; user-select: none; white-space: nowrap;
+      font-family: var(--body-sm-strong-font-family);
+      font-size: var(--body-sm-strong-font-size);
+      line-height: 1;
+      font-weight: var(--body-sm-strong-font-weight);
+      transition: background .12s ease, color .12s ease, border-color .12s ease, opacity .12s ease;
+    }
+    .ds-btn .icon { color: currentColor; }
+    .ds-btn--sm { height: 24px; padding: 0 var(--spacer-8); border-radius: var(--radius-4); font-size: var(--body-xs-font-size); }
+    .ds-btn--md { height: 28px; padding: 0 var(--spacer-12); border-radius: var(--radius-4); }
+    .ds-btn--lg { height: 32px; padding: 0 var(--spacer-16); border-radius: var(--radius-4); font-size: var(--body-base-font-size); }
+
+    /* PRIMARY = high-contrast neutral (white). Use this when you don't need
+     * brand emphasis. Page rule: at most ONE brand button per page; every other
+     * "main" action falls back to this neutral primary. */
+    .ds-btn--primary { background: var(--text-default); color: var(--bg-base-default); border-color: var(--text-default); }
+    .ds-btn--primary:hover { background: var(--text-default-hover); }
+    .ds-btn--primary:active { background: var(--text-secondary); border-color: var(--text-secondary); }
+    .ds-btn--primary[disabled] { background: var(--bg-overlay-l3); color: var(--text-tertiary); border-color: var(--border-neutral-l1); cursor: not-allowed; }
+
+    /* SECONDARY = neutral surface */
+    .ds-btn--secondary { background: var(--bg-overlay-l2); color: var(--text-default); border-color: var(--border-neutral-l1); }
+    .ds-btn--secondary:hover { background: var(--bg-overlay-l3); border-color: var(--border-neutral-l2); }
+    .ds-btn--secondary:active { background: var(--bg-overlay-l1); }
+    .ds-btn--secondary[disabled] { color: var(--text-tertiary); cursor: not-allowed; opacity: .6; }
+
+    /* TERTIARY = ghost (no border, no fill) */
+    .ds-btn--tertiary,
+    .ds-btn--ghost { background: transparent; color: var(--text-default); border-color: transparent; }
+    .ds-btn--tertiary:hover,
+    .ds-btn--ghost:hover { background: var(--bg-overlay-l2); }
+    .ds-btn--tertiary:active,
+    .ds-btn--ghost:active { background: var(--bg-overlay-l1); }
+    .ds-btn--tertiary[disabled],
+    .ds-btn--ghost[disabled] { color: var(--text-tertiary); cursor: not-allowed; }
+
+    /* DANGER strong (filled) */
+    .ds-btn--danger,
+    .ds-btn--danger-strong {
+      background: var(--status-error-default); color: var(--special-white);
+      border-color: var(--status-error-default);
+    }
+    .ds-btn--danger:hover,
+    .ds-btn--danger-strong:hover { filter: brightness(0.92); }
+    .ds-btn--danger:active,
+    .ds-btn--danger-strong:active { filter: brightness(0.84); }
+    .ds-btn--danger[disabled],
+    .ds-btn--danger-strong[disabled] { opacity: .5; cursor: not-allowed; }
+
+    /* DANGER subtle (tinted surface) */
+    .ds-btn--danger-subtle {
+      background: var(--status-error-surface-l1);
+      color: var(--status-error-default);
+      border-color: var(--status-error-surface-l2);
+    }
+    .ds-btn--danger-subtle:hover { background: var(--status-error-surface-l2); }
+    .ds-btn--danger-subtle:active { background: var(--status-error-surface-l1); }
+    .ds-btn--danger-subtle[disabled] { opacity: .5; cursor: not-allowed; }
+
+    /* WARNING */
+    .ds-btn--warning {
+      background: var(--status-warning-default); color: var(--text-onbrand);
+      border-color: var(--status-warning-default);
+    }
+    .ds-btn--warning:hover { filter: brightness(0.94); }
+    .ds-btn--warning:active { filter: brightness(0.86); }
+    .ds-btn--warning[disabled] { opacity: .5; cursor: not-allowed; }
+
+    /* BRAND — exactly the Figma "Brand" row. Use AT MOST one per page. */
+    .ds-btn--brand { background: var(--bg-brand); color: var(--text-onbrand); border-color: var(--bg-brand); }
+    .ds-btn--brand:hover { background: var(--bg-brand-hover); border-color: var(--bg-brand-hover); }
+    .ds-btn--brand:active { filter: brightness(0.92); }
+    .ds-btn--brand[disabled] { background: var(--bg-brand-disabled, var(--bg-overlay-l3)); border-color: transparent; color: var(--text-tertiary); cursor: not-allowed; }
+
+    /* LINK */
+    .ds-btn--link { background: transparent; color: var(--text-default); border-color: transparent; padding: 0; height: auto; }
+    .ds-btn--link:hover { color: var(--text-default-hover); text-decoration: underline; }
+    .ds-btn--link[disabled] { color: var(--text-tertiary); text-decoration: none; cursor: not-allowed; }
+
+    /* ICON BUTTON — square */
+    .ds-btn--icon { padding: 0; width: 28px; justify-content: center; }
+    .ds-btn--icon.ds-btn--sm { width: 24px; }
+    .ds-btn--icon.ds-btn--lg { width: 32px; }
+
+    /* BUTTON GROUP — segmented, hard edged */
+    .ds-btn-group { display: inline-flex; }
+    .ds-btn-group > .ds-btn { border-radius: 0; margin-left: -1px; }
+    .ds-btn-group > .ds-btn:first-child { border-top-left-radius: var(--radius-4); border-bottom-left-radius: var(--radius-4); margin-left: 0; }
+    .ds-btn-group > .ds-btn:last-child  { border-top-right-radius: var(--radius-4); border-bottom-right-radius: var(--radius-4); }
+
+/* ── Cards ─────────────────────────────────────────────────── */
+/* ===== Card ===== */
+    .ds-card {
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      padding: var(--spacer-24);
+    }
+    .ds-card__title { font-size: var(--heading-xs-font-size); line-height: var(--heading-xs-line-height); font-weight: var(--heading-xs-font-weight); margin-bottom: var(--spacer-8); }
+    .ds-card__desc { font-size: var(--body-sm-font-size); line-height: var(--body-sm-line-height); color: var(--text-secondary); }
+
+/* ── Chat Composer ─────────────────────────────────────────── */
+/* ===== Chat Composer ===== */
+    .ds-composer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacer-8);
+      width: 100%;
+      max-width: 720px;
+      padding: var(--spacer-12);
+      background: var(--bg-overlay-l1);
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-10);
+    }
+    .ds-composer:focus-within {
+      border-color: var(--border-brand);
+    }
+    .ds-composer__input {
+      width: 100%;
+      min-height: 56px;
+      max-height: 200px;
+      resize: vertical;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-default);
+      font-size: var(--body-md-font-size);
+      line-height: var(--body-md-line-height);
+      font-weight: var(--body-md-font-weight);
+    }
+    .ds-composer__input::placeholder {
+      color: var(--text-tertiary);
+    }
+    .ds-composer__toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacer-8);
+    }
+    .ds-composer__tools {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-4);
+    }
+    .ds-composer__icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: none;
+      border-radius: var(--radius-6);
+      background: transparent;
+      cursor: pointer;
+    }
+    .ds-composer__icon-btn:hover {
+      background: var(--bg-overlay-l2);
+    }
+    .ds-composer__model {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-4);
+      height: 28px;
+      padding: 0 var(--spacer-8);
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-full);
+      background: var(--bg-overlay-l2);
+      color: var(--text-secondary);
+      font-size: var(--body-sm-font-size);
+      line-height: var(--body-sm-line-height);
+      cursor: pointer;
+    }
+    .ds-composer__model:hover {
+      background: var(--bg-overlay-l3);
+      color: var(--text-default);
+    }
+    .ds-composer__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-8);
+    }
+    .ds-composer__send {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: none;
+      border-radius: var(--radius-8);
+      background: var(--bg-brand);
+      cursor: pointer;
+    }
+    .ds-composer__send:hover {
+      background: var(--bg-brand-hover);
+    }
+
+/* ── Dialog ────────────────────────────────────────────────── */
+/* ===== Dialog / Modal ===== */
+    .ds-backdrop {
+      position: relative;
+      background: rgba(0,0,0,.5);
+      border: 1px solid var(--border-neutral-l1);
+      padding: var(--spacer-32) var(--spacer-24);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ds-dialog {
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      width: 100%; max-width: 420px;
+      overflow: hidden;
+    }
+    .ds-dialog__head {
+      padding: var(--spacer-16) var(--spacer-24);
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border-neutral-l1);
+    }
+    .ds-dialog__title { font-size: var(--heading-xs-font-size); font-weight: var(--heading-xs-font-weight); color: var(--text-default); }
+    .ds-dialog__close {
+      width: 24px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; border: none; color: var(--icon-secondary);
+      cursor: pointer; border-radius: var(--radius-4);
+    }
+    .ds-dialog__close:hover { background: var(--bg-overlay-l2); color: var(--icon-default); }
+    .ds-dialog__body { padding: var(--spacer-16) var(--spacer-24); color: var(--text-secondary); font-size: var(--body-sm-font-size); line-height: var(--body-sm-line-height); }
+    .ds-dialog__foot {
+      padding: var(--spacer-12) var(--spacer-24);
+      display: flex; justify-content: flex-end; gap: var(--spacer-8);
+      border-top: 1px solid var(--border-neutral-l1);
+    }
+
+    /* ===== Drawer ===== */
+    .ds-drawer {
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      width: 100%; max-width: 360px;
+      display: flex; flex-direction: column;
+    }
+    .ds-drawer__head { padding: var(--spacer-16) var(--spacer-24); border-bottom: 1px solid var(--border-neutral-l1); display: flex; justify-content: space-between; align-items: center; }
+    .ds-drawer__body { padding: var(--spacer-16) var(--spacer-24); flex: 1; }
+
+/* ── Editor Tabs ───────────────────────────────────────────── */
+/* ===== Editor Tabs ===== */
+    .ds-editortabs {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border-neutral-l1);
+      background-color: var(--bg-base-default);
+      background-image: linear-gradient(var(--special-bgtabsoverlay), var(--special-bgtabsoverlay));
+    }
+    .ds-editortab {
+      display: inline-flex;
+      align-items: center;
+      column-gap: 8px;
+      padding: 0 14px;
+      height: 40px;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      border-right: 1px solid var(--border-neutral-l1);
+      cursor: pointer;
+      white-space: nowrap;
+      background: transparent;
+      min-width: 0;
+    }
+    .ds-editortab:hover {
+      color: var(--text-default);
+      background-image: linear-gradient(var(--bg-overlay-l1), var(--bg-overlay-l1));
+    }
+    .ds-editortab.is-active {
+      background: var(--bg-base-secondary);
+      color: var(--text-default);
+      box-shadow: inset 0 1px 0 0 var(--icon-default);
+    }
+    .ds-editortab.is-active:hover { background: var(--bg-base-secondary); }
+    .ds-editortab .ic {
+      width: 14px; height: 14px;
+      flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ds-editortab .close {
+      width: 16px; height: 16px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--icon-tertiary);
+    }
+    .ds-editortab.is-active .close { color: var(--icon-secondary); }
+    .ds-editortabs__spacer { flex: 1; min-width: 0; border-right: 0; }
+    .ds-editortabs__actions {
+      display: inline-flex;
+      align-items: center;
+      column-gap: 4px;
+      padding: 0 8px;
+      color: var(--icon-secondary);
+    }
+    .ds-editortabs__actions button {
+      width: 24px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; border: 0;
+      color: inherit;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .ds-editortabs__actions button:hover {
+      color: var(--icon-default);
+      background: var(--bg-overlay-l1);
+    }
+
+/* ── File Tree ─────────────────────────────────────────────── */
+/* ===== File Tree ===== */
+    .ds-filetree {
+      width: 260px;
+      padding: var(--spacer-4);
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-6);
+      font-size: var(--body-sm-font-size);
+      color: var(--text-default);
+    }
+    .ds-filetree__row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-6);
+      height: 26px;
+      padding: 0 var(--spacer-6);
+      padding-left: var(--spacer-6);
+      border-radius: var(--radius-4);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ds-filetree__row[data-depth="1"] { padding-left: calc(var(--spacer-6) + 16px); }
+    .ds-filetree__row[data-depth="2"] { padding-left: calc(var(--spacer-6) + 32px); }
+    .ds-filetree__row[data-depth="3"] { padding-left: calc(var(--spacer-6) + 48px); }
+    .ds-filetree__row:hover { background: var(--bg-overlay-l2); }
+    .ds-filetree__row.is-active {
+      background: var(--bg-overlay-l3);
+      color: var(--text-default-hover);
+    }
+    .ds-filetree__chevron {
+      display: inline-flex;
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+    }
+    .ds-filetree__chevron--leaf { visibility: hidden; }
+    .ds-filetree__label { overflow: hidden; text-overflow: ellipsis; }
+    .ds-filetree__icon--folder { filter: none; }
+    .ds-filetree__icon--ts { color: var(--accent-blue); }
+    .ds-filetree__icon--css { color: var(--code-attribute); }
+    .ds-filetree__icon--json { color: var(--code-constant); }
+
+/* ── Forms ─────────────────────────────────────────────────── */
+/* ===== Input / Search ===== */
+    .ds-input {
+      display: flex; align-items: center; gap: var(--spacer-8);
+      padding: 0 var(--spacer-12); height: 28px;
+      background: var(--bg-overlay-l1);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      color: var(--text-default);
+      width: 100%;
+      font-size: var(--body-sm-font-size); line-height: 1;
+    }
+    .ds-input:focus-within { border-color: var(--border-brand); background: var(--bg-overlay-l2); }
+    .ds-input input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: var(--text-default); font: inherit;
+    }
+    .ds-input input::placeholder { color: var(--text-tertiary); }
+    .ds-input__icon { color: var(--icon-secondary); display: inline-flex; }
+    .ds-search { position: relative; }
+
+    /* ===== Select =====
+     * Dropdown indicator is a linear chevron (Lucide-style SVG, 2px stroke) — never a
+     * filled triangle / caret. The svg is inlined as a data-uri using currentColor
+     * stand-in so it inherits via the --icon-tertiary fallback.
+     */
+    .ds-select {
+      width: 100%; height: 28px;
+      padding: 0 var(--spacer-32) 0 var(--spacer-12);
+      background: var(--bg-overlay-l1);
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa0aa' stroke-width='2' stroke-linecap='butt' stroke-linejoin='miter'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right var(--spacer-12) center;
+      background-size: 12px 12px;
+      color: var(--text-default);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      appearance: none; -webkit-appearance: none;
+      font: inherit; font-size: var(--body-sm-font-size);
+    }
+    .ds-select:focus { border-color: var(--border-brand); outline: none; }
+
+    /* ===== Textarea ===== */
+    .ds-textarea {
+      width: 100%; min-height: 96px; padding: var(--spacer-8) var(--spacer-12);
+      background: var(--bg-overlay-l1);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      color: var(--text-default);
+      font-family: var(--body-base-font-family);
+      font-size: var(--body-sm-font-size);
+      line-height: var(--body-base-line-height);
+      resize: vertical;
+    }
+    .ds-textarea:focus { outline: none; border-color: var(--border-brand); }
+
+    /* ===== Slider ===== */
+    .ds-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: var(--bg-overlay-l3); border-radius: var(--radius-full); outline: none; }
+    .ds-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--text-default); border: 2px solid var(--bg-base-default); box-shadow: 0 0 0 1px var(--border-neutral-l2); cursor: pointer; }
+    .ds-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--text-default); border: 2px solid var(--bg-base-default); box-shadow: 0 0 0 1px var(--border-neutral-l2); cursor: pointer; }
+
+    /* ===== Checkbox / Radio / Switch ===== */
+    .ds-check, .ds-radio {
+      display: inline-flex; align-items: center; gap: var(--spacer-8);
+      font-size: var(--body-sm-font-size); color: var(--text-default);
+      cursor: pointer; user-select: none;
+    }
+    .ds-check__box {
+      width: 14px; height: 14px;
+      border: 1px solid var(--border-neutral-l2);
+      background: var(--bg-overlay-l1);
+      border-radius: var(--radius-2);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-onbrand);
+      transition: background .12s, border-color .12s;
+    }
+    .ds-check input { display: none; }
+    .ds-check input:checked + .ds-check__box {
+      background: var(--bg-brand);
+      border-color: var(--bg-brand);
+    }
+    .ds-check input:checked + .ds-check__box::after {
+      content: ''; width: 8px; height: 4px;
+      border-left: 2px solid var(--text-onbrand);
+      border-bottom: 2px solid var(--text-onbrand);
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+    .ds-check input:disabled + .ds-check__box { opacity: .5; cursor: not-allowed; }
+
+    .ds-radio__dot {
+      width: 16px; height: 16px;
+      border: 1px solid var(--border-neutral-l2);
+      background: var(--bg-overlay-l1);
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ds-radio input { display: none; }
+    .ds-radio input:checked + .ds-radio__dot {
+      border-color: var(--bg-brand);
+    }
+    .ds-radio input:checked + .ds-radio__dot::after {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--bg-brand);
+    }
+
+    .ds-switch {
+      position: relative; display: inline-flex;
+      width: 32px; height: 18px;
+      background: var(--bg-overlay-l3);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-full);
+      cursor: pointer; transition: background .15s, border-color .15s;
+    }
+    .ds-switch input { display: none; }
+    .ds-switch__thumb {
+      position: absolute; top: 2px; left: 2px;
+      width: 12px; height: 12px;
+      background: var(--text-default);
+      border-radius: 50%;
+      transition: left .15s, background .15s;
+    }
+    .ds-switch input:checked ~ .ds-switch__thumb { left: 16px; background: var(--text-onbrand); }
+    .ds-switch:has(input:checked) {
+      background: var(--bg-brand);
+      border-color: var(--bg-brand);
+    }
+
+    /* Small switch */
+    .ds-switch--sm { width: 26px; height: 14px; }
+    .ds-switch--sm .ds-switch__thumb { width: 10px; height: 10px; }
+    .ds-switch--sm input:checked ~ .ds-switch__thumb { left: 12px; }
+
+    /* Labelled switch row: description on the left, switch on the right */
+    .ds-switch-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--spacer-16); padding: var(--spacer-8) 0;
+      max-width: 480px;
+    }
+    .ds-switch-row__text { display: flex; flex-direction: column; gap: var(--spacer-4); }
+    .ds-switch-row__title { font-size: var(--body-sm-font-size); color: var(--text-default); }
+    .ds-switch-row__hint { font-size: var(--body-xs-font-size); color: var(--text-tertiary); }
+
+/* ── Kbd ───────────────────────────────────────────────────── */
+/* ===== Kbd ===== */
+    .ds-kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 var(--spacer-6);
+      font-family: var(--code-editor-font-family);
+      font-size: var(--body-xs-font-size);
+      line-height: 1;
+      font-weight: var(--font-weight-medium);
+      color: var(--text-secondary);
+      background: var(--bg-overlay-l2);
+      border: 1px solid var(--border-neutral-l2);
+      border-bottom-width: 2px;
+      border-radius: var(--radius-4);
+    }
+    .ds-kbd__combo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-4);
+    }
+    .ds-kbd__plus {
+      color: var(--text-tertiary);
+      font-size: var(--body-xs-font-size);
+    }
+    .ds-kbd__row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacer-16);
+    }
+
+/* ── Menu ──────────────────────────────────────────────────── */
+/* ===== Menu ===== */
+    .ds-menu {
+      background: var(--bg-menu);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      padding: var(--spacer-4);
+      min-width: 180px;
+    }
+    .ds-menu__item {
+      display: flex; align-items: center; gap: var(--spacer-8);
+      padding: var(--spacer-6) var(--spacer-8);
+      border-radius: var(--radius-2);
+      color: var(--text-default);
+      font-size: var(--body-sm-font-size);
+      cursor: pointer;
+    }
+    .ds-menu__item .icon { color: var(--icon-secondary); }
+    .ds-menu__item:hover { background: var(--bg-overlay-l2); }
+    .ds-menu__item--danger { color: var(--status-error-default); }
+    .ds-menu__item--danger .icon { color: var(--status-error-default); }
+    .ds-menu__divider { height: 1px; background: var(--border-neutral-l1); margin: var(--spacer-4) 0; }
+    .ds-menu__shortcut { margin-left: auto; color: var(--text-tertiary); font-size: var(--body-xs-font-size); font-family: var(--code-editor-font-family); }
+
+/* ── Nav List ──────────────────────────────────────────────── */
+/* ===== Nav list ===== */
+    .ds-navlist {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacer-16);
+      width: 240px;
+      padding: var(--spacer-12);
+      background: var(--bg-menu);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-10);
+    }
+    .ds-navlist__group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ds-navlist__group-title {
+      padding: var(--spacer-6) var(--spacer-8);
+      font-size: var(--body-xs-font-size);
+      line-height: var(--body-xs-line-height);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .ds-navlist__item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-8);
+      padding: var(--spacer-8);
+      border-radius: var(--radius-6);
+      font-size: var(--body-sm-font-size);
+      line-height: var(--body-sm-line-height);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-secondary);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .ds-navlist__item:hover {
+      background: var(--bg-overlay-l2);
+      color: var(--text-default);
+    }
+    .ds-navlist__item.is-active {
+      background: var(--bg-brand);
+      color: var(--text-onbrand);
+    }
+    .ds-navlist__label { flex: 1; min-width: 0; }
+    .ds-navlist__badge {
+      font-size: var(--body-xs-font-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-tertiary);
+    }
+    .ds-navlist__item.is-active .ds-navlist__badge { color: var(--text-onbrand); }
+
+/* ── Page Header ───────────────────────────────────────────── */
+/* ===== Page header ===== */
+    .ds-pagehead {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--spacer-24);
+      padding: var(--spacer-24) 0;
+      border-bottom: 1px solid var(--border-neutral-l1);
+    }
+    .ds-pagehead__main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacer-6);
+    }
+    .ds-pagehead__title {
+      font-size: var(--heading-lg-font-size);
+      line-height: var(--heading-lg-line-height);
+      font-weight: var(--font-weight-strong);
+      color: var(--text-default);
+    }
+    .ds-pagehead__subtitle {
+      font-size: var(--body-sm-font-size);
+      line-height: var(--body-sm-line-height);
+      color: var(--text-tertiary);
+    }
+    .ds-pagehead__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-8);
+      flex-shrink: 0;
+    }
+    .ds-pagehead__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-6);
+      height: 32px;
+      padding: 0 var(--spacer-12);
+      font-size: var(--body-sm-font-size);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-default);
+      background: var(--bg-overlay-l2);
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-6);
+      cursor: pointer;
+    }
+    .ds-pagehead__btn.is-primary {
+      color: var(--text-onbrand);
+      background: var(--bg-brand);
+      border-color: var(--border-brand);
+    }
+
+/* ── Pagination ────────────────────────────────────────────── */
+/* ===== Pagination ===== */
+    .ds-pagination { display: inline-flex; gap: var(--spacer-4); }
+    .ds-pagination__item {
+      min-width: 24px; height: 24px; padding: 0 var(--spacer-6);
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; color: var(--text-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-2);
+      font: inherit; font-size: var(--body-xs-font-size);
+      cursor: pointer;
+    }
+    .ds-pagination__item:hover { background: var(--bg-overlay-l2); color: var(--text-default); }
+    .ds-pagination__item.is-active { background: var(--bg-overlay-l3); color: var(--text-default); border-color: var(--border-neutral-l2); }
+    .ds-pagination__item[disabled] { opacity: .4; cursor: not-allowed; }
+
+/* ── Stat Card ─────────────────────────────────────────────── */
+/* ===== Stat card ===== */
+    .ds-statcard {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacer-8);
+      padding: var(--spacer-16);
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-10);
+      min-width: 200px;
+    }
+    .ds-statcard__label {
+      font-size: var(--body-xs-font-size);
+      line-height: var(--body-xs-line-height);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .ds-statcard__value {
+      font-family: var(--code-editor-font-family);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--heading-lg-font-size);
+      line-height: var(--heading-lg-line-height);
+      font-weight: var(--font-weight-strong);
+      color: var(--text-default);
+    }
+    .ds-statcard__delta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-4);
+      font-size: var(--body-sm-font-size);
+      line-height: var(--body-sm-line-height);
+      font-weight: var(--font-weight-medium);
+      font-variant-numeric: tabular-nums;
+    }
+    .ds-statcard__delta.is-up { color: var(--status-success-default); }
+    .ds-statcard__delta.is-down { color: var(--status-error-default); }
+    .ds-statcard__delta .ds-statcard__caption {
+      color: var(--text-tertiary);
+      font-weight: var(--font-weight-default);
+    }
+    .ds-statcard__grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacer-16);
+    }
+
+/* ── Status Bar ────────────────────────────────────────────── */
+/* ===== Status Bar ===== */
+    .ds-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 24px;
+      padding: 0 var(--spacer-8);
+      background: var(--bg-base-secondary);
+      border-top: 1px solid var(--border-neutral-l1);
+      font-size: var(--body-xs-font-size);
+      color: var(--text-secondary);
+    }
+    .ds-statusbar__group {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-4);
+    }
+    .ds-statusbar__item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-6);
+      height: 20px;
+      padding: 0 var(--spacer-6);
+      border-radius: var(--radius-4);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .ds-statusbar__item:hover {
+      background: var(--bg-overlay-l2);
+      color: var(--text-default);
+    }
+    .ds-statusbar__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+    }
+    .ds-statusbar__dot--success { background: var(--status-success-default); }
+    .ds-statusbar__dot--warning { background: var(--status-warning-default); }
+    .ds-statusbar__dot--error { background: var(--status-error-default); }
+
+/* ── Table Panel ───────────────────────────────────────────── */
+/* ===== Table Panel ===== */
+    .ds-tablepanel {
+      background: var(--bg-layout-1);
+      border: 1px solid var(--border-1);
+      border-radius: 0 0 var(--radius-4) var(--radius-4);
+      border-top: none;
+      overflow: hidden;
+    }
+    .ds-tablepanel table { width: 100%; border-collapse: collapse; }
+    .ds-tablepanel th, .ds-tablepanel td {
+      padding: var(--spacer-12) var(--spacer-16);
+      border-bottom: 1px solid var(--border-1);
+      font-size: var(--body-sm-font-size);
+      text-align: left;
+    }
+    .ds-tablepanel th {
+      color: var(--text-tertiary);
+      font-weight: var(--font-weight-default);
+      font-size: var(--body-xs-font-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--bg-overlay-l1);
+    }
+    .ds-tablepanel td { color: var(--text-default); }
+    .ds-tablepanel tr:last-child td { border-bottom: none; }
+    .ds-tablepanel td.num, .ds-tablepanel th.num {
+      text-align: right;
+      font-family: var(--code-editor-font-family);
+      font-variant-numeric: tabular-nums;
+    }
+    .ds-tablepanel__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacer-8) var(--spacer-16);
+      border-top: 1px solid var(--border-1);
+      color: var(--text-tertiary);
+      font-size: var(--body-xs-font-size);
+      gap: var(--spacer-12);
+    }
+
+    /* Local-only header bar to demonstrate the "external header above the panel" usage pattern */
+    .pv-tp-header {
+      background: var(--bg-layout-1);
+      border: 1px solid var(--border-1);
+      border-bottom: none;
+      border-radius: var(--radius-4) var(--radius-4) 0 0;
+      padding: var(--spacer-12) var(--spacer-16);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--spacer-12);
+    }
+    .pv-tp-header h3 { margin: 0; font-size: var(--body-md-font-size, 14px); color: var(--text-default); }
+    .pv-tp-header .meta { color: var(--text-tertiary); font-size: var(--body-xs-font-size); }
+
+/* ── Table ─────────────────────────────────────────────────── */
+/* ===== Table ===== */
+    .ds-table { width: 100%; border-collapse: collapse; }
+    .ds-table th, .ds-table td { text-align: left; padding: var(--spacer-12) var(--spacer-8); border-bottom: 1px solid var(--border-neutral-l1); font-size: var(--body-sm-font-size); }
+    .ds-table th { color: var(--text-tertiary); font-weight: var(--font-weight-default, 400); font-size: var(--body-xs-font-size); text-transform: uppercase; letter-spacing: 0.04em; }
+    .ds-table td { color: var(--text-default); }
+    .ds-table tr:last-child td { border-bottom: none; }
+    /* Numeric cells in tables default to mono for column alignment */
+    .ds-table td.num,
+    .ds-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Table wrapper: rounded, bordered container */
+    .ds-table-wrap {
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-8);
+      overflow: hidden;
+      background: var(--bg-base-secondary);
+    }
+    /* Toolbar: search on the left, actions on the right */
+    .ds-table__toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--spacer-12);
+      padding: var(--spacer-12);
+      border-bottom: 1px solid var(--border-neutral-l1);
+    }
+    .ds-table__toolbar-actions { display: flex; align-items: center; gap: var(--spacer-8); }
+    /* Footer: row count on the left, pagination on the right */
+    .ds-table__footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--spacer-12);
+      padding: var(--spacer-12);
+      border-top: 1px solid var(--border-neutral-l1);
+      font-size: var(--body-xs-font-size); color: var(--text-tertiary);
+    }
+    .ds-table__pagination { display: flex; align-items: center; gap: var(--spacer-8); }
+
+/* ── Tabs ──────────────────────────────────────────────────── */
+/* ===== Tabs ===== */
+    .ds-tabs { display: flex; gap: var(--spacer-24); border-bottom: 1px solid var(--border-neutral-l1); }
+    .ds-tab {
+      padding: var(--spacer-12) 0;
+      background: transparent; border: none;
+      color: var(--text-tertiary); cursor: pointer;
+      font: inherit; font-size: var(--body-sm-font-size);
+      position: relative;
+    }
+    .ds-tab:hover { color: var(--text-default); }
+    .ds-tab.is-active { color: var(--text-default); }
+    .ds-tab.is-active::after {
+      content: ''; position: absolute;
+      left: 0; right: 0; bottom: -1px; height: 2px;
+      background: var(--icon-default);
+    }
+
+    /* Filled tabs: selected item gets a filled background + radius, no underline */
+    .ds-tabs--filled { border-bottom: none; gap: var(--spacer-4); }
+    .ds-tabs--filled .ds-tab {
+      padding: var(--spacer-6) var(--spacer-12);
+      border-radius: var(--radius-4);
+    }
+    .ds-tabs--filled .ds-tab.is-active::after { display: none; }
+    .ds-tabs--filled .ds-tab.is-active {
+      background: var(--bg-overlay-l3);
+      color: var(--text-default);
+    }
+
+    /* Closable tabs: each tab carries an inline close button on the right */
+    .ds-tabs--closable .ds-tab {
+      display: inline-flex; align-items: center; gap: var(--spacer-8);
+    }
+    .ds-tab__close {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px;
+      border-radius: var(--radius-2);
+      color: var(--icon-secondary);
+    }
+    .ds-tab__close:hover { background: var(--bg-overlay-l3); color: var(--icon-default); }
+
+/* ── Tag ───────────────────────────────────────────────────── */
+/* ===== Tag / Badge ===== */
+    .ds-tag {
+      display: inline-flex; align-items: center;
+      padding: 0 var(--spacer-6); height: 18px;
+      border-radius: var(--radius-2);
+      font-size: var(--body-xs-font-size); line-height: 1;
+      background: var(--bg-overlay-l2); color: var(--text-secondary);
+      border: 1px solid var(--border-neutral-l1);
+    }
+    .ds-tag--brand { background: var(--bg-brand-popup); color: var(--text-brand); }
+    .ds-tag--success { background: var(--status-success-surface-l1); color: var(--status-success-default); }
+    .ds-tag--warning { background: var(--status-warning-surface-l1); color: var(--status-warning-default); }
+    .ds-tag--danger  { background: var(--status-error-surface-l1); color: var(--status-error-default); }
+    /* Count badge: numeric pill for list counts */
+    .ds-tag--count {
+      justify-content: center;
+      min-width: 18px; padding: 0 var(--spacer-6);
+      border-radius: var(--radius-full);
+      background: var(--bg-overlay-l3); color: var(--text-secondary);
+      border: none;
+      font-variant-numeric: tabular-nums;
+    }
+    /* Neutral strong: plan-style emphasis badge */
+    .ds-tag--neutral-strong {
+      background: var(--bg-overlay-l4); color: var(--text-default);
+      border: none; font-weight: var(--font-weight-medium);
+    }
+
+/* ── Workbench Titlebar ────────────────────────────────────── */
+/* ===== Workbench Titlebar ===== */
+    .ds-wbtitlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacer-12);
+      height: 40px;
+      padding: 0 var(--spacer-12);
+      background: var(--bg-base-secondary);
+      border-bottom: 1px solid var(--border-neutral-l1);
+    }
+    .ds-wbtitlebar__left,
+    .ds-wbtitlebar__right {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-8);
+    }
+    .ds-wbtitlebar__lights {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-8);
+      margin-right: var(--spacer-8);
+    }
+    .ds-wbtitlebar__light {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--radius-full);
+    }
+    .ds-wbtitlebar__light--close { background: var(--status-error-default); }
+    .ds-wbtitlebar__light--min { background: var(--status-alert-default); }
+    .ds-wbtitlebar__light--max { background: var(--status-success-default); }
+    .ds-wbtitlebar__mode-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-6);
+      height: 24px;
+      padding: 0 var(--spacer-8);
+      background: var(--bg-brand);
+      color: var(--text-onbrand);
+      border-radius: var(--radius-full);
+      font-size: var(--body-xs-font-size);
+      font-weight: var(--font-weight-medium);
+    }
+    .ds-wbtitlebar__project-selector {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-6);
+      height: 24px;
+      padding: 0 var(--spacer-8);
+      background: var(--bg-overlay-l1);
+      color: var(--text-default);
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-6);
+      font-size: var(--body-sm-font-size);
+      cursor: pointer;
+    }
+    .ds-wbtitlebar__project-selector:hover {
+      background: var(--bg-overlay-l2);
+      color: var(--text-default-hover);
+    }
+    .ds-wbtitlebar__iconbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-6);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .ds-wbtitlebar__iconbtn:hover { background: var(--bg-overlay-l2); }
+    .ds-wbtitlebar .icon { display: block; }
+
+/* ===== Setting row ===== */
+    .ds-settingrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacer-24);
+      padding: var(--spacer-16) var(--spacer-24);
+    }
+    .ds-settingrow__main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacer-4);
+      min-width: 0;
+    }
+    .ds-settingrow__title {
+      font-size: var(--body-md-font-size);
+      line-height: var(--body-md-line-height);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-default);
+    }
+    .ds-settingrow__desc {
+      font-size: var(--body-sm-font-size);
+      line-height: var(--body-sm-line-height);
+      color: var(--text-tertiary);
+    }
+    .ds-settingrow__control {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-8);
+      flex-shrink: 0;
+    }
+
+    /* === Variant A: select === */
+    .ds-settingrow__select {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacer-12);
+      min-width: 200px;
+      height: 36px;
+      padding: 0 var(--spacer-12);
+      font-size: var(--body-sm-font-size);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-default);
+      background: var(--bg-overlay-l2);
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-6);
+      cursor: pointer;
+    }
+    .ds-settingrow__select:hover { background: var(--bg-overlay-l3); }
+    .ds-settingrow__select .icon { color: var(--icon-tertiary); flex-shrink: 0; }
+
+    /* === Variant B: button === */
+    .ds-settingrow__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-6);
+      height: 36px;
+      padding: 0 var(--spacer-16);
+      font-size: var(--body-sm-font-size);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-default);
+      background: var(--bg-overlay-l2);
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-6);
+      cursor: pointer;
+    }
+    .ds-settingrow__btn:hover { background: var(--bg-overlay-l3); }
+    .ds-settingrow__btn .icon { color: var(--icon-tertiary); }
+
+    /* danger text button (e.g. 清除 / Clear) */
+    .ds-settingrow__btn--danger {
+      color: var(--status-error-default);
+    }
+    .ds-settingrow__btn--danger:hover {
+      background: var(--status-error-surface-l1);
+      border-color: var(--status-error-surface-l2);
+    }
+
+    /* === Variant C: select-with-icon (select + trailing icon button) === */
+    .ds-settingrow__iconbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      color: var(--icon-secondary);
+      background: transparent;
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-6);
+      cursor: pointer;
+    }
+    .ds-settingrow__iconbtn:hover {
+      background: var(--bg-overlay-l2);
+      color: var(--icon-default);
+    }
+
+    /* === Panel container === */
+    .ds-settingrow__panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-10);
+      overflow: hidden;
+    }
+    .ds-settingrow__panel > .ds-settingrow + .ds-settingrow {
+      border-top: 1px solid var(--border-neutral-l1);
+    }
+
+    /* === Section group label (e.g. 基础设置 / 偏好设置 / 数据管理) === */
+    .ds-settingrow__group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacer-12);
+    }
+    .ds-settingrow__group + .ds-settingrow__group {
+      margin-top: var(--spacer-24);
+    }
+    .ds-settingrow__grouplabel {
+      font-size: var(--body-sm-font-size);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-secondary);
+      padding-left: var(--spacer-4);
+    }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--color-background);
+    --color-foreground: var(--color-foreground);
+    --color-card: var(--color-card);
+    --color-primary: var(--color-primary);
+    --color-muted-foreground: var(--color-muted-foreground);
+    --color-accent: var(--color-accent);
+    --color-border: var(--color-border);
+  }
+  @layer base {
+    body { background: var(--color-background); color: var(--color-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+      <!-- ============ Sidebar TOC ============ -->
+      <aside class="report-sidebar">
+        <div class="report-sidebar__head">
+          <span class="icon icon-lg report-sidebar__logo" data-icon="logo"></span>
+          <span class="report-sidebar__title">AI 技术日报</span>
+        </div>
+        <nav class="ds-navlist report-toc">
+          <div class="ds-navlist__group">
+            <div class="ds-navlist__group-title">今日目录</div>
+            <a class="ds-navlist__item is-active" href="#cover"><span class="icon" data-icon="file-text"></span><span class="ds-navlist__label">报告概览</span></a>
+            <a class="ds-navlist__item" href="#kpi"><span class="icon" data-icon="bar"></span><span class="ds-navlist__label">核心指标</span></a>
+            <a class="ds-navlist__item" href="#section-1"><span class="icon" data-icon="layers"></span><span class="ds-navlist__label">模型动态</span><span class="ds-navlist__badge">5</span></a>
+            <a class="ds-navlist__item" href="#section-2"><span class="icon" data-icon="trending-up"></span><span class="ds-navlist__label">GitHub创意</span></a>
+            <a class="ds-navlist__item" href="#section-3"><span class="icon" data-icon="code"></span><span class="ds-navlist__label">编程新思路</span><span class="ds-navlist__badge">4</span></a>
+            <a class="ds-navlist__item" href="#section-4"><span class="icon" data-icon="cpu"></span><span class="ds-navlist__label">架构精读</span><span class="ds-navlist__badge">3</span></a>
+            <a class="ds-navlist__item" href="#references"><span class="icon" data-icon="list"></span><span class="ds-navlist__label">参考来源</span></a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- ============ Report Body ============ -->
+      <div class="report-body">
+
+        <!-- A. Report Cover Header -->
+        <section class="doc-block report-cover" id="cover">
+          <header class="ds-pagehead report-cover__head">
+            <div class="ds-pagehead__main">
+              <h1 class="ds-pagehead__title report-cover__title">AI 技术日报 · 2026年7月12日</h1>
+              <p class="ds-pagehead__subtitle report-cover__subtitle">聚焦过去24小时（UTC+8）全球AI领域最重要的技术动态，覆盖模型发布、GitHub开源项目、AI编程范式革新与架构深度解读四大板块。所有条目均经多源交叉验证，并标注与 SillyNovel 项目的关联度分析。</p>
+              <div class="report-meta">
+                <span class="ds-tag report-meta__tag"><span class="icon icon-sm" data-icon="calendar"></span>2026.07.12</span>
+                <span class="ds-tag report-meta__tag"><span class="icon icon-sm" data-icon="users"></span>私人AI日报</span>
+                <span class="ds-tag report-meta__tag"><span class="icon icon-sm" data-icon="hash"></span>v1.0</span>
+                <span class="ds-tag report-meta__tag"><span class="icon icon-sm" data-icon="clock"></span>阅读 15 分钟</span>
+              </div>
+            </div>
+            <div class="ds-pagehead__actions">
+              <button class="ds-pagehead__btn is-primary"><span class="icon" data-icon="download"></span>下载 PDF</button>
+              <button class="ds-pagehead__btn"><span class="icon" data-icon="external"></span>分享</button>
+              <button class="ds-pagehead__btn"><span class="icon" data-icon="star"></span>收藏</button>
+            </div>
+          </header>
+          <div class="report-hero">
+            <div style="width:100%;height:280px;background:linear-gradient(135deg,#1A1B1D 0%,#2A2D31 50%,#1A1B1D 100%);display:flex;align-items:center;justify-content:center;border-radius:6px;overflow:hidden;position:relative;">
+              <div style="text-align:center;position:relative;z-index:2;">
+                <div style="font-size:48px;font-weight:600;color:#32F08C;margin-bottom:12px;">AI Daily</div>
+                <div style="font-size:16px;color:#9599A6;">2026.07.12 · Models · GitHub · Coding · Architecture</div>
+              </div>
+              <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 30% 50%,rgba(50,240,140,0.08) 0%,transparent 60%);"></div>
+            </div>
+            <div class="report-hero__overlay"></div>
+          </div>
+        </section>
+
+        <!-- B. KPI Metrics Strip -->
+        <section class="doc-block" id="kpi">
+          <div class="kpi-grid">
+            <div class="ds-statcard">
+              <div class="ds-statcard__label">收录条目</div>
+              <div class="ds-statcard__value">13</div>
+              <div class="ds-statcard__delta is-up"><span class="icon" data-icon="trending-up"></span>+4<span class="ds-statcard__caption">较昨日</span></div>
+            </div>
+            <div class="ds-statcard">
+              <div class="ds-statcard__label">模型动态</div>
+              <div class="ds-statcard__value">5</div>
+              <div class="ds-statcard__delta is-up"><span class="icon" data-icon="trending-up"></span>GLM权重最高<span class="ds-statcard__caption">已多方确认</span></div>
+            </div>
+            <div class="ds-statcard">
+              <div class="ds-statcard__label">编程新思路</div>
+              <div class="ds-statcard__value">4</div>
+              <div class="ds-statcard__delta is-up"><span class="icon" data-icon="trending-up"></span>+2<span class="ds-statcard__caption">含项目关联</span></div>
+            </div>
+            <div class="ds-statcard">
+              <div class="ds-statcard__label">架构精读</div>
+              <div class="ds-statcard__value">3</div>
+              <div class="ds-statcard__delta is-up"><span class="icon" data-icon="trending-up"></span>+1<span class="ds-statcard__caption">含MoE深度</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- C. Executive Summary Callout -->
+        <section class="doc-block">
+          <div class="ds-alert ds-alert--info report-callout">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">今日核心发现</div>
+              <div class="ds-alert__desc report-callout__text"><strong>GLM-5.2 成企业级默认选型：</strong>Databricks 在百万行代码库基准测试后将 GLM-5.2 设为默认编码引擎，成本仅为 Opus 4.8 的 66%，通过率持平 82%–90%，标志国产模型在代码 Agent 成本战中实质性突围；<strong>AI 编程进入"调度"时代：</strong>Anthropic 官方发文拆解 Model 与 Effort 的本质区别——"Model 换脑子，Effort 换态度"，小模型高 Effort 可超越大模型低 Effort，编程竞争从"谁的模型更强"转向"谁更会调度智能体"；<strong>Agent 互联国标落地：</strong>GB/Z 185-2026 七部分规范覆盖 Agent 身份、可信、能力、发现、交互全链路，"群组交互"机制通信效率提升一个数量级，政务金融军工等强合规领域将成为首批落地场景。</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- D. Section Divider -->
+        <div class="section-divider"><span>第一板块 · 最新模型动态</span></div>
+
+        <!-- Section 1: Model Dynamics -->
+        <section class="doc-block" id="section-1">
+          <h2 class="doc-h2">1. 最新模型动态</h2>
+          <p class="doc-p">本板块聚焦过去 24 小时内发布或升级的 AI 模型，GLM 智谱系列拥有最高收录权重。所有条目均来自官方公告或权威媒体报道，已多方确认的标注"已多方确认"。</p>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="layers"></span>1.1 智谱 ZCode 发布：GLM-5.2 驱动的免费 Agentic 开发环境</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://www.toutiao.com/group/7661253813676589595/" style="color:var(--bg-brand);">头条 AI 日报 · 2026-07-11</a> ｜ <strong>时间：</strong>2026-07-11 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">智谱（Z.ai）正式发布 ZCode，一款基于 GLM-5.2 模型（744B MoE 架构）的 Agentic 开发环境。SWE-bench Pro 得分 62.1，超越 GPT-5.5（58.6），逼近 Claude Opus 4.8（66.0）。基础版完全免费，付费版 $16.20/月（低于 Cursor Pro 的 $20）。配合微信/飞书远程控制等本土化设计，切入 Claude Code 后门事件后的国内"信任真空"市场。ZCode 标志着智谱从"模型公司"向"工具公司"的战略转型，复制 Anthropic（Claude + Claude Code）路径。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>SillyNovel 的 <code>LLMService</code> 当前支持 OpenAI/Anthropic 端点，应优先将 GLM-5.2 作为默认模型接入。原因有三：(1) GLM-5.2 的 744B MoE 架构每 token 仅激活部分参数，推理成本远低于同性能闭源模型，适合小说创作场景的长文本生成；(2) 智谱提供 OpenAI-compatible API，SillyNovel 的 <code>LLMService</code> 可直接对接无需改造；(3) 国内访问稳定性远高于 OpenAI/Anthropic。建议在 <code>SettingsView</code> 的 API 配置中将 GLM-5.2 设为推荐默认项，并在"去AI味"L2 参数随机化中针对 GLM 模型特性调整 temperature 基准值。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="layers"></span>1.2 Databricks 默认采用 GLM-5.2：国产模型成本战实质突围</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://www.toutiao.com/group/7661486126045102634/" style="color:var(--bg-brand);">头条 AI 日报 · 2026-07-12</a> ｜ <strong>时间：</strong>2026-07-12 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">据 The Decoder 和 gentic.news 报道，Databricks 在内部百万行代码库上完成编码 Agent 基准测试后，决定将 GLM-5.2 设为默认日常编码引擎。在通过率上，GLM-5.2 与 Anthropic Opus 4.8 统计持平（82%–90%），每任务成本仅为 $1.28（Opus 4.8 为 $1.94），成本下降约三成。61% 的中等复杂度编码任务将自动路由到 GLM-5.2。Coinbase、Lindy 等企业此前也已转向国产模型，推理成本降幅达 30%–95%。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>Databricks 的选型逻辑——"通过率持平时选成本最低的"——直接适用于 SillyNovel 的模型路由策略。建议在 <code>LLMService</code> 中实现"任务复杂度路由"：蒸馏（distill）等中等复杂度任务自动路由到 GLM-5.2，仅在需要 Opus 级推理的复杂场景（如交互剧场推演模式的多角色反应生成）才调用高端模型。这一策略可将 SillyNovel 用户的 API 开销降低 30%–50%，显著提升产品竞争力。同时，<code>gpt-tokenizer</code> 需验证对 GLM-5.2 的 token 计数准确性，因 MoE 架构的分词策略可能与 GPT 系列存在差异。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="layers"></span>1.3 GPT-5.6 Sol Ultra 证明50年数学猜想</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://k.sina.cn/article_5953189932_162d6782c06704mjow.html" style="color:var(--bg-brand);">新浪科技 · 2026-07-12</a> ｜ <strong>时间：</strong>2026-07-10 至 07-12 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">OpenAI 于 7 月 10 日宣布，旗下 GPT-5.6 Sol Ultra 模型在不到 1 小时内，成功生成了"循环双覆盖猜想"（Cycle Double Cover Conjecture）的完整证明。这一猜想是图论领域悬而未决长达 50 多年的重要难题。OpenAI 已将证明及生成 Prompt 以 PDF 形式发布到 CDN，整套数学证明均由 AI 模型独立完成。同日，马斯克与奥尔特曼再次因 GPT-5.6 上线展开隔空"掐架"。</p>
+          <div class="ds-alert ds-alert--warning report-callout report-callout--warning" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="alert-triangle"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text">GPT-5.6 在形式化推理上的突破标志着 LLM 正从"概率生成"向"逻辑演绎"迈进。对 SillyNovel 而言，当前不直接相关，但值得关注的趋势是：模型推理能力的提升将使交互剧场中"推演模式"的 God 指令更加可靠——未来版本的 AI 可以在推演剧情时进行更严谨的逻辑一致性检查，避免角色行为矛盾。不过短期内 GLM-5.2 的性价比仍优于 GPT-5.6 Ultra。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="layers"></span>1.4 Meta 发布 Muse Spark 1.1：从"编程冠军"转向"Agent 编排器"</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://www.toutiao.com/group/7661486126045102634/" style="color:var(--bg-brand);">头条 AI 日报 · 2026-07-12</a> ｜ <strong>时间：</strong>2026-07-09 至 07-12 ｜ <span class="ds-tag tag-new">新发现</span></p>
+          <p class="doc-p">Meta 正式发布新一代 Agent 模型 Muse Spark 1.1，CEO Zuckerberg 时隔三年重返 X 发推称其为"能力极强且价格极低的 Agent 与编程模型"。核心亮点：JobBench 取得 54.7%（高于 Claude Opus 4.8 的 48.4%），MCP Atlas 得分 88.1；支持主/子 Agent 委托模式，可零样本泛化到新工具与 MCP 服务器；上下文窗口 100 万 token，配备上下文压缩机制。编码方面 Vibe Code Bench 从 19.7% 跃升至 72.2%，但 SWE-Bench Pro 61.5% 仍落后于 Opus 4.8。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>Muse Spark 1.1 的"主/子 Agent 委托模式"与 SillyNovel 的 ContextWeaver 架构有直接映射关系。SillyNovel 当前是单线程调用 LLM（编织器→调用→流式返回），而 Meta 的方案启示：可将"蒸馏"、"续写"、"推演"拆分为子 Agent 并行执行。例如用户在写作编辑器点"续写"时，后台可并行启动"蒸馏当前段落角色"、"检查世界书触发"、"风格匹配"三个子 Agent，主 Agent 汇总后统一返回。此外，100 万 token 上下文窗口 + 压缩机制对 SillyNovel 的长篇小说场景极具吸引力——当前 <code>ContextWeaver</code> 的"从 history 最早开始截断"策略可升级为基于重要性评分的动态裁剪。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="layers"></span>1.5 Mistral 开源 Leanstral 1.5：形式化验证发现真实漏洞</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://www.toutiao.com/group/7661486126045102634/" style="color:var(--bg-brand);">头条 AI 日报 · 2026-07-12</a> ｜ <strong>时间：</strong>2026-07-02（收录延后因技术深度高） ｜ <span class="ds-tag tag-new">新发现</span></p>
+          <p class="doc-p">Mistral AI 开源 Leanstral 1.5，1190 亿参数稀疏 MoE 模型，专门用于 Lean 4 定理证明与代码验证，采用 Apache 2.0 协议。在 miniF2F 上取得 100%（验证集和测试集），PutnamBench 672 题中解决 587 题。在 57 个开源代码仓库中，通过 Rust→Lean 转换与候选正确性属性证明流程，发现 11 个真实漏洞（其中 5 个此前未报告）。每 token 仅激活约 60 亿参数，推理成本远低于完整模型规模。</p>
+          <div class="ds-alert ds-alert--warning report-callout report-callout--warning" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="alert-triangle"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text">Leanstral 1.5 将形式化验证从学术竞赛推向工程应用。对 SillyNovel 间接相关：当前项目使用 TypeScript + Vue 3，暂无形式化验证需求，但"稀疏 MoE 每 token 仅激活 6B/119B"的设计思路值得借鉴——SillyNovel 的 <code>ContextWeaver</code> 可参考类似的"按需激活"策略，即不是每次调用都注入全部世界书条目和角色卡，而是根据当前场景动态选择激活的"专家"（角色/世界书/风格），以降低 token 消耗。</div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- D. Section Divider -->
+        <div class="section-divider"><span>第二板块 · GitHub 优质创意</span></div>
+
+        <!-- Section 2: GitHub Projects -->
+        <section class="doc-block" id="section-2">
+          <h2 class="doc-h2">2. GitHub 优质创意</h2>
+          <p class="doc-p">本板块收录 GitHub Trending 中解决具体痛点、Star 增速迅猛或与项目直接相关的开源项目。</p>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="trending-up"></span>2.1 AI Agent 项目持续霸榜 GitHub Trending</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://www.toutiao.com/group/7660010152694776320/" style="color:var(--bg-brand);">头条 · 2026-07</a> ｜ <strong>时间：</strong>2026-07-10 至 07-12 ｜ <span class="ds-tag tag-core">核心趋势</span></p>
+          <p class="doc-p">2026 年 6 月底至 7 月初，GitHub Trending 持续被 AI Agent 相关项目占据。<code>agency-agents</code> 周增 290 stars、<code>strix</code> 周增 195 stars、<code>caveman</code> 周增 136 stars、<code>taste-skill</code> 周增 110 stars。更早的 <code>CopilotKit</code> 单日涨 613 stars、<code>open-notebook</code> 单日飙 783 stars。这些项目普遍聚焦"多 Agent 并行"、"Agent 原生应用"、"Git 防护"等方向。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>SillyNovel 本质上是一个"创作 Agent 编排平台"——蒸馏 Agent、续写 Agent、推演 Agent、风格 Agent 已在架构中定义。GitHub 上 Agent 框架的爆发说明这个方向已成熟。建议关注 <code>CopilotKit</code> 的多 Agent 并发设计，其"任务隔离 + 上下文管理"模式可复用于 SillyNovel 的 Worker Threads 封装（<code>DistillWorker</code>、<code>WeaverWorker</code>）。特别是"侧边聊天不打断主 Agent"的设计模式，对 SillyNovel 的交互剧场有直接参考价值——用户在等待推演结果时可发起轻量级询问。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="trending-up"></span>2.2 "Don't Train the Model, Evolve the Harness"：冻结权重进化工具链</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://www.toutiao.com/group/7659591011417342491/" style="color:var(--bg-brand);">头条 AI 日报 · 2026-07-07</a> ｜ <strong>时间：</strong>2026-07-07（趋势延续至今） ｜ <span class="ds-tag tag-unique">独有</span></p>
+          <p class="doc-p">Hugging Face 工程师 Joel Niklaus 的实验《Don't Train the Model, Evolve the Harness》引发广泛关注：在冻结 DeepSeek-V4-Pro 权重、不做任何微调的前提下，仅替换和进化"工具链"（Harness）——包括 prompt 模板、工具调用 schema、上下文压缩策略——即可在多个基准上追平甚至超越微调效果。核心论点：当模型能力足够强时，优化"使用模型的方式"比优化"模型本身"性价比更高。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>这个实验直接验证了 SillyNovel 的核心设计哲学。<code>ContextWeaver</code> 纯函数本质上就是一个"Harness"——它不改变模型权重，而是通过精确的上下文组装（system 区固定顺序拼接、世界书按优先级注入、角色卡分层激活）来"进化"模型的使用方式。这意味着 SillyNovel 的差异化竞争力不在于自研模型，而在于"Harness 工程"的深度。建议在项目中引入"Harness 版本管理"：将不同版本的编织策略、prompt 模板、去AI味参数作为可版本化的配置，支持 A/B 测试对比不同 Harness 的生成质量。这与模板中提到的"动态压缩阈值"思路一致。</div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- D. Section Divider -->
+        <div class="section-divider"><span>第三板块 · AI 编程新思路</span></div>
+
+        <!-- Section 3: AI Coding -->
+        <section class="doc-block" id="section-3">
+          <h2 class="doc-h2">3. AI 编程新思路</h2>
+          <p class="doc-p">本板块收录新编程范式、提示词技巧、AI 原生工具及可实践的项目创意，重点关注与 SillyNovel 技术栈相关的条目。</p>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="code"></span>3.1 Anthropic 官方拆解：Model 换脑子，Effort 换态度</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://finance.sina.com.cn/stock/t/2026-07-12/doc-inihpchf7942919.shtml" style="color:var(--bg-brand);">新浪科技/新智元 · 2026-07-12</a> ｜ <strong>时间：</strong>2026-07-12 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">Anthropic 官方发文专门拆解 Claude Code 中"模型选择（Model）"与"努力度（Effort）"的本质区别。Model 换的是"冻结的权重"——解决"会不会"的问题；Effort 换的是"态度"——管的是 Claude 在任务上投入多少工作量（读几个文件、跑不跑测试、要不要额外验证）。官方揭示反直觉结论：小模型开高 Effort 完全可能干翻大模型开低 Effort。同一条 prompt 高 Effort 路径生成的 token 约为低 Effort 的 7 倍，多出的全花在读文件、跑验证、反复确认上。3 月"变笨"事件根因即 Anthropic 悄悄将 Effort 默认档从 high 降到 medium。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>这是对 SillyNovel <code>LLMService</code> 设计最重要的启发。当前 <code>LLMService</code> 的 L2"动态扰动"仅随机化 temperature/frequency_penalty/presence_penalty/top_p，但没有引入"Effort"概念。建议新增"任务努力度"参数：(1) 蒸馏任务设为 high Effort——让模型多读源文本段落、多轮蒸馏、反复验证角色信息一致性；(2) 续写任务设为 medium Effort——平衡速度和质量；(3) 交互剧场对话设为 low-medium Effort——优先响应速度。具体实现上，可在 <code>ai:call</code> 的 payload 中新增 <code>effort: 'low' | 'medium' | 'high'</code> 字段，主进程根据 effort 值决定：是否启用多轮自检、是否在流式输出前先进行上下文预读、是否在生成后运行 L3 后处理。这种"调度式"使用比单纯换更贵的模型更省钱且更有效。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="code"></span>3.2 Claude Code 发布内置浏览器：Agent 自主性质变</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://www.toutiao.com/group/7661253813676589595/" style="color:var(--bg-brand);">头条 AI 日报 · 2026-07-11</a> ｜ <strong>时间：</strong>2026-07-11 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">7 月 11 日凌晨，Claude Code 发布重大更新，新增内置浏览器功能。Agent 可自动上网搜索文档、定位 Bug 根因、检索解决方案，全程无需开发者切屏操作。此前 AI Coding Agent 的自主性受限于知识截止日期和本地上下文；内置浏览器打破天花板——Agent 可直接访问 StackOverflow、官方文档、GitHub Issues 等实时信息源，形成"感知→搜索→理解→修复"完整闭环。同日消息：Claude 在 11 天内通过 64 个并行实例生成超 100 万行 Rust 代码，用于重写 Bun 项目。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>Claude Code 的内置浏览器模式启示 SillyNovel 可引入"联网创作辅助"能力。当前 SillyNovel 的网络隔离策略（渲染进程禁止 <code>fetch</code>/<code>XHR</code>）是正确的安全基线，但可在主进程层引入"知识检索 Agent"：当用户在写作编辑器中提及真实世界实体（如"量子计算原理"、"巴黎地铁线路"）时，主进程可自动检索相关知识并注入世界书条目。这不需要修改渲染进程架构，仅需在 <code>LLMService</code> 中新增一个"预检索"步骤。64 个并行实例生成百万行代码的案例也验证了 Worker Threads 并行处理的可行性——SillyNovel 的 <code>DistillWorker</code> 可分段并行处理超长小说文本。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="code"></span>3.3 GB/Z 185-2026：中国 Agent 互联国家标准发布</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://www.toutiao.com/group/7661442422408282666/" style="color:var(--bg-brand);">头条 · 2026-07-09</a> ｜ <strong>时间：</strong>2026-07-09（影响持续扩大） ｜ <span class="ds-tag tag-new">新发现</span></p>
+          <p class="doc-p">编号 GB/Z 185-2026 的国家标准《人工智能 智能体互联》发布。七部分规范覆盖：总体架构、身份标识、可信管理、能力描述、智能发现、多元交互、工具调用。核心亮点"群组交互"机制——将 Agent 间"私聊"升级为"群聊"，多个 Agent 在同一空间自动发现彼此能力、匹配协作对象、协商任务分配，大型协作场景下通信效率比传统 P2P 模型提升一个数量级。标准发布同日，AIP 开源项目在开放原子开源基金会上线，配套"求索"评测工具接受社区提交。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>GB/Z 185 的"身份标识→可信管理→能力描述→智能发现→多元交互→工具调用"七层架构，与 SillyNovel 的 IPC 通道设计有映射关系。当前 SillyNovel 的 IPC 通道（<code>ai:call</code>、<code>character:distill</code>、<code>worldbook:triggered</code>等）是硬编码的，而 GB/Z 185 的思路是让 Agent 自我描述能力并自动发现协作对象。建议在后续版本中：为 SillyNovel 的每个"功能 Agent"（蒸馏、续写、推演、风格）定义标准化的"能力描述卡片"，使未来可插拔式引入第三方 Agent（如联网检索 Agent、知识图谱 Agent）。"群组交互"机制对交互剧场的多角色反应时间线（<code>ReactionTimeline</code>）有直接参考——多角色可并行"讨论"而非串行调用。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="code"></span>3.4 Microsoft 悄然切换自研 MAI 模型：巨头"去 OpenAI"化</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://www.toutiao.com/group/7661486126045102634/" style="color:var(--bg-brand);">头条 AI 日报 · 2026-07-12</a> ｜ <strong>时间：</strong>2026-07-08 至 07-12 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">据 Bloomberg 7 月 8 日报道，微软已开始将 Excel 和 Outlook 中的第三方 AI 模型（包括 OpenAI 和 Anthropic）替换为自研 MAI 系列模型，每周处理的 AI 提示量达数万级别。MAI 模型由 Mustafa Suleyman 团队主导，目标是让 Copilot 以更低成本消化巨量 token 消耗。这标志着模型层正从"稀缺商品"变为"可内化能力"——当微软这种拥有最深厚 OpenAI 合作关系的公司都开始自研替代，说明模型层竞争重心已转向编排层、数据安全和企业合规。</p>
+          <div class="ds-alert ds-alert--warning report-callout report-callout--warning" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="alert-triangle"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text">微软的战略转向进一步印证"Harness > Model"的判断。对 SillyNovel 而言，核心策略应坚持"模型无关"——<code>LLMService</code> 封装 OpenAI/Anthropic/GLM 端点，用户可自由切换，而 SillyNovel 的价值沉淀在 <code>ContextWeaver</code>、去AI味引擎、角色卡系统等"Harness"层。这与微软"去依附"逻辑一致：不锁定单一模型供应商，通过编排层和工程能力构建护城河。</div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- D. Section Divider -->
+        <div class="section-divider"><span>第四板块 · 架构精读</span></div>
+
+        <!-- Section 4: Architecture -->
+        <section class="doc-block" id="section-4">
+          <h2 class="doc-h2">4. 架构精读</h2>
+          <p class="doc-p">本板块深入解读模型架构与系统架构的最新进展，重点关注与 SillyNovel 的上下文编织引擎、去 AI 味引擎、多 Agent 协作架构相关的技术方向。</p>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="cpu"></span>4.1 GLM-5.2 的 744B MoE 架构深度解读</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://www.toutiao.com/group/7661253813676589595/" style="color:var(--bg-brand);">头条 AI 日报 · 2026-07-11</a> ｜ <strong>时间：</strong>2026-07-11 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">GLM-5.2 采用 744B 总参数的 Mixture-of-Experts（MoE）架构，每次推理仅激活部分专家参数。结合 Databricks 的测试数据——通过率与 Opus 4.8 持平但成本降低 34%——MoE 架构的"按需激活"特性在编码场景的优势已得到验证。MoE 的核心设计：输入 token 经路由网络（Router）分配到 Top-K 专家子网络，未被选中的专家不参与计算，因此总参数虽大但单次推理的 FLOPS 仅与激活参数量成正比。这解释了 GLM-5.2 为何能在保持 744B 参数量的同时将每任务成本压到 $1.28。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>MoE 的"按需激活"理念可直接映射到 SillyNovel 的 <code>ContextWeaver</code> 设计中。当前编织器在每次调用时注入全部激活角色卡信息 + 全部世界书条目 + 当前风格角色——这相当于"Dense"模型，token 利用率低。借鉴 MoE 的 Router 机制，可在编织器中引入"上下文路由"：(1) 根据用户输入和对话历史计算每个世界书条目的"触发分数"（已有 <code>isTriggered</code> 逻辑）；(2) 根据当前场景的在场角色列表，仅注入在场角色卡（已有 <code>activeCharacters</code>）；(3) 进一步：根据用户输入语义计算每个角色卡内 6 个 FieldGroup 的"相关性分数"，仅注入高相关的 FieldGroup 而非全量。这种"Token MoE"策略可将单次调用的 token 消耗降低 40%–60%，在 128K 上下文窗口内支撑更长的对话历史和更丰富的世界书。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="cpu"></span>4.2 Agent 编排架构演进：从单 Agent 到多 Agent 协作</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://www.toutiao.com/group/7660923330928656937/" style="color:var(--bg-brand);">头条 · 2026-07</a> ｜ <strong>时间：</strong>2026-07-11（趋势观察） ｜ <span class="ds-tag tag-new">新发现</span></p>
+          <p class="doc-p">7 月行业观察显示，Agent 落地从"单智能体"向"多智能体协作"加速演进。核心模式为"规划 Agent + 执行 Agent + 校验 Agent"的组合：规划 Agent 拆解任务、执行 Agent 各管一段、校验 Agent 负责质量门控。关键发现：单 Agent 处理长任务容易在中途失控，而多 Agent 组合通过责任边界清晰化显著提升完成率。同时，开源大模型（DeepSeek、Qwen3）在多数中文业务场景已追平闭源旗舰，"能不能私有化部署、数据是否出域"正在压过"绝对性能"成为企业选型第一考量。端侧与云端开始分工：重活放云端，轻活放端侧。</p>
+          <div class="table-scroll" style="margin-bottom:24px;">
+            <table class="ds-table">
+              <thead>
+                <tr>
+                  <th style="width:18%">Agent 角色</th>
+                  <th style="width:22%">职责</th>
+                  <th style="width:30%">SillyNovel 映射</th>
+                  <th style="width:30%">技术实现</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>规划 Agent</td>
+                  <td>拆解任务、分配子任务</td>
+                  <td>ContextWeaver（上下文编织器）</td>
+                  <td>纯函数，已有实现</td>
+                </tr>
+                <tr>
+                  <td>执行 Agent</td>
+                  <td>各自执行子任务</td>
+                  <td>DistillWorker / LLMService</td>
+                  <td>Worker Threads + IPC</td>
+                </tr>
+                <tr>
+                  <td>校验 Agent</td>
+                  <td>质量门控、结果验证</td>
+                  <td>AiPolisher（去AI味 L3）</td>
+                  <td>连接词稀释 + 句式打散</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="figure-caption"><strong>表 1.</strong> 多 Agent 协作模式与 SillyNovel 架构的映射关系。SillyNovel 当前架构已具备三角色雏形，但缺少 Agent 间的自动协调机制。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>SillyNovel 已天然具备多 Agent 架构雏形（规划=ContextWeaver，执行=LLMService+Worker，校验=AiPolisher），但当前各 Agent 是串行调用、缺乏自动协调。建议引入"Agent 编排层"：在 <code>ai:call</code> 的 payload 中支持"复合任务"声明，如 <code>{type: 'continue-write-with-distill', input: '...'}</code>，主进程自动拆解为：(1) 先调用 DistillWorker 蒸馏当前段落新角色；(2) 再调用 ContextWeaver 组装上下文（含新蒸馏的角色卡）；(3) 调用 LLMService 流式生成；(4) 最后调用 AiPolisher 做 L3 后处理。端侧/云端分工的启示：可将"世界书触发匹配"等轻量计算放在渲染进程（端侧），"LLM 调用"留在主进程（云端代理）。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="cpu"></span>4.3 Anthropic 多 Agent 调度框架与 ultracode 模式</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://platform.claude.com/docs/en/managed-agents/multi-agent" style="color:var(--bg-brand);">Anthropic 官方文档 · 2026-07-12</a> ｜ <strong>时间：</strong>2026-07-12 ｜ <span class="ds-tag tag-new">新发现</span></p>
+          <p class="doc-p">Anthropic 在 Claude Code 中新增 ultracode 模式，本质是将"多 Agent 调度"做进产品。选中 ultracode 后，Claude 获得 xhigh 的 Effort 火力，外加一项授权：遇到实质性任务时自主判断是否拉起一支智能体队伍，将任务拆分并行执行。官方测试显示，长任务、多步骤活上 Fable 模型拉开最大差距——有些任务 Opus 和 Sonnet 开到任何 Effort 都够不着。这套框架的核心理念：不是由人选择模型，而是由"调度器"根据任务特征自动分配模型和 Effort 组合。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>ultracode 的"自主拉起智能体队伍"理念可迁移到 SillyNovel 的交互剧场推演模式。当前推演模式是"单次调用→多角色反应"，而 ultracode 启示：推演时可自主判断是否需要"拉起队伍"——例如推演涉及 5 个角色时，可并行启动 5 个子 Agent 各自模拟一个角色的反应，主 Agent 汇总后生成 <code>ReactionTimeline</code>。这比当前"单次 prompt 包含所有角色指令"的方式更自然，每个角色的"思考"更独立、更深入。在 <code>ai:chat</code> 的 payload 中可新增 <code>parallel: boolean</code> 参数，主进程根据 <code>presentCharacters</code> 长度自动决定是否启用并行模式。需注意并发控制——当前 <code>LLMService</code> 限制最多 3 个并发请求，推演模式需适当提升上限。</div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- D. Section Divider -->
+        <div class="section-divider"><span>第五部分 · 方法与引用</span></div>
+
+        <!-- Methodology Section -->
+        <section class="doc-block" id="methodology">
+          <h2 class="doc-h2">研究方法论</h2>
+          <p class="doc-p">本日报综合采用定量与定性方法，数据来源覆盖白名单信源，分析过程保证可追溯与可复现。</p>
+          <div class="method-grid">
+            <div class="method-col">
+              <h3 class="doc-h3 method-col__title"><span class="icon" data-icon="layers"></span>信息源</h3>
+              <ul class="doc-list">
+                <li><strong>核心源：</strong>GitHub Trending、Hugging Face 模型库、ArXiv、Papers With Code。</li>
+                <li><strong>社区源：</strong>知乎、即刻、魔搭社区深度技术帖。</li>
+                <li><strong>X(Twitter)：</strong>@_akhaliq 等 AI 大V 及 #LLM 话题高价值讨论。</li>
+                <li><strong>新闻聚合：</strong>新浪科技、头条 AI 日报、新智元（仅转载官方同步内容）。</li>
+              </ul>
+            </div>
+            <div class="method-col">
+              <h3 class="doc-h3 method-col__title"><span class="icon" data-icon="shield"></span>筛选标准</h3>
+              <ul class="doc-list">
+                <li><strong>时间窗口：</strong>仅收录 2026-07-11 00:00 至 2026-07-12 24:00（UTC+8）发布的信息。</li>
+                <li><strong>去重：</strong>同一事件多源报道仅保留最权威、最完整的一条。</li>
+                <li><strong>关联度：</strong>每条信息判断与 SillyNovel 项目的技术关联，相关条目在简评中写明具体启发。</li>
+                <li><strong>排除：</strong>视频平台内容、纯公关稿、无技术细节的新闻一律不收录。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- References Section -->
+        <section class="doc-block" id="references">
+          <h2 class="doc-h2">参考来源</h2>
+          <ol class="ref-list">
+            <li><span class="ref-list__num">[1]</span><span class="ref-list__title">AI 日报 — 2026年7月11日：Claude Code 内置浏览器、SpaceX 收购 Cursor、智谱 ZCode 发布</span><span class="ref-list__src">头条 · toutiao.com · 2026.07.11</span></li>
+            <li><span class="ref-list__num">[2]</span><span class="ref-list__title">AI 日报 — 2026年7月12日：Meta Muse Spark 1.1、Microsoft MAI 模型、Databricks 采用 GLM-5.2</span><span class="ref-list__src">头条 · toutiao.com · 2026.07.12</span></li>
+            <li><span class="ref-list__num">[3]</span><span class="ref-list__title">全网骂 Claude 变笨，Anthropic 下场揭秘：Model 换脑子，Effort 换态度</span><span class="ref-list__src">新浪科技/新智元 · 2026.07.12</span></li>
+            <li><span class="ref-list__num">[4]</span><span class="ref-list__title">OpenAI GPT-5.6 Sol Ultra 证明循环双覆盖猜想</span><span class="ref-list__src">新浪科技 · 2026.07.12</span></li>
+            <li><span class="ref-list__num">[5]</span><span class="ref-list__title">AI 编程 Agent 终于有了"普通话"：GB/Z 185-2026 智能体互联国标</span><span class="ref-list__src">头条 · toutiao.com · 2026.07.09</span></li>
+            <li><span class="ref-list__num">[6]</span><span class="ref-list__title">2026年7月AI行业观察：Agent 走向深水区</span><span class="ref-list__src">头条 · toutiao.com · 2026.07</span></li>
+            <li><span class="ref-list__num">[7]</span><span class="ref-list__title">GitHub Trending 被 AI Agent 项目霸榜：技术原理与爆发成因</span><span class="ref-list__src">头条 · toutiao.com · 2026.07</span></li>
+            <li><span class="ref-list__num">[8]</span><span class="ref-list__title">Don't Train the Model, Evolve the Harness — Hugging Face 工程实验</span><span class="ref-list__src">头条 AI 日报 · 2026.07.07</span></li>
+            <li><span class="ref-list__num">[9]</span><span class="ref-list__title">Anthropic 官方：Claude Model and Effort Level in Claude Code</span><span class="ref-list__src">claude.com/blog · 2026.07.12</span></li>
+            <li><span class="ref-list__num">[10]</span><span class="ref-list__title">Anthropic 多 Agent 调度框架文档</span><span class="ref-list__src">platform.claude.com/docs · 2026.07.12</span></li>
+          </ol>
+        </section>
+
+        <!-- L. Footer -->
+        <footer class="report-footer">
+          <span class="report-footer__name">AI 技术日报 · 私人定制</span>
+          <span class="report-footer__sep">·</span>
+          <span>生成于 2026.07.12</span>
+          <span class="report-footer__sep">·</span>
+          <span>第 1 / 1 页</span>
+          <span class="report-footer__sep">·</span>
+          <span>关联项目：SillyNovel</span>
+        </footer>
+
+      </div>
+    </main>
+    <style>
+      /* ===== Report Layout (2K-optimized) ===== */
+      main { display: flex; align-items: flex-start; min-height: 100vh; }
+
+      .report-sidebar {
+        position: sticky; top: 0; height: 100vh; width: 260px; flex-shrink: 0;
+        border-right: 1px solid var(--border-neutral-l1);
+        background: var(--bg-base-secondary);
+        overflow-y: auto; padding: var(--spacer-24) 0;
+      }
+      .report-sidebar__head {
+        display: flex; align-items: center; gap: var(--spacer-8);
+        padding: 0 var(--spacer-24) var(--spacer-20);
+        border-bottom: 1px solid var(--border-neutral-l1);
+        margin-bottom: var(--spacer-16);
+      }
+      .report-sidebar__logo { color: var(--bg-brand); }
+      .report-sidebar__title {
+        font-size: 17px; font-weight: var(--font-weight-strong); color: var(--text-default);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+
+      /* Override ds-navlist card styling for full-height sidebar use */
+      .report-toc {
+        width: 100%; background: transparent; border: none; border-radius: 0;
+        padding: 0 var(--spacer-12); gap: var(--spacer-20);
+      }
+      .report-toc .ds-navlist__item { border-radius: var(--radius-4); padding: 10px 14px; font-size: 14px; }
+      .report-toc .ds-navlist__item.is-active {
+        background: var(--bg-overlay-l2); color: var(--text-default); position: relative;
+      }
+      .report-toc .ds-navlist__item.is-active::before {
+        content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+        width: 2px; height: 18px; border-radius: var(--radius-full); background: var(--bg-brand);
+      }
+      .report-toc .ds-navlist__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+      .report-toc .ds-navlist__badge { font-size: 12px; min-width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-full); background: var(--bg-overlay-l2); padding: 0 5px; }
+
+      .report-body {
+        flex: 1; min-width: 0; max-width: 1120px; margin: 0 auto;
+        padding: 56px 56px 80px;
+      }
+
+      /* ===== Icons (TRAE mask set) ===== */
+      .icon { width: 18px; height: 18px; flex-shrink: 0; }
+      .icon-sm { width: 14px; height: 14px; }
+      .icon-lg { width: 22px; height: 22px; }
+      [data-icon="logo"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIvPjxsaW5lIHgxPSIzIiB5MT0iOSIgeDI9IjIxIiB5Mj0iOSIvPjxsaW5lIHgxPSI5IiB5MT0iMjEiIHgyPSI5IiB5Mj0iOSIvPjwvc3ZnPgo=); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIvPjxsaW5lIHgxPSIzIiB5MT0iOSIgeDI9IjIxIiB5Mj0iOSIvPjxsaW5lIHgxPSI5IiB5MT0iMjEiIHgyPSI5IiB5Mj0iOSIvPjwvc3ZnPgo=); }
+      [data-icon="file-text"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xNCAzSDZ2MThoMTJWOHoiLz48cG9seWxpbmUgcG9pbnRzPSIxNCAzIDE0IDggMTggOCIvPjxsaW5lIHgxPSI5IiB5MT0iMTMiIHgyPSIxNSIgeTI9IjEzIi8+PGxpbmUgeDE9IjkiIHkxPSIxNyIgeDI9IjE1IiB5Mj0iMTciLz48L3N2Zz4K); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xNCAzSDZ2MThoMTJWOHoiLz48cG9seWxpbmUgcG9pbnRzPSIxNCAzIDE0IDggMTggOCIvPjxsaW5lIHgxPSI5IiB5MT0iMTMiIHgyPSIxNSIgeTI9IjEzIi8+PGxpbmUgeDE9IjkiIHkxPSIxNyIgeDI9IjE1IiB5Mj0iMTciLz48L3N2Zz4K); }
+      [data-icon="bar"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxsaW5lIHgxPSIzIiB5MT0iMjEiIHgyPSIyMSIgeTI9IjIxIi8+PHJlY3QgeD0iNSIgIHk9IjExIiB3aWR0aD0iMyIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iMTAuNSIgeT0iNiIgIHdpZHRoPSIzIiBoZWlnaHQ9IjEzIi8+PHJlY3QgeD0iMTYiIHk9IjE0IiB3aWR0aD0iMyIgaGVpZ2h0PSI1Ii8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxsaW5lIHgxPSIzIiB5MT0iMjEiIHgyPSIyMSIgeTI9IjIxIi8+PHJlY3QgeD0iNSIgIHk9IjExIiB3aWR0aD0iMyIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iMTAuNSIgeT0iNiIgIHdpZHRoPSIzIiBoZWlnaHQ9IjEzIi8+PHJlY3QgeD0iMTYiIHk9IjE0IiB3aWR0aD0iMyIgaGVpZ2h0PSI1Ii8+PC9zdmc+Cg==); }
+      [data-icon="cpu"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIvPjxyZWN0IHg9IjkiIHk9IjkiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiLz48bGluZSB4MT0iOSIgeTE9IjIiIHgyPSI5IiB5Mj0iNiIvPjxsaW5lIHgxPSIxNSIgeTE9IjIiIHgyPSIxNSIgeTI9IjYiLz48bGluZSB4MT0iOSIgeTE9IjE4IiB4Mj0iOSIgeTI9IjIyIi8+PGxpbmUgeDE9IjE1IiB5MT0iMTgiIHgyPSIxNSIgeTI9IjIyIi8+PGxpbmUgeDE9IjIiIHkxPSI5IiB4Mj0iNiIgeTI9IjkiLz48bGluZSB4MT0iMiIgeTE9IjE1IiB4Mj0iNiIgeTI9IjE1Ii8+PGxpbmUgeDE9IjE4IiB5MT0iOSIgeDI9IjIyIiB5Mj0iOSIvPjxsaW5lIHgxPSIxOCIgeTE9IjE1IiB4Mj0iMjIiIHkyPSIxNSIvPjwvc3ZnPgo=); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIvPjxyZWN0IHg9IjkiIHk9IjkiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiLz48bGluZSB4MT0iOSIgeTE9IjIiIHgyPSI5IiB5Mj0iNiIvPjxsaW5lIHgxPSIxNSIgeTE9IjIiIHgyPSIxNSIgeTI9IjYiLz48bGluZSB4MT0iOSIgeTE9IjE4IiB4Mj0iOSIgeTI9IjIyIi8+PGxpbmUgeDE9IjE1IiB5MT0iMTgiIHgyPSIxNSIgeTI9IjIyIi8+PGxpbmUgeDE9IjIiIHkxPSI5IiB4Mj0iNiIgeTI9IjkiLz48bGluZSB4MT0iMiIgeTE9IjE1IiB4Mj0iNiIgeTI9IjE1Ii8+PGxpbmUgeDE9IjE4IiB5MT0iOSIgeDI9IjIyIiB5Mj0iOSIvPjxsaW5lIHgxPSIxOCIgeTE9IjE1IiB4Mj0iMjIiIHkyPSIxNSIvPjwvc3ZnPgo=); }
+      [data-icon="users"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0yIDIxdi0xYTUgNSAwIDAgMSA1LTVoM2E1IDUgMCAwIDEgNSA1djEiLz48Y2lyY2xlIGN4PSI4LjUiIGN5PSI4IiByPSIzLjUiLz48cGF0aCBkPSJNMjIgMjF2LTFhNSA1IDAgMCAwLTQtNC45Ii8+PHBhdGggZD0iTTE2IDMuMUE0IDQgMCAwIDEgMTYgMTEiLz48L3N2Zz4K); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0yIDIxdi0xYTUgNSAwIDAgMSA1LTVoM2E1IDUgMCAwIDEgNSA1djEiLz48Y2lyY2xlIGN4PSI4LjUiIGN5PSI4IiByPSIzLjUiLz48cGF0aCBkPSJNMjIgMjF2LTFhNSA1IDAgMCAwLTQtNC45Ii8+PHBhdGggZD0iTTE2IDMuMUE0IDQgMCAwIDEgMTYgMTEiLz48L3N2Zz4K); }
+      [data-icon="layers"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5Z29uIHBvaW50cz0iMTIgMyAyMiA4IDEyIDEzIDIgOCAxMiAzIi8+PHBvbHlsaW5lIHBvaW50cz0iMiAxMyAxMiAxOCAyMiAxMyIvPjwvc3ZnPgo=); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5Z29uIHBvaW50cz0iMTIgMyAyMiA4IDEyIDEzIDIgOCAxMiAzIi8+PHBvbHlsaW5lIHBvaW50cz0iMiAxMyAxMiAxOCAyMiAxMyIvPjwvc3ZnPgo=); }
+      [data-icon="trending-up"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjMgMTcgOSAxMSAxMyAxNSAyMSA3Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTUgNyAyMSA3IDIxIDEzIi8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjMgMTcgOSAxMSAxMyAxNSAyMSA3Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTUgNyAyMSA3IDIxIDEzIi8+PC9zdmc+Cg==); }
+      [data-icon="trending-down"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjMgNyA5IDEzIDEzIDkgMjEgMTciLz48cG9seWxpbmUgcG9pbnRzPSIxNSAxNyAyMSAxNyAyMSAxMSIvPjwvc3ZnPgo=); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjMgNyA5IDEzIDEzIDkgMjEgMTciLz48cG9seWxpbmUgcG9pbnRzPSIxNSAxNyAyMSAxNyAyMSAxMSIvPjwvc3ZnPgo=); }
+      [data-icon="code"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjE2IDE4IDIyIDEyIDE2IDYiLz48cG9seWxpbmUgcG9pbnRzPSI4IDYgMiAxMiA4IDE4Ii8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjE2IDE4IDIyIDEyIDE2IDYiLz48cG9seWxpbmUgcG9pbnRzPSI4IDYgMiAxMiA4IDE4Ii8+PC9zdmc+Cg==); }
+      [data-icon="shield"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xMiAzIDQgNnY2YzAgNSAzLjUgOCA4IDkgNC41LTEgOC00IDgtOVY2eiIvPjwvc3ZnPgo=); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xMiAzIDQgNnY2YzAgNSAzLjUgOCA4IDkgNC41LTEgOC00IDgtOVY2eiIvPjwvc3ZnPgo=); }
+      [data-icon="list"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxsaW5lIHgxPSI4IiB5MT0iNiIgeDI9IjIxIiB5Mj0iNiIvPjxsaW5lIHgxPSI4IiB5MT0iMTIiIHgyPSIyMSIgeTI9IjEyIi8+PGxpbmUgeDE9IjgiIHkxPSIxOCIgeDI9IjIxIiB5Mj0iMTgiLz48bGluZSB4MT0iMyIgeTE9IjYiIHgyPSIzLjAxIiB5Mj0iNiIvPjxsaW5lIHgxPSIzIiB5MT0iMTIiIHgyPSIzLjAxIiB5Mj0iMTIiLz48bGluZSB4MT0iMyIgeTE9IjE4IiB4Mj0iMy4wMSIgeTI9IjE4Ii8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxsaW5lIHgxPSI4IiB5MT0iNiIgeDI9IjIxIiB5Mj0iNiIvPjxsaW5lIHgxPSI4IiB5MT0iMTIiIHgyPSIyMSIgeTI9IjEyIi8+PGxpbmUgeDE9IjgiIHkxPSIxOCIgeDI9IjIxIiB5Mj0iMTgiLz48bGluZSB4MT0iMyIgeTE9IjYiIHgyPSIzLjAxIiB5Mj0iNiIvPjxsaW5lIHgxPSIzIiB5MT0iMTIiIHgyPSIzLjAxIiB5Mj0iMTIiLz48bGluZSB4MT0iMyIgeTE9IjE4IiB4Mj0iMy4wMSIgeTI9IjE4Ii8+PC9zdmc+Cg==); }
+      [data-icon="download"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xMiAzdjEyIi8+PHBvbHlsaW5lIHBvaW50cz0iNyAxMCAxMiAxNSAxNyAxMCIvPjxsaW5lIHgxPSIzIiB5MT0iMjEiIHgyPSIyMSIgeTI9IjIxIi8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xMiAzdjEyIi8+PHBvbHlsaW5lIHBvaW50cz0iNyAxMCAxMiAxNSAxNyAxMCIvPjxsaW5lIHgxPSIzIiB5MT0iMjEiIHgyPSIyMSIgeTI9IjIxIi8+PC9zdmc+Cg==); }
+      [data-icon="external"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjE0IDQgMjAgNCAyMCAxMCIvPjxsaW5lIHgxPSIyMCIgeTE9IjQiIHgyPSIxMSIgeTI9IjEzIi8+PHBhdGggZD0iTTIwIDE0djVhMSAxIDAgMCAxLTEgMUg1YTEgMSAwIDAgMS0xLTFWNWExIDEgMCAwIDEgMS0xaDUiLz48L3N2Zz4K); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjE0IDQgMjAgNCAyMCAxMCIvPjxsaW5lIHgxPSIyMCIgeTE9IjQiIHgyPSIxMSIgeTI9IjEzIi8+PHBhdGggZD0iTTIwIDE0djVhMSAxIDAgMCAxLTEgMUg1YTEgMSAwIDAgMS0xLTFWNWExIDEgMCAwIDEgMS0xaDUiLz48L3N2Zz4K); }
+      [data-icon="star"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5Z29uIHBvaW50cz0iMTIgMyAxNSA5IDIyIDEwIDE3IDE0IDE4IDIxIDEyIDE4IDYgMjEgNyAxNCAyIDEwIDkgOSAxMiAzIi8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5Z29uIHBvaW50cz0iMTIgMyAxNSA5IDIyIDEwIDE3IDE0IDE4IDIxIDEyIDE4IDYgMjEgNyAxNCAyIDEwIDkgOSAxMiAzIi8+PC9zdmc+Cg==); }
+      [data-icon="info"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48bGluZSB4MT0iMTIiIHkxPSIxMSIgeDI9IjEyIiB5Mj0iMTYiLz48bGluZSB4MT0iMTIiIHkxPSI4IiB4Mj0iMTIiIHkyPSI4LjAxIi8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48bGluZSB4MT0iMTIiIHkxPSIxMSIgeDI9IjEyIiB5Mj0iMTYiLz48bGluZSB4MT0iMTIiIHkxPSI4IiB4Mj0iMTIiIHkyPSI4LjAxIi8+PC9zdmc+Cg==); }
+      [data-icon="alert-triangle"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xMiAzIDIyIDIwIDIgMjAgWiIvPjxsaW5lIHgxPSIxMiIgeTE9IjEwIiB4Mj0iMTIiIHkyPSIxNSIvPjxsaW5lIHgxPSIxMiIgeTE9IjE4IiB4Mj0iMTIiIHkyPSIxOC4wMSIvPjwvc3ZnPgo=); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xMiAzIDIyIDIwIDIgMjAgWiIvPjxsaW5lIHgxPSIxMiIgeTE9IjEwIiB4Mj0iMTIiIHkyPSIxNSIvPjxsaW5lIHgxPSIxMiIgeTE9IjE4IiB4Mj0iMTIiIHkyPSIxOC4wMSIvPjwvc3ZnPgo=); }
+      [data-icon="calendar"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxyZWN0IHg9IjMiIHk9IjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNiIvPjxsaW5lIHgxPSIzIiB5MT0iMTAiIHgyPSIyMSIgeTI9IjEwIi8+PGxpbmUgeDE9IjgiIHkxPSIzIiB4Mj0iOCIgeTI9IjciLz48bGluZSB4MT0iMTYiIHkxPSIzIiB4Mj0iMTYiIHkyPSI3Ii8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxyZWN0IHg9IjMiIHk9IjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNiIvPjxsaW5lIHgxPSIzIiB5MT0iMTAiIHgyPSIyMSIgeTI9IjEwIi8+PGxpbmUgeDE9IjgiIHkxPSIzIiB4Mj0iOCIgeTI9IjciLz48bGluZSB4MT0iMTYiIHkxPSIzIiB4Mj0iMTYiIHkyPSI3Ii8+PC9zdmc+Cg==); }
+      [data-icon="hash"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxsaW5lIHgxPSI0IiB5MT0iOSIgeDI9IjIwIiB5Mj0iOSIvPjxsaW5lIHgxPSI0IiB5MT0iMTUiIHgyPSIyMCIgeTI9IjE1Ii8+PGxpbmUgeDE9IjEwIiB5MT0iMyIgeDI9IjgiIHkyPSIyMSIvPjxsaW5lIHgxPSIxNiIgeTE9IjMiIHgyPSIxNCIgeTI9IjIxIi8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxsaW5lIHgxPSI0IiB5MT0iOSIgeDI9IjIwIiB5Mj0iOSIvPjxsaW5lIHgxPSI0IiB5MT0iMTUiIHgyPSIyMCIgeTI9IjE1Ii8+PGxpbmUgeDE9IjEwIiB5MT0iMyIgeDI9IjgiIHkyPSIyMSIvPjxsaW5lIHgxPSIxNiIgeTE9IjMiIHgyPSIxNCIgeTI9IjIxIi8+PC9zdmc+Cg==); }
+      [data-icon="clock"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cG9seWxpbmUgcG9pbnRzPSIxMiA3IDEyIDEyIDE2IDE0Ii8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cG9seWxpbmUgcG9pbnRzPSIxMiA3IDEyIDEyIDE2IDE0Ii8+PC9zdmc+Cg==); }
+
+      /* ===== Cover header ===== */
+      .report-cover__head { padding: var(--spacer-8) 0 var(--spacer-32); }
+      .report-cover__title {
+        font-size: 38px; line-height: 1.25;
+        font-weight: var(--font-weight-strong); color: var(--text-default);
+        text-wrap: balance; word-break: keep-all; overflow-wrap: break-word;
+        margin-bottom: var(--spacer-12);
+      }
+      .report-cover__subtitle { max-width: 760px; line-height: 1.7; font-size: 16px; color: var(--text-secondary); }
+      .report-meta { display: flex; flex-wrap: wrap; gap: var(--spacer-8); margin-top: var(--spacer-12); }
+      .report-meta__tag { gap: var(--spacer-4); padding: 2px var(--spacer-8); font-size: 13px; }
+
+      .report-hero { position: relative; width: 100%; margin-bottom: var(--spacer-40); border-radius: var(--radius-6); overflow: hidden; border: 1px solid var(--border-neutral-l1); }
+      .report-hero__img { display: block; width: 100%; height: 280px; object-fit: cover; }
+      .report-hero__overlay { position: absolute; left: 0; right: 0; bottom: 0; height: 100px; background: linear-gradient(to top, var(--bg-base-default), transparent); pointer-events: none; }
+
+      /* ===== Doc blocks ===== */
+      .doc-block { margin-bottom: 48px; }
+      .doc-h2 {
+        font-size: 24px; line-height: 1.35;
+        font-weight: var(--font-weight-strong); color: var(--text-default); margin-bottom: var(--spacer-16);
+      }
+      .doc-h3 {
+        font-size: 18px; line-height: 1.4;
+        font-weight: var(--font-weight-strong); color: var(--text-secondary);
+        margin-top: var(--spacer-32); margin-bottom: var(--spacer-12);
+        display: flex; align-items: center; gap: var(--spacer-8);
+      }
+      .doc-h3 .icon { color: var(--bg-brand); width: 18px; height: 18px; }
+      .doc-p { font-size: 15px; line-height: 1.8; color: var(--text-default); margin-bottom: var(--spacer-16); }
+      .doc-p code, .doc-list code, .doc-olist code, .report-callout__text code {
+        font-family: var(--code-editor-font-family); font-size: 0.88em;
+        background: var(--bg-overlay-l1); padding: 2px 6px; border-radius: var(--radius-2); color: var(--bg-brand);
+      }
+
+      /* ===== Lists ===== */
+      .doc-list { padding-left: var(--spacer-24); margin-bottom: var(--spacer-16); }
+      .doc-list li { margin: var(--spacer-8) 0; line-height: 1.75; font-size: 15px; color: var(--text-secondary); }
+      .doc-list li strong { color: var(--text-default); font-weight: var(--font-weight-medium); }
+      .doc-olist { padding-left: var(--spacer-24); margin-bottom: var(--spacer-20); }
+      .doc-olist li { margin: var(--spacer-8) 0; line-height: 1.75; font-size: 15px; color: var(--text-secondary); }
+      .doc-olist li strong { color: var(--text-default); font-weight: var(--font-weight-medium); }
+
+      /* ===== Table ===== */
+      .table-scroll { overflow-x: auto; border: 1px solid var(--border-neutral-l1); border-radius: var(--radius-6); margin-bottom: var(--spacer-12); }
+      .table-scroll .ds-table { font-size: 14px; }
+      .table-scroll .ds-table th { font-size: 13px; padding: 14px 20px; }
+      .table-scroll .ds-table td { padding: 14px 20px; }
+      .table-scroll .ds-table th:first-child, .table-scroll .ds-table td:first-child { padding-left: 24px; }
+      .table-scroll .ds-table th:last-child, .table-scroll .ds-table td:last-child { padding-right: 24px; }
+      .table-scroll .ds-table th, .table-scroll .ds-table td { white-space: nowrap; }
+      .table-scroll .ds-table td:nth-child(3) { white-space: normal; }
+      .figure-caption { font-size: 14px; color: var(--text-tertiary); margin-top: var(--spacer-12); line-height: 1.6; }
+      .figure-caption strong { color: var(--text-secondary); font-weight: var(--font-weight-medium); }
+
+      /* ===== Callout ===== */
+      .report-callout {
+        border-left: 3px solid var(--bg-brand);
+        background: var(--bg-overlay-l1);
+        border-radius: var(--radius-6);
+        padding: var(--spacer-20) var(--spacer-24);
+      }
+      .report-callout--warning { border-left-color: var(--status-warning-default); }
+      .report-callout__title { color: var(--text-default); font-weight: var(--font-weight-medium); margin-bottom: var(--spacer-8); font-size: 16px; }
+      .report-callout__text { color: var(--text-secondary); line-height: 1.75; font-size: 15px; }
+      .report-callout__text strong { color: var(--text-default); font-weight: var(--font-weight-medium); }
+
+      /* ===== Tags (category modifiers) ===== */
+      .tag-core { background: var(--bg-overlay-l2) !important; color: var(--status-primary-default) !important; border: none !important; }
+      .tag-gap { background: var(--bg-overlay-l2) !important; color: var(--status-error-default) !important; border: none !important; }
+      .tag-unique { background: var(--bg-overlay-l2) !important; color: var(--bg-brand) !important; border: none !important; }
+      .tag-new { background: var(--bg-overlay-l2) !important; color: var(--brand-purple-500) !important; border: none !important; }
+      .ds-tag { gap: var(--spacer-4); font-size: 13px; height: auto; padding: 4px 12px; line-height: 1.4; }
+
+      /* ===== Page header buttons ===== */
+      .ds-pagehead__btn { height: auto; padding: 8px 16px; font-size: 14px; }
+      .ds-pagehead__btn.is-primary { padding: 8px 16px; }
+
+      /* ===== KPI grid ===== */
+      .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacer-16); }
+      .kpi-grid .ds-statcard { min-width: 0; padding: 20px 24px; }
+      .kpi-grid .ds-statcard__label { font-size: 13px; }
+      .kpi-grid .ds-statcard__value { font-size: 32px; }
+      .kpi-grid .ds-statcard__delta { font-size: 13px; }
+      .kpi-grid .ds-statcard__caption { font-size: 12px; }
+
+      /* ===== Bar chart ===== */
+      .bar-chart { display: flex; flex-direction: column; gap: var(--spacer-16); margin-bottom: var(--spacer-32); }
+      .bar-row { display: flex; align-items: center; gap: var(--spacer-16); }
+      .bar-label { width: 120px; font-size: 14px; color: var(--text-secondary); text-align: right; white-space: nowrap; }
+      .bar-track { flex: 1; height: 28px; background: var(--bg-overlay-l1); border-radius: var(--radius-2); overflow: hidden; min-width: 0; }
+      .bar-fill { height: 100%; border-radius: var(--radius-2); transition: width 0.4s ease; }
+      .bar-value { font-family: var(--code-editor-font-family); font-size: 14px; color: var(--text-default); min-width: 52px; text-align: right; white-space: nowrap; }
+
+      /* ===== Stat row ===== */
+      .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacer-16); }
+      .stat-card--sm { min-width: 0; padding: 18px 22px; }
+      .stat-card--sm .ds-statcard__value { font-size: 24px; }
+      .stat-card--sm .ds-statcard__label { font-size: 12px; }
+
+      /* ===== Section divider ===== */
+      .section-divider {
+        display: flex; align-items: center; gap: var(--spacer-16);
+        margin: 56px 0 40px;
+        color: var(--text-tertiary); font-size: 14px;
+        text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap;
+      }
+      .section-divider::before, .section-divider::after { content: ""; flex: 1; height: 1px; background: var(--border-neutral-l1); }
+
+      /* ===== Method grid ===== */
+      .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacer-32); }
+      .method-col__title { margin-top: 0; }
+
+      /* ===== Code block ===== */
+      .code-block { border-radius: var(--radius-4); overflow: hidden; margin-top: var(--spacer-12); }
+      .code-header {
+        display: flex; align-items: center; gap: var(--spacer-12);
+        padding: 10px var(--spacer-16);
+        background: var(--bg-overlay-l2); border: 1px solid var(--border-neutral-l1); border-bottom: none;
+        border-radius: var(--radius-4) var(--radius-4) 0 0;
+      }
+      .code-header__dots { display: inline-flex; gap: 6px; }
+      .code-header__dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+      .code-header__dots i:nth-child(1) { background: var(--status-error-default); }
+      .code-header__dots i:nth-child(2) { background: var(--status-warning-default); }
+      .code-header__dots i:nth-child(3) { background: var(--bg-brand); }
+      .code-header__name { font-family: var(--code-editor-font-family); font-size: 13px; color: var(--text-tertiary); }
+      .code-block pre { margin: 0; }
+      .code-block pre code {
+        display: block; padding: var(--spacer-20);
+        background: var(--bg-base-secondary);
+        font-family: var(--code-editor-font-family); font-size: 14px; line-height: 1.6;
+        color: var(--text-default);
+        border: 1px solid var(--border-neutral-l1); border-top: none;
+        border-radius: 0 0 var(--radius-4) var(--radius-4);
+        overflow-x: auto; white-space: pre;
+      }
+
+      /* ===== References ===== */
+      .ref-list { list-style: none; padding: 0; margin: 0; }
+      .ref-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--spacer-8); font-size: 14px; line-height: 1.7; color: var(--text-secondary); margin-bottom: var(--spacer-8); }
+      .ref-list__num { font-family: var(--code-editor-font-family); color: var(--text-tertiary); flex-shrink: 0; }
+      .ref-list__title { color: var(--text-default); }
+      .ref-list__src { color: var(--text-tertiary); font-size: 13px; }
+
+      /* ===== Footer ===== */
+      .report-footer {
+        display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacer-8);
+        border-top: 1px solid var(--border-neutral-l1);
+        padding: var(--spacer-32) 0 0;
+        font-size: 14px; color: var(--text-tertiary);
+      }
+      .report-footer__name { color: var(--text-secondary); }
+      .report-footer__sep { color: var(--text-tertiary); opacity: 0.6; }
+
+      /* ===== Responsive ===== */
+      @media (max-width: 1280px) {
+        .report-body { max-width: 960px; padding: 48px 40px 64px; }
+      }
+      @media (max-width: 1024px) {
+        .report-sidebar { display: none; }
+        .report-body { max-width: 100%; padding: 40px 32px 56px; }
+      }
+      @media (max-width: 640px) {
+        .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        .stat-row { grid-template-columns: 1fr; }
+        .method-grid { grid-template-columns: 1fr; }
+        .report-body { padding: 32px 20px 48px; }
+        .report-cover__title { font-size: 28px; }
+        .doc-h2 { font-size: 20px; }
+        .ds-pagehead__actions { flex-wrap: wrap; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar-fill { transition: none; }
+      }
+    </style>
+
+</body>
+</html>

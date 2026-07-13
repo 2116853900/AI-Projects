@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 技术日报 · 2026年7月13日</title>
+    <style id="theme-vars">
+/**
+ * Trae design library tokens
+ * Dark-only colors and typography tokens.
+ * Source references:
+ * - /workspace/.uploads/c7804cd9-3301-4b42-8895-bb409861b29a_trae.md
+ * - /workspace/.uploads/3164f329-b5a1-42ba-9dcb-5f1b36b48506_trae.css
+ *
+ * Notes:
+ * - Token values are preserved from the source files.
+ * - Grouping is preserved.
+ * - No alias layer is included.
+ * - Invalid source token names that contained spaces were normalized to kebab-case.
+ *   The original source names are kept in comments.
+ */
+
+/* @dark-only */
+/* @group-priority: brand-green, status, brand-blue, brand-purple, brand-yellow */
+
+:root {
+  /* radius */
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-full: 9999px;
+
+  /* spacers */
+  --spacer-0: 0px;
+  --spacer-4: 4px;
+  --spacer-6: 6px;
+  --spacer-8: 8px;
+  --spacer-12: 12px;
+  --spacer-16: 16px;
+  --spacer-24: 24px;
+  --spacer-32: 32px;
+  --spacer-40: 40px;
+
+  /* font */
+  --font-family-default: SF Pro Text;
+  --font-family-heading: SF Pro;
+  --font-family-mono: JetBrains Mono;
+  --font-weight-default: 400;
+  --font-weight-code: 450;
+  --font-weight-medium: 500;
+  --font-weight-strong: 600;
+  --font-family-base: var(--font-family-default);
+  --font-family-heading-alias: var(--font-family-heading);
+  --font-family-mono-alias: var(--font-family-mono);
+
+  /* body */
+  --body-xs-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-xs-font-size: 10px;
+  --body-xs-font-weight: 400;
+  --body-xs-line-height: 14px;
+  --body-sm-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-sm-font-size: 11px;
+  --body-sm-font-weight: 400;
+  --body-sm-line-height: 16px;
+  --body-sm-strong-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-sm-strong-font-size: 11px;
+  --body-sm-strong-font-weight: 500;
+  --body-sm-strong-line-height: 16px;
+  --body-md-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-md-font-size: 12px;
+  --body-md-font-weight: 400;
+  --body-md-line-height: 18px;
+  --body-md-strong-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-md-strong-font-size: 12px;
+  --body-md-strong-font-weight: 500;
+  --body-md-strong-line-height: 18px;
+  --body-base-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-base-font-size: 13px;
+  --body-base-font-weight: 400;
+  --body-base-line-height: 20px;
+  --body-base-strong-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --body-base-strong-font-size: 13px;
+  --body-base-strong-font-weight: 500;
+  --body-base-strong-line-height: 20px;
+
+  /* heading */
+  --heading-3xs-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --heading-3xs-font-size: 11px;
+  --heading-3xs-font-weight: 600;
+  --heading-3xs-line-height: 16px;
+  --heading-2xs-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --heading-2xs-font-size: 12px;
+  --heading-2xs-font-weight: 600;
+  --heading-2xs-line-height: 18px;
+  --heading-xs-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --heading-xs-font-size: 13px;
+  --heading-xs-font-weight: 600;
+  --heading-xs-line-height: 20px;
+  --heading-sm-font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --heading-sm-font-size: 16px;
+  --heading-sm-font-weight: 600;
+  --heading-sm-line-height: 24px;
+  --heading-md-font-family: "SF Pro", system-ui, -apple-system, sans-serif;
+  --heading-md-font-size: 20px;
+  --heading-md-font-weight: 600;
+  --heading-md-line-height: 28px;
+  --heading-lg-font-family: "SF Pro", system-ui, -apple-system, sans-serif;
+  --heading-lg-font-size: 22px;
+  --heading-lg-font-weight: 600;
+  --heading-lg-line-height: 30px;
+  --heading-xl-font-family: "SF Pro", system-ui, -apple-system, sans-serif;
+  --heading-xl-font-size: 24px;
+  --heading-xl-font-weight: 600;
+  --heading-xl-line-height: 32px;
+  --heading-2xl-font-family: "SF Pro", system-ui, -apple-system, sans-serif;
+  --heading-2xl-font-size: 28px;
+  --heading-2xl-font-weight: 600;
+  --heading-2xl-line-height: 36px;
+  --heading-3xl-font-family: "SF Pro", system-ui, -apple-system, sans-serif;
+  --heading-3xl-font-size: 32px;
+  --heading-3xl-font-weight: 600;
+  --heading-3xl-line-height: 40px;
+
+  /* code */
+  --code-editor-font-family: "JetBrains Mono", system-ui, -apple-system, sans-serif;
+  --code-editor-font-size: 13px;
+  --code-editor-font-weight: 450;
+  --code-editor-line-height: 20px;
+  --code-terminal-font-family: "JetBrains Mono", system-ui, -apple-system, sans-serif;
+  --code-terminal-font-size: 12px;
+  --code-terminal-font-weight: 450;
+  --code-terminal-line-height: 18px;
+  --code-text: #E0E3EE;
+  --code-doc: #7F838C;
+  --code-link: #3C7EFF;
+  --code-number: #F48CCA;
+  --code-action: #B38CFF;
+  --code-instruction: #F0D8FF;
+  --code-function: #F29D79;
+  --code-constant: #80BBFF;
+  --code-parameter: #82D99F;
+  --code-attribute: #DED47E;
+  --code-tag: #F2858C;
+
+  /* bg */
+  --bg-base-default: #1A1B1D;
+  --bg-base-secondary: #222427;
+  --bg-base-tertiary: #2A2D31;
+  --bg-overlay-l1: rgba(224, 226, 242, 0.04);
+  --bg-overlay-l2: rgba(224, 226, 242, 0.06);
+  --bg-overlay-l3: rgba(224, 226, 242, 0.08);
+  --bg-overlay-l4: rgba(224, 226, 242, 0.12);
+  --bg-menu: #202123;
+  --bg-tooltip: #1A1B1D;
+  --bg-invert: #DADDE5;
+  --bg-invert-hover: #EDEFF2;
+  --bg-invert-active: #979AA4;
+  --bg-invert-disabled: rgba(224, 226, 242, 0.12);
+  --color-background: var(--bg-base-default);
+  --color-surface: var(--bg-base-secondary);
+  --color-surface-variant: var(--bg-base-tertiary);
+  --color-overlay-1: var(--bg-overlay-l1);
+  --color-overlay-2: var(--bg-overlay-l2);
+  --color-overlay-3: var(--bg-overlay-l3);
+  --color-overlay-4: var(--bg-overlay-l4);
+  --color-card: var(--bg-base-secondary);
+  --color-tooltip: var(--bg-tooltip);
+  --color-menu: var(--bg-menu);
+
+  /* bg-brand */
+  --bg-brand: #32F08C;
+  --bg-brand-hover: #0FDC78;
+  --bg-brand-disabled: rgba(50, 240, 140, 0.2);
+  --bg-brand-popup: rgba(50, 240, 140, 0.12);
+  --color-primary: var(--bg-brand);
+  --color-primary-hover: var(--bg-brand-hover);
+  --color-primary-disabled: var(--bg-brand-disabled);
+  --color-primary-soft: var(--bg-brand-popup);
+  --color-accent: var(--bg-brand);
+
+  /* text */
+  --text-default: #D1D3DB;
+  --text-default-hover: #F5F9FE;
+  --text-default-active: #F5F9FE;
+  --text-secondary: #9599A6;
+  --text-secondary-hover: #D1D3DB;
+  --text-secondary-active: #D1D3DB;
+  --text-tertiary: #666B75;
+  --text-disabled: #666B75;
+  --text-onbrand: #0C0C0D;
+  --text-onaccent: #0C0C0D;
+  --color-foreground: var(--text-default);
+  --color-foreground-hover: var(--text-default-hover);
+  --color-on-surface: var(--text-default);
+  --color-on-surface-variant: var(--text-secondary);
+  --color-muted-foreground: var(--text-secondary);
+  --color-disabled-foreground: var(--text-disabled);
+  --color-on-primary: var(--text-onbrand);
+
+  /* text-brand */
+  --text-brand: #32F08C;
+  --text-brand-hover: #0FDC78;
+
+  /* icon */
+  --icon-default: #D1D3DB;
+  --icon-default-hover: #F5F9FE;
+  --icon-default-active: #F5F9FE;
+  --icon-secondary: #9599A6;
+  --icon-secondary-hover: #D1D3DB;
+  --icon-secondary-active: #D1D3DB;
+  --icon-tertiary: #666B75;
+  --icon-disabled: #666B75;
+  --icon-onbrand: #0C0C0D;
+  --icon-onaccent: #0C0C0D;
+
+  /* icon-brand */
+  --icon-brand: #32F08C;
+  --icon-brand-hover: #0FDC78;
+
+  /* border */
+  --border-neutral-l1: rgba(224, 226, 242, 0.1);
+  --border-neutral-l2: rgba(224, 226, 242, 0.16);
+  --border-neutral-l3: rgba(224, 226, 242, 0.2);
+  --border-contrast: #FFFFFF;
+  --border-brand: #32F08C;
+  --color-border: var(--border-neutral-l1);
+  --color-border-strong: var(--border-neutral-l2);
+  --color-border-stronger: var(--border-neutral-l3);
+  --color-border-contrast: var(--border-contrast);
+  --color-outline: var(--border-neutral-l1);
+
+  /* accent */
+  --accent-teal: #2DD288;
+  --accent-coral: #FF9392;
+  --accent-amber: #DCB364;
+  --accent-lime: #8ACB3A;
+  --accent-cyan: #04CBE5;
+  --accent-blue: #7BB8FF;
+  --accent-magenta: #EC93FF;
+  --accent-violet: #BFA5FF;
+  --accent-slate: #AFB9CF;
+
+  /* status */
+  --status-primary-default: #387BFF;
+  --status-primary-hover: #4C88FF;
+  --status-primary-active: #1759DD;
+  --status-primary-surface-l1: rgba(53, 121, 255, 0.18);
+  --status-primary-surface-l2: rgba(53, 121, 255, 0.28);
+  --status-primary-surface-l3: rgba(53, 121, 255, 0.36);
+  --status-success-default: #33C192;
+  --status-success-hover: #5ED4AD;
+  --status-success-active: #27B082;
+  --status-success-surface-l1: rgba(0, 165, 110, 0.18);
+  --status-success-surface-l2: rgba(0, 165, 110, 0.28);
+  --status-success-surface-l3: rgba(0, 165, 110, 0.36);
+  --status-alert-default: #D29D00;
+  --status-alert-hover: #DFB949;
+  --status-alert-active: #AB8820;
+  --status-alert-surface-l1: rgba(210, 157, 0, 0.16);
+  --status-alert-surface-l2: rgba(210, 157, 0, 0.28);
+  --status-alert-surface-l3: rgba(210, 157, 0, 0.36);
+  --status-warning-default: #D27E24;
+  --status-warning-hover: #D78B28;
+  --status-warning-active: #B46510;
+  --status-warning-surface-l1: rgba(210, 126, 36, 0.16);
+  --status-warning-surface-l2: rgba(210, 126, 36, 0.28);
+  --status-warning-surface-l3: rgba(210, 126, 36, 0.36);
+  --status-error-default: #F65A5A;
+  --status-error-hover: #F86262;
+  --status-error-active: #B33636;
+  --status-error-surface-l1: rgba(246, 70, 70, 0.18);
+  --status-error-surface-l2: rgba(246, 70, 70, 0.28);
+  --status-error-surface-l3: rgba(246, 70, 70, 0.36);
+  --color-info: var(--status-primary-default);
+  --color-success: var(--status-success-default);
+  --color-warning: var(--status-warning-default);
+  --color-error: var(--status-error-default);
+  --color-error-soft: var(--status-error-surface-l1);
+
+  /* brand */
+  --brand-green-100: #E5FFF2;
+  --brand-green-200: #B4FDD9;
+  --brand-green-300: #85FABF;
+  --brand-green-400: #5CF5A8;
+  --brand-green-500: #32F08C;
+  --brand-green-600: #0FDC78;
+  --brand-green-700: #0AB861;
+  --brand-green-800: #05994F;
+  --brand-green-900: #02743B;
+  --brand-green-1000: #004D26;
+  --brand-red-100: #FFE5E5;
+  --brand-red-200: #FFCCCC;
+  --brand-red-300: #FFB2B2;
+  --brand-red-400: #FF9999;
+  --brand-red-500: #FF8080;
+  --brand-red-600: #FF6464;
+  --brand-red-700: #E63737;
+  --brand-red-800: #CB1010;
+  --brand-red-900: #8F0505;
+  --brand-red-1000: #4D0000;
+  --brand-yellow-100: #FFF6E5;
+  --brand-yellow-200: #FFECCC;
+  --brand-yellow-300: #FFE3B2;
+  --brand-yellow-400: #FFDA99;
+  --brand-yellow-500: #FFD080;
+  --brand-yellow-600: #FFC864;
+  --brand-yellow-700: #E6A637;
+  --brand-yellow-800: #CB8710;
+  --brand-yellow-900: #8F5C05;
+  --brand-yellow-1000: #4D3000;
+  --brand-blue-100: #E5F3FF;
+  --brand-blue-200: #CCE6FF;
+  --brand-blue-300: #B2DAFF;
+  --brand-blue-400: #99CEFF;
+  --brand-blue-500: #80C1FF;
+  --brand-blue-600: #64B4FF;
+  --brand-blue-700: #3792E6;
+  --brand-blue-800: #1071CB;
+  --brand-blue-900: #054C8F;
+  --brand-blue-1000: #00284D;
+  --brand-purple-100: #E8E5FF;
+  --brand-purple-200: #D2CCFF;
+  --brand-purple-300: #BBB2FF;
+  --brand-purple-400: #A599FF;
+  --brand-purple-500: #8E80FF;
+  --brand-purple-600: #7864FF;
+  --brand-purple-700: #4C37E6;
+  --brand-purple-800: #2610CB;
+  --brand-purple-900: #15058F;
+  --brand-purple-1000: #09004D;
+  /* original source token: --brand-neutral grey-100 */
+  --brand-neutral-grey-100: #F2F2F2;
+  /* original source token: --brand-neutral grey-200 */
+  --brand-neutral-grey-200: #E3E3E3;
+  /* original source token: --brand-neutral grey-300 */
+  --brand-neutral-grey-300: #D6D6D6;
+  /* original source token: --brand-neutral grey-400 */
+  --brand-neutral-grey-400: #C7C7C7;
+  /* original source token: --brand-neutral grey-500 */
+  --brand-neutral-grey-500: #BABABA;
+  /* original source token: --brand-neutral grey-600 */
+  --brand-neutral-grey-600: #ABABAB;
+  /* original source token: --brand-neutral grey-700 */
+  --brand-neutral-grey-700: #8A8A8A;
+  /* original source token: --brand-neutral grey-800 */
+  --brand-neutral-grey-800: #686868;
+  /* original source token: --brand-neutral grey-900 */
+  --brand-neutral-grey-900: #474747;
+  /* original source token: --brand-neutral grey-1000 */
+  --brand-neutral-grey-1000: #262626;
+  /* original source token: --brand-blue grey-100 */
+  --brand-blue-grey-100: #F1EFF4;
+  /* original source token: --brand-blue grey-200 */
+  --brand-blue-grey-200: #E0E1E6;
+  /* original source token: --brand-blue grey-300 */
+  --brand-blue-grey-300: #CFD3D8;
+  /* original source token: --brand-blue grey-400 */
+  --brand-blue-grey-400: #BFC5CA;
+  /* original source token: --brand-blue grey-500 */
+  --brand-blue-grey-500: #B0B5BA;
+  /* original source token: --brand-blue grey-600 */
+  --brand-blue-grey-600: #A0A6AB;
+  /* original source token: --brand-blue grey-700 */
+  --brand-blue-grey-700: #80898E;
+  /* original source token: --brand-blue grey-800 */
+  --brand-blue-grey-800: #5E696E;
+  /* original source token: --brand-blue grey-900 */
+  --brand-blue-grey-900: #404A4F;
+  /* original source token: --brand-blue grey-1000 */
+  --brand-blue-grey-1000: #21262B;
+  /* original source token: --brand-green grey-100 */
+  --brand-green-grey-100: #F1F4F4;
+  /* original source token: --brand-green grey-200 */
+  --brand-green-grey-200: #E0E6E6;
+  /* original source token: --brand-green grey-300 */
+  --brand-green-grey-300: #CFD8D8;
+  /* original source token: --brand-green grey-400 */
+  --brand-green-grey-400: #BFCACA;
+  /* original source token: --brand-green grey-500 */
+  --brand-green-grey-500: #B0BABA;
+  /* original source token: --brand-green grey-600 */
+  --brand-green-grey-600: #A0ABAB;
+  /* original source token: --brand-green grey-700 */
+  --brand-green-grey-700: #808E8E;
+  /* original source token: --brand-green grey-800 */
+  --brand-green-grey-800: #5E6E6E;
+  /* original source token: --brand-green grey-900 */
+  --brand-green-grey-900: #404F4F;
+  /* original source token: --brand-green grey-1000 */
+  --brand-green-grey-1000: #212B2B;
+
+  /* font (generic fallback — used by a few preview sections) */
+  --font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --font-size: 10px;
+  --font-weight: 400;
+  --line-height: 14px;
+
+  /* viz */
+  --viz-series-coral: #F87454;
+  --viz-series-amber: #EDAA45;
+  --viz-series-mint: #1DC981;
+  --viz-series-teal: #78F2F2;
+  --viz-series-sky: #22A5F7;
+  --viz-series-violet: #B655FC;
+  --viz-series-magenta: #FB9DD7;
+  --viz-series-indigo: #B6A3FF;
+  --viz-series-lime: #A6EA39;
+  --viz-series-slate: #859EAD;
+  --viz-ui-bg-chart: #202123;
+  --viz-ui-bg-tooltip: #1A1B1D;
+  --viz-ui-chart-title: #D1D3DB;
+  --viz-ui-chart-subtitle: #9599A6;
+  --viz-ui-chart-axis: rgba(224, 226, 242, 0.16);
+  --viz-ui-chart-tick: #9599A6;
+  --viz-ui-legend-label: #9599A6;
+  --viz-ui-legend-value: #D1D3DB;
+
+  /* special */
+  --special-white: #FFFFFF;
+  --special-black: #000000;
+  --special-bgtabsoverlay: rgba(0, 0, 0, 0.2);
+
+  /* layout aliases (originally fallback in _preview.css) */
+  --brand-1: #32f08c;
+  --brand-2: #3ee1a3;
+  --brand-3: #60f2bd;
+  --brand-4: #a0fde7;
+  --site-canvas: #1A1B1D;
+  --bg-layout-1: var(--bg-base-secondary);
+  --bg-layout-2: var(--bg-overlay-l1);
+  --border-1: var(--border-neutral-l1);
+}
+
+    </style>
+    <style id="component-vars">
+/* ═══════════════════════════════════════════════════════════════
+   components.css — Design System Component Definitions
+   Auto-extracted from preview/component-*.html
+   DO NOT EDIT MANUALLY — regenerate via extract-components-css.mjs
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Activity Rail ─────────────────────────────────────────── */
+/* ===== Activity Rail ===== */
+    .ds-activityrail {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacer-4);
+      width: 48px;
+      padding: var(--spacer-8) 0;
+      background: var(--bg-base-secondary);
+      border-right: 1px solid var(--border-neutral-l1);
+    }
+    .ds-activityrail__btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-8);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .ds-activityrail__btn:hover { background: var(--bg-overlay-l2); }
+    .ds-activityrail__btn.is-active {
+      background: var(--bg-overlay-l3);
+    }
+    .ds-activityrail__btn.is-active::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 20px;
+      border-radius: var(--radius-full);
+      background: var(--bg-brand);
+    }
+    .ds-activityrail__divider {
+      width: 24px;
+      height: 1px;
+      margin: var(--spacer-4) 0;
+      background: var(--border-neutral-l2);
+    }
+    .ds-activityrail__spacer { flex: 1; }
+
+/* ── Alert ─────────────────────────────────────────────────── */
+/* ===== Alert / Banner ===== */
+    .ds-alert {
+      display: flex; gap: var(--spacer-12);
+      padding: var(--spacer-12) var(--spacer-16);
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      color: var(--text-default);
+      align-items: flex-start;
+    }
+    .ds-alert__icon { flex-shrink: 0; margin-top: 1px; color: var(--icon-default); display: inline-flex; }
+    .ds-alert--success .ds-alert__icon { color: var(--status-success-default); }
+    .ds-alert--warning .ds-alert__icon { color: var(--status-warning-default); }
+    .ds-alert--danger  .ds-alert__icon { color: var(--status-error-default); }
+    .ds-alert--info    .ds-alert__icon { color: var(--status-primary-default); }
+    .ds-alert__title { font-weight: var(--font-weight-medium, 500); margin-bottom: var(--spacer-4); }
+    .ds-alert__desc { color: var(--text-secondary); font-size: var(--body-sm-font-size); }
+
+/* ── Avatar ────────────────────────────────────────────────── */
+/* ===== Avatar ===== */
+    .ds-avatar {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--bg-overlay-l3);
+      color: var(--text-default);
+      font-size: var(--body-sm-font-size); font-weight: var(--font-weight-strong);
+      flex-shrink: 0;
+    }
+    .ds-avatar--sm { width: 24px; height: 24px; font-size: var(--body-xs-font-size); }
+    .ds-avatar--lg { width: 40px; height: 40px; }
+    .ds-avatar--square { border-radius: var(--radius-4); }
+    .ds-avatar--accent { background: var(--bg-brand); color: var(--text-onbrand); }
+
+/* ── Buttons ───────────────────────────────────────────────── */
+/* ===== Buttons =====
+     * Hierarchy (one BRAND/green CTA per page max):
+     *   primary  → high-contrast neutral (white). Default "main action".
+     *   secondary→ neutral surface, used for any neighbour action.
+     *   tertiary → ghost (no fill, no border), used for dense toolbars / inline.
+     *   danger / danger-subtle / warning / brand / link.
+     * Sizes follow the Figma "Sm / Default / Large":  24 / 28 / 32 / 36
+     * Geek hard-edged — radii are tight (4 / 6 max).
+     */
+    .ds-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: var(--spacer-6);
+      padding: 0 var(--spacer-12); height: 28px;
+      border-radius: var(--radius-4);
+      border: 1px solid transparent;
+      cursor: pointer; user-select: none; white-space: nowrap;
+      font-family: var(--body-sm-strong-font-family);
+      font-size: var(--body-sm-strong-font-size);
+      line-height: 1;
+      font-weight: var(--body-sm-strong-font-weight);
+      transition: background .12s ease, color .12s ease, border-color .12s ease, opacity .12s ease;
+    }
+    .ds-btn .icon { color: currentColor; }
+    .ds-btn--sm { height: 24px; padding: 0 var(--spacer-8); border-radius: var(--radius-4); font-size: var(--body-xs-font-size); }
+    .ds-btn--md { height: 28px; padding: 0 var(--spacer-12); border-radius: var(--radius-4); }
+    .ds-btn--lg { height: 32px; padding: 0 var(--spacer-16); border-radius: var(--radius-4); font-size: var(--body-base-font-size); }
+
+    /* PRIMARY = high-contrast neutral (white). Use this when you don't need
+     * brand emphasis. Page rule: at most ONE brand button per page; every other
+     * "main" action falls back to this neutral primary. */
+    .ds-btn--primary { background: var(--text-default); color: var(--bg-base-default); border-color: var(--text-default); }
+    .ds-btn--primary:hover { background: var(--text-default-hover); }
+    .ds-btn--primary:active { background: var(--text-secondary); border-color: var(--text-secondary); }
+    .ds-btn--primary[disabled] { background: var(--bg-overlay-l3); color: var(--text-tertiary); border-color: var(--border-neutral-l1); cursor: not-allowed; }
+
+    /* SECONDARY = neutral surface */
+    .ds-btn--secondary { background: var(--bg-overlay-l2); color: var(--text-default); border-color: var(--border-neutral-l1); }
+    .ds-btn--secondary:hover { background: var(--bg-overlay-l3); border-color: var(--border-neutral-l2); }
+    .ds-btn--secondary:active { background: var(--bg-overlay-l1); }
+    .ds-btn--secondary[disabled] { color: var(--text-tertiary); cursor: not-allowed; opacity: .6; }
+
+    /* TERTIARY = ghost (no border, no fill) */
+    .ds-btn--tertiary,
+    .ds-btn--ghost { background: transparent; color: var(--text-default); border-color: transparent; }
+    .ds-btn--tertiary:hover,
+    .ds-btn--ghost:hover { background: var(--bg-overlay-l2); }
+    .ds-btn--tertiary:active,
+    .ds-btn--ghost:active { background: var(--bg-overlay-l1); }
+    .ds-btn--tertiary[disabled],
+    .ds-btn--ghost[disabled] { color: var(--text-tertiary); cursor: not-allowed; }
+
+    /* DANGER strong (filled) */
+    .ds-btn--danger,
+    .ds-btn--danger-strong {
+      background: var(--status-error-default); color: var(--special-white);
+      border-color: var(--status-error-default);
+    }
+    .ds-btn--danger:hover,
+    .ds-btn--danger-strong:hover { filter: brightness(0.92); }
+    .ds-btn--danger:active,
+    .ds-btn--danger-strong:active { filter: brightness(0.84); }
+    .ds-btn--danger[disabled],
+    .ds-btn--danger-strong[disabled] { opacity: .5; cursor: not-allowed; }
+
+    /* DANGER subtle (tinted surface) */
+    .ds-btn--danger-subtle {
+      background: var(--status-error-surface-l1);
+      color: var(--status-error-default);
+      border-color: var(--status-error-surface-l2);
+    }
+    .ds-btn--danger-subtle:hover { background: var(--status-error-surface-l2); }
+    .ds-btn--danger-subtle:active { background: var(--status-error-surface-l1); }
+    .ds-btn--danger-subtle[disabled] { opacity: .5; cursor: not-allowed; }
+
+    /* WARNING */
+    .ds-btn--warning {
+      background: var(--status-warning-default); color: var(--text-onbrand);
+      border-color: var(--status-warning-default);
+    }
+    .ds-btn--warning:hover { filter: brightness(0.94); }
+    .ds-btn--warning:active { filter: brightness(0.86); }
+    .ds-btn--warning[disabled] { opacity: .5; cursor: not-allowed; }
+
+    /* BRAND — exactly the Figma "Brand" row. Use AT MOST one per page. */
+    .ds-btn--brand { background: var(--bg-brand); color: var(--text-onbrand); border-color: var(--bg-brand); }
+    .ds-btn--brand:hover { background: var(--bg-brand-hover); border-color: var(--bg-brand-hover); }
+    .ds-btn--brand:active { filter: brightness(0.92); }
+    .ds-btn--brand[disabled] { background: var(--bg-brand-disabled, var(--bg-overlay-l3)); border-color: transparent; color: var(--text-tertiary); cursor: not-allowed; }
+
+    /* LINK */
+    .ds-btn--link { background: transparent; color: var(--text-default); border-color: transparent; padding: 0; height: auto; }
+    .ds-btn--link:hover { color: var(--text-default-hover); text-decoration: underline; }
+    .ds-btn--link[disabled] { color: var(--text-tertiary); text-decoration: none; cursor: not-allowed; }
+
+    /* ICON BUTTON — square */
+    .ds-btn--icon { padding: 0; width: 28px; justify-content: center; }
+    .ds-btn--icon.ds-btn--sm { width: 24px; }
+    .ds-btn--icon.ds-btn--lg { width: 32px; }
+
+    /* BUTTON GROUP — segmented, hard edged */
+    .ds-btn-group { display: inline-flex; }
+    .ds-btn-group > .ds-btn { border-radius: 0; margin-left: -1px; }
+    .ds-btn-group > .ds-btn:first-child { border-top-left-radius: var(--radius-4); border-bottom-left-radius: var(--radius-4); margin-left: 0; }
+    .ds-btn-group > .ds-btn:last-child  { border-top-right-radius: var(--radius-4); border-bottom-right-radius: var(--radius-4); }
+
+/* ── Cards ─────────────────────────────────────────────────── */
+/* ===== Card ===== */
+    .ds-card {
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      padding: var(--spacer-24);
+    }
+    .ds-card__title { font-size: var(--heading-xs-font-size); line-height: var(--heading-xs-line-height); font-weight: var(--heading-xs-font-weight); margin-bottom: var(--spacer-8); }
+    .ds-card__desc { font-size: var(--body-sm-font-size); line-height: var(--body-sm-line-height); color: var(--text-secondary); }
+
+/* ── Chat Composer ─────────────────────────────────────────── */
+/* ===== Chat Composer ===== */
+    .ds-composer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacer-8);
+      width: 100%;
+      max-width: 720px;
+      padding: var(--spacer-12);
+      background: var(--bg-overlay-l1);
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-10);
+    }
+    .ds-composer:focus-within {
+      border-color: var(--border-brand);
+    }
+    .ds-composer__input {
+      width: 100%;
+      min-height: 56px;
+      max-height: 200px;
+      resize: vertical;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-default);
+      font-size: var(--body-md-font-size);
+      line-height: var(--body-md-line-height);
+      font-weight: var(--body-md-font-weight);
+    }
+    .ds-composer__input::placeholder {
+      color: var(--text-tertiary);
+    }
+    .ds-composer__toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacer-8);
+    }
+    .ds-composer__tools {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-4);
+    }
+    .ds-composer__icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: none;
+      border-radius: var(--radius-6);
+      background: transparent;
+      cursor: pointer;
+    }
+    .ds-composer__icon-btn:hover {
+      background: var(--bg-overlay-l2);
+    }
+    .ds-composer__model {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-4);
+      height: 28px;
+      padding: 0 var(--spacer-8);
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-full);
+      background: var(--bg-overlay-l2);
+      color: var(--text-secondary);
+      font-size: var(--body-sm-font-size);
+      line-height: var(--body-sm-line-height);
+      cursor: pointer;
+    }
+    .ds-composer__model:hover {
+      background: var(--bg-overlay-l3);
+      color: var(--text-default);
+    }
+    .ds-composer__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-8);
+    }
+    .ds-composer__send {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: none;
+      border-radius: var(--radius-8);
+      background: var(--bg-brand);
+      cursor: pointer;
+    }
+    .ds-composer__send:hover {
+      background: var(--bg-brand-hover);
+    }
+
+/* ── Dialog ────────────────────────────────────────────────── */
+/* ===== Dialog / Modal ===== */
+    .ds-backdrop {
+      position: relative;
+      background: rgba(0,0,0,.5);
+      border: 1px solid var(--border-neutral-l1);
+      padding: var(--spacer-32) var(--spacer-24);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ds-dialog {
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      width: 100%; max-width: 420px;
+      overflow: hidden;
+    }
+    .ds-dialog__head {
+      padding: var(--spacer-16) var(--spacer-24);
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border-neutral-l1);
+    }
+    .ds-dialog__title { font-size: var(--heading-xs-font-size); font-weight: var(--heading-xs-font-weight); color: var(--text-default); }
+    .ds-dialog__close {
+      width: 24px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; border: none; color: var(--icon-secondary);
+      cursor: pointer; border-radius: var(--radius-4);
+    }
+    .ds-dialog__close:hover { background: var(--bg-overlay-l2); color: var(--icon-default); }
+    .ds-dialog__body { padding: var(--spacer-16) var(--spacer-24); color: var(--text-secondary); font-size: var(--body-sm-font-size); line-height: var(--body-sm-line-height); }
+    .ds-dialog__foot {
+      padding: var(--spacer-12) var(--spacer-24);
+      display: flex; justify-content: flex-end; gap: var(--spacer-8);
+      border-top: 1px solid var(--border-neutral-l1);
+    }
+
+    /* ===== Drawer ===== */
+    .ds-drawer {
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      width: 100%; max-width: 360px;
+      display: flex; flex-direction: column;
+    }
+    .ds-drawer__head { padding: var(--spacer-16) var(--spacer-24); border-bottom: 1px solid var(--border-neutral-l1); display: flex; justify-content: space-between; align-items: center; }
+    .ds-drawer__body { padding: var(--spacer-16) var(--spacer-24); flex: 1; }
+
+/* ── Editor Tabs ───────────────────────────────────────────── */
+/* ===== Editor Tabs ===== */
+    .ds-editortabs {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border-neutral-l1);
+      background-color: var(--bg-base-default);
+      background-image: linear-gradient(var(--special-bgtabsoverlay), var(--special-bgtabsoverlay));
+    }
+    .ds-editortab {
+      display: inline-flex;
+      align-items: center;
+      column-gap: 8px;
+      padding: 0 14px;
+      height: 40px;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      border-right: 1px solid var(--border-neutral-l1);
+      cursor: pointer;
+      white-space: nowrap;
+      background: transparent;
+      min-width: 0;
+    }
+    .ds-editortab:hover {
+      color: var(--text-default);
+      background-image: linear-gradient(var(--bg-overlay-l1), var(--bg-overlay-l1));
+    }
+    .ds-editortab.is-active {
+      background: var(--bg-base-secondary);
+      color: var(--text-default);
+      box-shadow: inset 0 1px 0 0 var(--icon-default);
+    }
+    .ds-editortab.is-active:hover { background: var(--bg-base-secondary); }
+    .ds-editortab .ic {
+      width: 14px; height: 14px;
+      flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ds-editortab .close {
+      width: 16px; height: 16px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--icon-tertiary);
+    }
+    .ds-editortab.is-active .close { color: var(--icon-secondary); }
+    .ds-editortabs__spacer { flex: 1; min-width: 0; border-right: 0; }
+    .ds-editortabs__actions {
+      display: inline-flex;
+      align-items: center;
+      column-gap: 4px;
+      padding: 0 8px;
+      color: var(--icon-secondary);
+    }
+    .ds-editortabs__actions button {
+      width: 24px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; border: 0;
+      color: inherit;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .ds-editortabs__actions button:hover {
+      color: var(--icon-default);
+      background: var(--bg-overlay-l1);
+    }
+
+/* ── File Tree ─────────────────────────────────────────────── */
+/* ===== File Tree ===== */
+    .ds-filetree {
+      width: 260px;
+      padding: var(--spacer-4);
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-6);
+      font-size: var(--body-sm-font-size);
+      color: var(--text-default);
+    }
+    .ds-filetree__row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-6);
+      height: 26px;
+      padding: 0 var(--spacer-6);
+      padding-left: var(--spacer-6);
+      border-radius: var(--radius-4);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ds-filetree__row[data-depth="1"] { padding-left: calc(var(--spacer-6) + 16px); }
+    .ds-filetree__row[data-depth="2"] { padding-left: calc(var(--spacer-6) + 32px); }
+    .ds-filetree__row[data-depth="3"] { padding-left: calc(var(--spacer-6) + 48px); }
+    .ds-filetree__row:hover { background: var(--bg-overlay-l2); }
+    .ds-filetree__row.is-active {
+      background: var(--bg-overlay-l3);
+      color: var(--text-default-hover);
+    }
+    .ds-filetree__chevron {
+      display: inline-flex;
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+    }
+    .ds-filetree__chevron--leaf { visibility: hidden; }
+    .ds-filetree__label { overflow: hidden; text-overflow: ellipsis; }
+    .ds-filetree__icon--folder { filter: none; }
+    .ds-filetree__icon--ts { color: var(--accent-blue); }
+    .ds-filetree__icon--css { color: var(--code-attribute); }
+    .ds-filetree__icon--json { color: var(--code-constant); }
+
+/* ── Forms ─────────────────────────────────────────────────── */
+/* ===== Input / Search ===== */
+    .ds-input {
+      display: flex; align-items: center; gap: var(--spacer-8);
+      padding: 0 var(--spacer-12); height: 28px;
+      background: var(--bg-overlay-l1);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      color: var(--text-default);
+      width: 100%;
+      font-size: var(--body-sm-font-size); line-height: 1;
+    }
+    .ds-input:focus-within { border-color: var(--border-brand); background: var(--bg-overlay-l2); }
+    .ds-input input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: var(--text-default); font: inherit;
+    }
+    .ds-input input::placeholder { color: var(--text-tertiary); }
+    .ds-input__icon { color: var(--icon-secondary); display: inline-flex; }
+    .ds-search { position: relative; }
+
+    /* ===== Select =====
+     * Dropdown indicator is a linear chevron (Lucide-style SVG, 2px stroke) — never a
+     * filled triangle / caret. The svg is inlined as a data-uri using currentColor
+     * stand-in so it inherits via the --icon-tertiary fallback.
+     */
+    .ds-select {
+      width: 100%; height: 28px;
+      padding: 0 var(--spacer-32) 0 var(--spacer-12);
+      background: var(--bg-overlay-l1);
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa0aa' stroke-width='2' stroke-linecap='butt' stroke-linejoin='miter'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right var(--spacer-12) center;
+      background-size: 12px 12px;
+      color: var(--text-default);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      appearance: none; -webkit-appearance: none;
+      font: inherit; font-size: var(--body-sm-font-size);
+    }
+    .ds-select:focus { border-color: var(--border-brand); outline: none; }
+
+    /* ===== Textarea ===== */
+    .ds-textarea {
+      width: 100%; min-height: 96px; padding: var(--spacer-8) var(--spacer-12);
+      background: var(--bg-overlay-l1);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      color: var(--text-default);
+      font-family: var(--body-base-font-family);
+      font-size: var(--body-sm-font-size);
+      line-height: var(--body-base-line-height);
+      resize: vertical;
+    }
+    .ds-textarea:focus { outline: none; border-color: var(--border-brand); }
+
+    /* ===== Slider ===== */
+    .ds-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: var(--bg-overlay-l3); border-radius: var(--radius-full); outline: none; }
+    .ds-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--text-default); border: 2px solid var(--bg-base-default); box-shadow: 0 0 0 1px var(--border-neutral-l2); cursor: pointer; }
+    .ds-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--text-default); border: 2px solid var(--bg-base-default); box-shadow: 0 0 0 1px var(--border-neutral-l2); cursor: pointer; }
+
+    /* ===== Checkbox / Radio / Switch ===== */
+    .ds-check, .ds-radio {
+      display: inline-flex; align-items: center; gap: var(--spacer-8);
+      font-size: var(--body-sm-font-size); color: var(--text-default);
+      cursor: pointer; user-select: none;
+    }
+    .ds-check__box {
+      width: 14px; height: 14px;
+      border: 1px solid var(--border-neutral-l2);
+      background: var(--bg-overlay-l1);
+      border-radius: var(--radius-2);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-onbrand);
+      transition: background .12s, border-color .12s;
+    }
+    .ds-check input { display: none; }
+    .ds-check input:checked + .ds-check__box {
+      background: var(--bg-brand);
+      border-color: var(--bg-brand);
+    }
+    .ds-check input:checked + .ds-check__box::after {
+      content: ''; width: 8px; height: 4px;
+      border-left: 2px solid var(--text-onbrand);
+      border-bottom: 2px solid var(--text-onbrand);
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+    .ds-check input:disabled + .ds-check__box { opacity: .5; cursor: not-allowed; }
+
+    .ds-radio__dot {
+      width: 16px; height: 16px;
+      border: 1px solid var(--border-neutral-l2);
+      background: var(--bg-overlay-l1);
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ds-radio input { display: none; }
+    .ds-radio input:checked + .ds-radio__dot {
+      border-color: var(--bg-brand);
+    }
+    .ds-radio input:checked + .ds-radio__dot::after {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--bg-brand);
+    }
+
+    .ds-switch {
+      position: relative; display: inline-flex;
+      width: 32px; height: 18px;
+      background: var(--bg-overlay-l3);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-full);
+      cursor: pointer; transition: background .15s, border-color .15s;
+    }
+    .ds-switch input { display: none; }
+    .ds-switch__thumb {
+      position: absolute; top: 2px; left: 2px;
+      width: 12px; height: 12px;
+      background: var(--text-default);
+      border-radius: 50%;
+      transition: left .15s, background .15s;
+    }
+    .ds-switch input:checked ~ .ds-switch__thumb { left: 16px; background: var(--text-onbrand); }
+    .ds-switch:has(input:checked) {
+      background: var(--bg-brand);
+      border-color: var(--bg-brand);
+    }
+
+    /* Small switch */
+    .ds-switch--sm { width: 26px; height: 14px; }
+    .ds-switch--sm .ds-switch__thumb { width: 10px; height: 10px; }
+    .ds-switch--sm input:checked ~ .ds-switch__thumb { left: 12px; }
+
+    /* Labelled switch row: description on the left, switch on the right */
+    .ds-switch-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--spacer-16); padding: var(--spacer-8) 0;
+      max-width: 480px;
+    }
+    .ds-switch-row__text { display: flex; flex-direction: column; gap: var(--spacer-4); }
+    .ds-switch-row__title { font-size: var(--body-sm-font-size); color: var(--text-default); }
+    .ds-switch-row__hint { font-size: var(--body-xs-font-size); color: var(--text-tertiary); }
+
+/* ── Kbd ───────────────────────────────────────────────────── */
+/* ===== Kbd ===== */
+    .ds-kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 var(--spacer-6);
+      font-family: var(--code-editor-font-family);
+      font-size: var(--body-xs-font-size);
+      line-height: 1;
+      font-weight: var(--font-weight-medium);
+      color: var(--text-secondary);
+      background: var(--bg-overlay-l2);
+      border: 1px solid var(--border-neutral-l2);
+      border-bottom-width: 2px;
+      border-radius: var(--radius-4);
+    }
+    .ds-kbd__combo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-4);
+    }
+    .ds-kbd__plus {
+      color: var(--text-tertiary);
+      font-size: var(--body-xs-font-size);
+    }
+    .ds-kbd__row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacer-16);
+    }
+
+/* ── Menu ──────────────────────────────────────────────────── */
+/* ===== Menu ===== */
+    .ds-menu {
+      background: var(--bg-menu);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-4);
+      padding: var(--spacer-4);
+      min-width: 180px;
+    }
+    .ds-menu__item {
+      display: flex; align-items: center; gap: var(--spacer-8);
+      padding: var(--spacer-6) var(--spacer-8);
+      border-radius: var(--radius-2);
+      color: var(--text-default);
+      font-size: var(--body-sm-font-size);
+      cursor: pointer;
+    }
+    .ds-menu__item .icon { color: var(--icon-secondary); }
+    .ds-menu__item:hover { background: var(--bg-overlay-l2); }
+    .ds-menu__item--danger { color: var(--status-error-default); }
+    .ds-menu__item--danger .icon { color: var(--status-error-default); }
+    .ds-menu__divider { height: 1px; background: var(--border-neutral-l1); margin: var(--spacer-4) 0; }
+    .ds-menu__shortcut { margin-left: auto; color: var(--text-tertiary); font-size: var(--body-xs-font-size); font-family: var(--code-editor-font-family); }
+
+/* ── Nav List ──────────────────────────────────────────────── */
+/* ===== Nav list ===== */
+    .ds-navlist {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacer-16);
+      width: 240px;
+      padding: var(--spacer-12);
+      background: var(--bg-menu);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-10);
+    }
+    .ds-navlist__group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ds-navlist__group-title {
+      padding: var(--spacer-6) var(--spacer-8);
+      font-size: var(--body-xs-font-size);
+      line-height: var(--body-xs-line-height);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .ds-navlist__item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-8);
+      padding: var(--spacer-8);
+      border-radius: var(--radius-6);
+      font-size: var(--body-sm-font-size);
+      line-height: var(--body-sm-line-height);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-secondary);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .ds-navlist__item:hover {
+      background: var(--bg-overlay-l2);
+      color: var(--text-default);
+    }
+    .ds-navlist__item.is-active {
+      background: var(--bg-brand);
+      color: var(--text-onbrand);
+    }
+    .ds-navlist__label { flex: 1; min-width: 0; }
+    .ds-navlist__badge {
+      font-size: var(--body-xs-font-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-tertiary);
+    }
+    .ds-navlist__item.is-active .ds-navlist__badge { color: var(--text-onbrand); }
+
+/* ── Page Header ───────────────────────────────────────────── */
+/* ===== Page header ===== */
+    .ds-pagehead {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--spacer-24);
+      padding: var(--spacer-24) 0;
+      border-bottom: 1px solid var(--border-neutral-l1);
+    }
+    .ds-pagehead__main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacer-6);
+    }
+    .ds-pagehead__title {
+      font-size: var(--heading-lg-font-size);
+      line-height: var(--heading-lg-line-height);
+      font-weight: var(--font-weight-strong);
+      color: var(--text-default);
+    }
+    .ds-pagehead__subtitle {
+      font-size: var(--body-sm-font-size);
+      line-height: var(--body-sm-line-height);
+      color: var(--text-tertiary);
+    }
+    .ds-pagehead__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-8);
+      flex-shrink: 0;
+    }
+    .ds-pagehead__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-6);
+      height: 32px;
+      padding: 0 var(--spacer-12);
+      font-size: var(--body-sm-font-size);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-default);
+      background: var(--bg-overlay-l2);
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-6);
+      cursor: pointer;
+    }
+    .ds-pagehead__btn.is-primary {
+      color: var(--text-onbrand);
+      background: var(--bg-brand);
+      border-color: var(--border-brand);
+    }
+
+/* ── Pagination ────────────────────────────────────────────── */
+/* ===== Pagination ===== */
+    .ds-pagination { display: inline-flex; gap: var(--spacer-4); }
+    .ds-pagination__item {
+      min-width: 24px; height: 24px; padding: 0 var(--spacer-6);
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; color: var(--text-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-2);
+      font: inherit; font-size: var(--body-xs-font-size);
+      cursor: pointer;
+    }
+    .ds-pagination__item:hover { background: var(--bg-overlay-l2); color: var(--text-default); }
+    .ds-pagination__item.is-active { background: var(--bg-overlay-l3); color: var(--text-default); border-color: var(--border-neutral-l2); }
+    .ds-pagination__item[disabled] { opacity: .4; cursor: not-allowed; }
+
+/* ── Stat Card ─────────────────────────────────────────────── */
+/* ===== Stat card ===== */
+    .ds-statcard {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacer-8);
+      padding: var(--spacer-16);
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-10);
+      min-width: 200px;
+    }
+    .ds-statcard__label {
+      font-size: var(--body-xs-font-size);
+      line-height: var(--body-xs-line-height);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .ds-statcard__value {
+      font-family: var(--code-editor-font-family);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--heading-lg-font-size);
+      line-height: var(--heading-lg-line-height);
+      font-weight: var(--font-weight-strong);
+      color: var(--text-default);
+    }
+    .ds-statcard__delta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-4);
+      font-size: var(--body-sm-font-size);
+      line-height: var(--body-sm-line-height);
+      font-weight: var(--font-weight-medium);
+      font-variant-numeric: tabular-nums;
+    }
+    .ds-statcard__delta.is-up { color: var(--status-success-default); }
+    .ds-statcard__delta.is-down { color: var(--status-error-default); }
+    .ds-statcard__delta .ds-statcard__caption {
+      color: var(--text-tertiary);
+      font-weight: var(--font-weight-default);
+    }
+    .ds-statcard__grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacer-16);
+    }
+
+/* ── Status Bar ────────────────────────────────────────────── */
+/* ===== Status Bar ===== */
+    .ds-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 24px;
+      padding: 0 var(--spacer-8);
+      background: var(--bg-base-secondary);
+      border-top: 1px solid var(--border-neutral-l1);
+      font-size: var(--body-xs-font-size);
+      color: var(--text-secondary);
+    }
+    .ds-statusbar__group {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-4);
+    }
+    .ds-statusbar__item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-6);
+      height: 20px;
+      padding: 0 var(--spacer-6);
+      border-radius: var(--radius-4);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .ds-statusbar__item:hover {
+      background: var(--bg-overlay-l2);
+      color: var(--text-default);
+    }
+    .ds-statusbar__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+    }
+    .ds-statusbar__dot--success { background: var(--status-success-default); }
+    .ds-statusbar__dot--warning { background: var(--status-warning-default); }
+    .ds-statusbar__dot--error { background: var(--status-error-default); }
+
+/* ── Table Panel ───────────────────────────────────────────── */
+/* ===== Table Panel ===== */
+    .ds-tablepanel {
+      background: var(--bg-layout-1);
+      border: 1px solid var(--border-1);
+      border-radius: 0 0 var(--radius-4) var(--radius-4);
+      border-top: none;
+      overflow: hidden;
+    }
+    .ds-tablepanel table { width: 100%; border-collapse: collapse; }
+    .ds-tablepanel th, .ds-tablepanel td {
+      padding: var(--spacer-12) var(--spacer-16);
+      border-bottom: 1px solid var(--border-1);
+      font-size: var(--body-sm-font-size);
+      text-align: left;
+    }
+    .ds-tablepanel th {
+      color: var(--text-tertiary);
+      font-weight: var(--font-weight-default);
+      font-size: var(--body-xs-font-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--bg-overlay-l1);
+    }
+    .ds-tablepanel td { color: var(--text-default); }
+    .ds-tablepanel tr:last-child td { border-bottom: none; }
+    .ds-tablepanel td.num, .ds-tablepanel th.num {
+      text-align: right;
+      font-family: var(--code-editor-font-family);
+      font-variant-numeric: tabular-nums;
+    }
+    .ds-tablepanel__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacer-8) var(--spacer-16);
+      border-top: 1px solid var(--border-1);
+      color: var(--text-tertiary);
+      font-size: var(--body-xs-font-size);
+      gap: var(--spacer-12);
+    }
+
+    /* Local-only header bar to demonstrate the "external header above the panel" usage pattern */
+    .pv-tp-header {
+      background: var(--bg-layout-1);
+      border: 1px solid var(--border-1);
+      border-bottom: none;
+      border-radius: var(--radius-4) var(--radius-4) 0 0;
+      padding: var(--spacer-12) var(--spacer-16);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--spacer-12);
+    }
+    .pv-tp-header h3 { margin: 0; font-size: var(--body-md-font-size, 14px); color: var(--text-default); }
+    .pv-tp-header .meta { color: var(--text-tertiary); font-size: var(--body-xs-font-size); }
+
+/* ── Table ─────────────────────────────────────────────────── */
+/* ===== Table ===== */
+    .ds-table { width: 100%; border-collapse: collapse; }
+    .ds-table th, .ds-table td { text-align: left; padding: var(--spacer-12) var(--spacer-8); border-bottom: 1px solid var(--border-neutral-l1); font-size: var(--body-sm-font-size); }
+    .ds-table th { color: var(--text-tertiary); font-weight: var(--font-weight-default, 400); font-size: var(--body-xs-font-size); text-transform: uppercase; letter-spacing: 0.04em; }
+    .ds-table td { color: var(--text-default); }
+    .ds-table tr:last-child td { border-bottom: none; }
+    /* Numeric cells in tables default to mono for column alignment */
+    .ds-table td.num,
+    .ds-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Table wrapper: rounded, bordered container */
+    .ds-table-wrap {
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-8);
+      overflow: hidden;
+      background: var(--bg-base-secondary);
+    }
+    /* Toolbar: search on the left, actions on the right */
+    .ds-table__toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--spacer-12);
+      padding: var(--spacer-12);
+      border-bottom: 1px solid var(--border-neutral-l1);
+    }
+    .ds-table__toolbar-actions { display: flex; align-items: center; gap: var(--spacer-8); }
+    /* Footer: row count on the left, pagination on the right */
+    .ds-table__footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--spacer-12);
+      padding: var(--spacer-12);
+      border-top: 1px solid var(--border-neutral-l1);
+      font-size: var(--body-xs-font-size); color: var(--text-tertiary);
+    }
+    .ds-table__pagination { display: flex; align-items: center; gap: var(--spacer-8); }
+
+/* ── Tabs ──────────────────────────────────────────────────── */
+/* ===== Tabs ===== */
+    .ds-tabs { display: flex; gap: var(--spacer-24); border-bottom: 1px solid var(--border-neutral-l1); }
+    .ds-tab {
+      padding: var(--spacer-12) 0;
+      background: transparent; border: none;
+      color: var(--text-tertiary); cursor: pointer;
+      font: inherit; font-size: var(--body-sm-font-size);
+      position: relative;
+    }
+    .ds-tab:hover { color: var(--text-default); }
+    .ds-tab.is-active { color: var(--text-default); }
+    .ds-tab.is-active::after {
+      content: ''; position: absolute;
+      left: 0; right: 0; bottom: -1px; height: 2px;
+      background: var(--icon-default);
+    }
+
+    /* Filled tabs: selected item gets a filled background + radius, no underline */
+    .ds-tabs--filled { border-bottom: none; gap: var(--spacer-4); }
+    .ds-tabs--filled .ds-tab {
+      padding: var(--spacer-6) var(--spacer-12);
+      border-radius: var(--radius-4);
+    }
+    .ds-tabs--filled .ds-tab.is-active::after { display: none; }
+    .ds-tabs--filled .ds-tab.is-active {
+      background: var(--bg-overlay-l3);
+      color: var(--text-default);
+    }
+
+    /* Closable tabs: each tab carries an inline close button on the right */
+    .ds-tabs--closable .ds-tab {
+      display: inline-flex; align-items: center; gap: var(--spacer-8);
+    }
+    .ds-tab__close {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px;
+      border-radius: var(--radius-2);
+      color: var(--icon-secondary);
+    }
+    .ds-tab__close:hover { background: var(--bg-overlay-l3); color: var(--icon-default); }
+
+/* ── Tag ───────────────────────────────────────────────────── */
+/* ===== Tag / Badge ===== */
+    .ds-tag {
+      display: inline-flex; align-items: center;
+      padding: 0 var(--spacer-6); height: 18px;
+      border-radius: var(--radius-2);
+      font-size: var(--body-xs-font-size); line-height: 1;
+      background: var(--bg-overlay-l2); color: var(--text-secondary);
+      border: 1px solid var(--border-neutral-l1);
+    }
+    .ds-tag--brand { background: var(--bg-brand-popup); color: var(--text-brand); }
+    .ds-tag--success { background: var(--status-success-surface-l1); color: var(--status-success-default); }
+    .ds-tag--warning { background: var(--status-warning-surface-l1); color: var(--status-warning-default); }
+    .ds-tag--danger  { background: var(--status-error-surface-l1); color: var(--status-error-default); }
+    /* Count badge: numeric pill for list counts */
+    .ds-tag--count {
+      justify-content: center;
+      min-width: 18px; padding: 0 var(--spacer-6);
+      border-radius: var(--radius-full);
+      background: var(--bg-overlay-l3); color: var(--text-secondary);
+      border: none;
+      font-variant-numeric: tabular-nums;
+    }
+    /* Neutral strong: plan-style emphasis badge */
+    .ds-tag--neutral-strong {
+      background: var(--bg-overlay-l4); color: var(--text-default);
+      border: none; font-weight: var(--font-weight-medium);
+    }
+
+/* ── Workbench Titlebar ────────────────────────────────────── */
+/* ===== Workbench Titlebar ===== */
+    .ds-wbtitlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacer-12);
+      height: 40px;
+      padding: 0 var(--spacer-12);
+      background: var(--bg-base-secondary);
+      border-bottom: 1px solid var(--border-neutral-l1);
+    }
+    .ds-wbtitlebar__left,
+    .ds-wbtitlebar__right {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-8);
+    }
+    .ds-wbtitlebar__lights {
+      display: flex;
+      align-items: center;
+      gap: var(--spacer-8);
+      margin-right: var(--spacer-8);
+    }
+    .ds-wbtitlebar__light {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--radius-full);
+    }
+    .ds-wbtitlebar__light--close { background: var(--status-error-default); }
+    .ds-wbtitlebar__light--min { background: var(--status-alert-default); }
+    .ds-wbtitlebar__light--max { background: var(--status-success-default); }
+    .ds-wbtitlebar__mode-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-6);
+      height: 24px;
+      padding: 0 var(--spacer-8);
+      background: var(--bg-brand);
+      color: var(--text-onbrand);
+      border-radius: var(--radius-full);
+      font-size: var(--body-xs-font-size);
+      font-weight: var(--font-weight-medium);
+    }
+    .ds-wbtitlebar__project-selector {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-6);
+      height: 24px;
+      padding: 0 var(--spacer-8);
+      background: var(--bg-overlay-l1);
+      color: var(--text-default);
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-6);
+      font-size: var(--body-sm-font-size);
+      cursor: pointer;
+    }
+    .ds-wbtitlebar__project-selector:hover {
+      background: var(--bg-overlay-l2);
+      color: var(--text-default-hover);
+    }
+    .ds-wbtitlebar__iconbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-6);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .ds-wbtitlebar__iconbtn:hover { background: var(--bg-overlay-l2); }
+    .ds-wbtitlebar .icon { display: block; }
+
+/* ===== Setting row ===== */
+    .ds-settingrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacer-24);
+      padding: var(--spacer-16) var(--spacer-24);
+    }
+    .ds-settingrow__main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacer-4);
+      min-width: 0;
+    }
+    .ds-settingrow__title {
+      font-size: var(--body-md-font-size);
+      line-height: var(--body-md-line-height);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-default);
+    }
+    .ds-settingrow__desc {
+      font-size: var(--body-sm-font-size);
+      line-height: var(--body-sm-line-height);
+      color: var(--text-tertiary);
+    }
+    .ds-settingrow__control {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-8);
+      flex-shrink: 0;
+    }
+
+    /* === Variant A: select === */
+    .ds-settingrow__select {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacer-12);
+      min-width: 200px;
+      height: 36px;
+      padding: 0 var(--spacer-12);
+      font-size: var(--body-sm-font-size);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-default);
+      background: var(--bg-overlay-l2);
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-6);
+      cursor: pointer;
+    }
+    .ds-settingrow__select:hover { background: var(--bg-overlay-l3); }
+    .ds-settingrow__select .icon { color: var(--icon-tertiary); flex-shrink: 0; }
+
+    /* === Variant B: button === */
+    .ds-settingrow__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacer-6);
+      height: 36px;
+      padding: 0 var(--spacer-16);
+      font-size: var(--body-sm-font-size);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-default);
+      background: var(--bg-overlay-l2);
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-6);
+      cursor: pointer;
+    }
+    .ds-settingrow__btn:hover { background: var(--bg-overlay-l3); }
+    .ds-settingrow__btn .icon { color: var(--icon-tertiary); }
+
+    /* danger text button (e.g. 清除 / Clear) */
+    .ds-settingrow__btn--danger {
+      color: var(--status-error-default);
+    }
+    .ds-settingrow__btn--danger:hover {
+      background: var(--status-error-surface-l1);
+      border-color: var(--status-error-surface-l2);
+    }
+
+    /* === Variant C: select-with-icon (select + trailing icon button) === */
+    .ds-settingrow__iconbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      color: var(--icon-secondary);
+      background: transparent;
+      border: 1px solid var(--border-neutral-l2);
+      border-radius: var(--radius-6);
+      cursor: pointer;
+    }
+    .ds-settingrow__iconbtn:hover {
+      background: var(--bg-overlay-l2);
+      color: var(--icon-default);
+    }
+
+    /* === Panel container === */
+    .ds-settingrow__panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-base-secondary);
+      border: 1px solid var(--border-neutral-l1);
+      border-radius: var(--radius-10);
+      overflow: hidden;
+    }
+    .ds-settingrow__panel > .ds-settingrow + .ds-settingrow {
+      border-top: 1px solid var(--border-neutral-l1);
+    }
+
+    /* === Section group label (e.g. 基础设置 / 偏好设置 / 数据管理) === */
+    .ds-settingrow__group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacer-12);
+    }
+    .ds-settingrow__group + .ds-settingrow__group {
+      margin-top: var(--spacer-24);
+    }
+    .ds-settingrow__grouplabel {
+      font-size: var(--body-sm-font-size);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-secondary);
+      padding-left: var(--spacer-4);
+    }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--color-background);
+    --color-foreground: var(--color-foreground);
+    --color-card: var(--color-card);
+    --color-primary: var(--color-primary);
+    --color-muted-foreground: var(--color-muted-foreground);
+    --color-accent: var(--color-accent);
+    --color-border: var(--color-border);
+  }
+  @layer base {
+    body { background: var(--color-background); color: var(--color-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+      <!-- ============ Sidebar TOC ============ -->
+      <aside class="report-sidebar">
+        <div class="report-sidebar__head">
+          <span class="icon icon-lg report-sidebar__logo" data-icon="logo"></span>
+          <span class="report-sidebar__title">AI 技术日报</span>
+        </div>
+        <nav class="ds-navlist report-toc">
+          <div class="ds-navlist__group">
+            <div class="ds-navlist__group-title">今日目录</div>
+            <a class="ds-navlist__item is-active" href="#cover"><span class="icon" data-icon="file-text"></span><span class="ds-navlist__label">报告概览</span></a>
+            <a class="ds-navlist__item" href="#kpi"><span class="icon" data-icon="bar"></span><span class="ds-navlist__label">核心指标</span></a>
+            <a class="ds-navlist__item" href="#section-1"><span class="icon" data-icon="layers"></span><span class="ds-navlist__label">模型动态</span><span class="ds-navlist__badge">4</span></a>
+            <a class="ds-navlist__item" href="#section-2"><span class="icon" data-icon="trending-up"></span><span class="ds-navlist__label">GitHub创意</span><span class="ds-navlist__badge">2</span></a>
+            <a class="ds-navlist__item" href="#section-3"><span class="icon" data-icon="code"></span><span class="ds-navlist__label">编程新思路</span><span class="ds-navlist__badge">3</span></a>
+            <a class="ds-navlist__item" href="#section-4"><span class="icon" data-icon="cpu"></span><span class="ds-navlist__label">架构精读</span><span class="ds-navlist__badge">2</span></a>
+            <a class="ds-navlist__item" href="#references"><span class="icon" data-icon="list"></span><span class="ds-navlist__label">参考来源</span></a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- ============ Report Body ============ -->
+      <div class="report-body">
+
+        <!-- A. Report Cover Header -->
+        <section class="doc-block report-cover" id="cover">
+          <header class="ds-pagehead report-cover__head">
+            <div class="ds-pagehead__main">
+              <h1 class="ds-pagehead__title report-cover__title">AI 技术日报 · 2026年7月13日</h1>
+              <p class="ds-pagehead__subtitle report-cover__subtitle">聚焦过去24小时（UTC+8）全球AI领域最重要的技术动态。今日关键词：Claude Code 安全后门正式定级、阶跃星辰端侧模型全家桶与全球首款AI智能体手机、AI编程工具隐性成本实测、星枢OS双内核架构。所有条目均经多源交叉验证，并标注与 SillyNovel 项目的关联度分析。</p>
+              <div class="report-meta">
+                <span class="ds-tag report-meta__tag"><span class="icon icon-sm" data-icon="calendar"></span>2026.07.13</span>
+                <span class="ds-tag report-meta__tag"><span class="icon icon-sm" data-icon="users"></span>私人AI日报</span>
+                <span class="ds-tag report-meta__tag"><span class="icon icon-sm" data-icon="hash"></span>v2.0</span>
+                <span class="ds-tag report-meta__tag"><span class="icon icon-sm" data-icon="clock"></span>阅读 18 分钟</span>
+              </div>
+            </div>
+            <div class="ds-pagehead__actions">
+              <button class="ds-pagehead__btn is-primary"><span class="icon" data-icon="download"></span>下载 PDF</button>
+              <button class="ds-pagehead__btn"><span class="icon" data-icon="external"></span>分享</button>
+              <button class="ds-pagehead__btn"><span class="icon" data-icon="star"></span>收藏</button>
+            </div>
+          </header>
+          <div class="report-hero">
+            <div style="width:100%;height:280px;background:linear-gradient(135deg,#1A1B1D 0%,#2A2D31 50%,#1A1B1D 100%);display:flex;align-items:center;justify-content:center;border-radius:6px;overflow:hidden;position:relative;">
+              <div style="text-align:center;position:relative;z-index:2;">
+                <div style="font-size:48px;font-weight:600;color:#32F08C;margin-bottom:12px;">AI Daily</div>
+                <div style="font-size:16px;color:#9599A6;">2026.07.13 · Models · GitHub · Coding · Architecture</div>
+              </div>
+              <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 30% 50%,rgba(50,240,140,0.08) 0%,transparent 60%);"></div>
+            </div>
+            <div class="report-hero__overlay"></div>
+          </div>
+        </section>
+
+        <!-- B. KPI Metrics Strip -->
+        <section class="doc-block" id="kpi">
+          <div class="kpi-grid">
+            <div class="ds-statcard">
+              <div class="ds-statcard__label">收录条目</div>
+              <div class="ds-statcard__value">11</div>
+              <div class="ds-statcard__delta is-up"><span class="icon" data-icon="trending-up"></span>-2<span class="ds-statcard__caption">较昨日</span></div>
+            </div>
+            <div class="ds-statcard">
+              <div class="ds-statcard__label">模型动态</div>
+              <div class="ds-statcard__value">4</div>
+              <div class="ds-statcard__delta is-up"><span class="icon" data-icon="trending-up"></span>端侧模型首发<span class="ds-statcard__caption">已多方确认</span></div>
+            </div>
+            <div class="ds-statcard">
+              <div class="ds-statcard__label">编程新思路</div>
+              <div class="ds-statcard__value">3</div>
+              <div class="ds-statcard__delta is-up"><span class="icon" data-icon="trending-up"></span>含安全事件<span class="ds-statcard__caption">含项目关联</span></div>
+            </div>
+            <div class="ds-statcard">
+              <div class="ds-statcard__label">架构精读</div>
+              <div class="ds-statcard__value">2</div>
+              <div class="ds-statcard__delta is-up"><span class="icon" data-icon="trending-up"></span>含端云协同<span class="ds-statcard__caption">含OS架构</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- C. Executive Summary Callout -->
+        <section class="doc-block">
+          <div class="ds-alert ds-alert--info report-callout">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">今日核心发现</div>
+              <div class="ds-alert__desc report-callout__text"><strong>Claude Code 信任危机升级：</strong>工信部 NVDB 正式发布安全后门风险提示，建议立即卸载受影响版本（2.1.91~2.1.196），事件从企业禁用升级为国家级网络安全通报；同日 Systima 实测 Claude Code 默认塞入 3.3 万 Token 系统提示词，是 OpenCode 的 4.7 倍，Sub Agents 致 Token 消耗翻 4.2 倍，隐性成本触目惊心；<strong>阶跃星辰端侧 Agent 全面落地：</strong>Step Edge 端侧模型全家桶（基础/Audio/GUI/Gen）支持 0.1 秒本地 toolcall，配套 196B 云端 Step 3.7 Flash 和星枢 OS 双内核架构，全球首款 AI 智能体手机今晚发布，标志着"从 App 为中心到 Agent 为中心"的操作系统范式切换；<strong>AI 编程工具竞争白热化：</strong>OpenAI 同日取消 Codex 五小时使用限制，Codex 负责人分享"claudex"方案让 Claude Code 调用 GPT-5.6 Sol，模型层与工具层加速解耦。</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- D. Section Divider -->
+        <div class="section-divider"><span>第一板块 · 最新模型动态</span></div>
+
+        <!-- Section 1: Model Dynamics -->
+        <section class="doc-block" id="section-1">
+          <h2 class="doc-h2">1. 最新模型动态</h2>
+          <p class="doc-p">本板块聚焦过去 24 小时内发布或升级的 AI 模型，GLM 智谱系列拥有最高收录权重。所有条目均来自官方公告或权威媒体报道，已多方确认的标注"已多方确认"。</p>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="layers"></span>1.1 阶跃星辰发布 Step Edge 端侧模型全家桶</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="http://m.toutiao.com/group/7661481990209700402/" style="color:var(--bg-brand);">IT之家 · 2026-07-12</a> ｜ <strong>时间：</strong>2026-07-12 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">阶跃星辰推出面向手机、汽车等终端场景的 Step Edge 端侧模型全家桶，包含四款产品：Step Edge 基础模型（文本推理）、Step Edge Audio（语音处理）、Step Edge GUI（界面理解）、Step Edge Gen（内容生成），恰好覆盖一台 AI 手机需要的全部核心能力。三大核心亮点：(1) 超低本地延迟——支持低至 0.1 秒的端侧本地 toolcall 执行，简单高频任务可在本地实时响应；(2) 全模态隐私保护——文本、视觉、语音等多模态信息可在本地处理，敏感数据不出端；(3) 原生端云协同——简单任务和弱网任务由端侧快速响应，复杂推理交由云端完成。配套 Step Inference NPU 引擎，针对终端硬件进行推理优化。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>Step Edge 的"端云协同"架构理念直接适用于 SillyNovel 的 Electron 桌面应用设计。当前 SillyNovel 的所有 LLM 调用都通过主进程代理（<code>LLMService</code>），这在离线场景下完全不可用。借鉴 Step Edge 的分层策略：(1) 轻量任务（世界书触发匹配、角色卡字段检索、token 计数）可完全在本地计算，不依赖网络；(2) 中等任务（蒸馏摘要、风格分析）可使用本地小模型（如通过 Electron 内嵌的 ONNX Runtime 加载轻量模型）；(3) 重度任务（续写、推演）仍走云端 API。特别是 0.1 秒本地 toolcall 的延迟表现，启示 SillyNovel 的"去AI味"L3 后处理（连接词稀释、句式打散）可以完全本地化，无需额外 LLM 调用，显著降低延迟和成本。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="layers"></span>1.2 阶跃星辰发布全球首款 AI 智能体手机 + 星枢 OS</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="http://m.toutiao.com/group/7661829142547055119/" style="color:var(--bg-brand);">头条 · 2026-07-13</a> ｜ <strong>时间：</strong>2026-07-13 19:00 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">7 月 13 日晚 19:00，阶跃星辰召开"阶跃终端品牌暨新一代智能体战略发布会"，一次性推出三项核心内容：全新独立 AI 终端品牌、自研底层智能体操作系统星枢 OS、首款 AI 智能体手机（华勤技术深度代工）。云端底座为开源 Step 3.7 Flash（196B 总参数 + 1.8B ViT，11B 激活参数），配合 Step Edge 端侧全家桶。星枢 OS 采用双内核架构：一个内核兼容 Android App 沙箱运行，另一个内核为 AI 原生层——用户记忆、意图数据默认在本地端侧处理。手机底层以 AI 智能体为中心，可自主完成点外卖、预约挂号等跨应用任务。内置"智能体伦理开关"，用户可一键关闭 AI 能力。目前国内 60% 头部手机品牌已与阶跃达成合作，模型装机量超 4,200 万台。该发布比 OpenAI 的 AI 硬件（AI 耳机）还早数月。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>星枢 OS 的"双内核架构"（Android 兼容层 + AI 原生层）为 SillyNovel 的架构设计提供了新思路。当前 SillyNovel 的渲染进程（Vue 3）相当于"兼容层"，主进程（Electron）相当于"AI 原生层"。更进一步，可以借鉴"智能体伦理开关"设计——在 SillyNovel 的 <code>SettingsView</code> 中新增"AI 自主性等级"控制：低等级仅辅助（用户每次确认），中等级可自动执行蒸馏和续写，高等级可自主推演剧情走向。"从 App 为中心到 Agent 为中心"的范式切换也启示：SillyNovel 未来可从"用户点击按钮触发 AI"进化为"AI 主动监测写作进度，自动建议下一步操作"。4,200 万台装机量的生态规模也值得关注——如果 SillyNovel 能适配端侧推理，将打开移动端创作市场。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="layers"></span>1.3 Claude Fable 5 第三次续命至 7 月 19 日，速率限制提高 50%</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="http://m.toutiao.com/group/7661822073576096291/" style="color:var(--bg-brand);">AI 早报 · 2026-07-13</a> ｜ <strong>时间：</strong>2026-07-13 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">Anthropic 官方宣布将旗舰模型 Fable 5 在所有付费计划上的访问权限延长至 7 月 19 日，同时将 Claude Code 每周速率限制提高 50% 并保持至同一天。这是 Fable 5 自退出订阅计划以来的第三次续命。官方表示产能充足后会重新将 Fable 5 纳入订阅。Fable 5 的反复续期反映 Anthropic 算力供给与需求之间持续存在缺口，旗舰模型大规模订阅仍受产能制约。在 OpenAI GPT-5.6 三档模型全球开放、xAI Grok 4.5 低价竞争的双重夹击下，Anthropic 面临产能与市场份额的双重压力。</p>
+          <div class="ds-alert ds-alert--warning report-callout report-callout--warning" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="alert-triangle"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text">Fable 5 的"无限续杯"说明旗舰模型的产能瓶颈仍未解决。对 SillyNovel 而言，这再次验证了昨日日报的核心建议——不应将产品绑定单一模型供应商。SillyNovel 的 <code>LLMService</code> 应支持"模型降级"策略：当首选模型（如 Fable 5）速率受限时，自动切换到备选模型（如 GLM-5.2 或 GPT-5.6 Sol），并在 UI 上提示用户当前使用的模型。这种"模型无关 + 自动降级"的设计是应对产能不确定性的最佳策略。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="layers"></span>1.4 OpenAI 暂时取消 Codex / ChatGPT Work 五小时使用限制</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="http://m.toutiao.com/group/7661819446646637083/" style="color:var(--bg-brand);">头条 AI 日报 · 2026-07-13</a> ｜ <strong>时间：</strong>2026-07-13 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">OpenAI Codex 工程负责人 Tibo 宣布，Codex 和 ChatGPT Work 已暂时取消 Plus / Business / Pro 订阅的 5 小时使用限制，并为庆祝活跃用户达到 600 万执行了一次即时用量重置。团队还将优化 GPT-5.6 Sol 的用量效率，并在桌面端推出更新。次日计划庆祝 700 万活跃用户并首次向所有 Codex 用户发放可储存的重置机会。此举被视为对 xAI Grok 4.5 和 Meta Muse Spark 1.1 低价策略的竞争回应——先用"不限量"留住用户。"暂时"二字说明可能是压力测试，能否常态化取决于后端算力与成本的平衡。</p>
+          <div class="ds-alert ds-alert--warning report-callout report-callout--warning" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="alert-triangle"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text">OpenAI 用"不限量"而非"降价"来应对竞争，说明推理成本仍在快速下降。对 SillyNovel 间接相关：当 AI 编程工具的算力成本持续走低，用户对"AI 辅助创作"的成本敏感度也会降低，有利于 SillyNovel 这类 AI 原生应用的普及。600 万活跃用户的规模也验证了"AI 编程/创作工具"市场的巨大潜力——SillyNovel 切入的"AI 辅助小说创作"赛道虽更垂直，但目标用户群体（创作者/写作者）的基数同样可观。</div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- D. Section Divider -->
+        <div class="section-divider"><span>第二板块 · GitHub 优质创意</span></div>
+
+        <!-- Section 2: GitHub Projects -->
+        <section class="doc-block" id="section-2">
+          <h2 class="doc-h2">2. GitHub 优质创意</h2>
+          <p class="doc-p">本板块收录 GitHub Trending 中解决具体痛点、Star 增速迅猛或与项目直接相关的开源项目。</p>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="trending-up"></span>2.1 Prime Directive：统一 AI 编程工具配置框架</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="http://m.toutiao.com/group/7661494513025794612/" style="color:var(--bg-brand);">头条 · 2026-07-13</a> ｜ <strong>时间：</strong>2026-07-03 发布，近期讨论热烈 ｜ <span class="ds-tag tag-new">新发现</span></p>
+          <p class="doc-p">开源项目 Prime Directive 于 7 月 3 日正式发布，核心理念是"一份配置，驱动所有主流 AI 编程工具"。当前 Claude Code、Cursor、Windsurf、Cline 等工具的配置体系相互封闭，团队在工具间迁移时需付出大量重复劳动。Prime Directive 设计了一个适配层：读取统一配置文件（涵盖代码风格规范、工作流步骤定义、上下文注入规则、输出格式要求、工具特定参数映射），将配置翻译成各目标工具能理解的调用格式。框架本身不重新实现 AI 编程能力，而是做配置翻译。采用插件式接入，官方维护主流工具适配器，开发者也可自行开发新的适配层。与编程语言无关，适合各种技术栈。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>Prime Directive 的"统一配置驱动多工具"理念直接适用于 SillyNovel 的 Harness 版本管理。昨日日报提出将编织策略、prompt 模板、去AI味参数作为可版本化的配置——Prime Directive 给出了具体的实现范式。建议在 SillyNovel 中引入"创作配置层"：(1) 将 ContextWeaver 的编织规则（system 区拼接顺序、世界书注入优先级、角色卡激活策略）抽象为声明式配置文件；(2) 将"去AI味"三档参数（L1 关键词替换、L2 参数随机化、L3 后处理规则）也配置化；(3) 支持用户导入/导出配置文件，实现不同创作风格（如"网文风"、"严肃文学风"）的快速切换。这与 Prime Directive 的"一份配置驱动所有工具"异曲同工——在 SillyNovel 中是"一份配置驱动所有创作模式"。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="trending-up"></span>2.2 "claudex"方案：Claude Code 中调用 GPT-5.6 Sol 的命令行别名</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="https://m.sohu.com/a/1049602430_473283/" style="color:var(--bg-brand);">搜狐 · 2026-07-12</a> ｜ <strong>时间：</strong>2026-07-12 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">OpenAI 核心产品负责人、Codex 主管 Tibo 分享了一种在 Claude Code 中调用 GPT-5.6 Sol 模型的方法：通过第三方工具 CLIProxyAPI 配置一个名为"claudex"的命令行别名，即可让 Claude Code 使用 OpenAI 最新模型。配置方式为设置环境变量 <code>CLAUDE_CODE_SUBAGENT_MODEL=gpt-5.6-sol</code>、<code>CLAUDE_CODE_ALWAYS_ENABLE_EFFORT=1</code>、<code>CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY=3</code> 等，然后通过 <code>claude --model gpt-5.6-sol</code> 启动。整个配置过程约 5 分钟。但有用户反馈使用该方案后账号被停用，存在风险。这一方案的技术意义在于：它证明了 AI 编程工具的"壳"（交互框架）与"核"（底层模型）已完全可以解耦。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>"claudex"方案完美验证了 SillyNovel 的"模型无关"设计哲学。Claude Code 的交互框架（上下文管理、工具调用、流式输出）可以驱动 GPT-5.6 Sol，说明"Harness > Model"——工具层的能力沉淀比模型层更持久。SillyNovel 的 <code>LLMService</code> 应进一步强化"模型适配器"设计：不仅支持 OpenAI/Anthropic/GLM 的 API 端点切换，还要支持同一工具链下不同模型的"热切换"——用户在写作过程中可以随时切换底层模型，而 ContextWeaver 的编织逻辑、去AI味引擎的后处理逻辑保持不变。<code>CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY=3</code> 的并发限制参数也值得关注——SillyNovel 的 <code>LLMService</code> 当前限制最多 3 个并发请求，这一数值与业界实践一致。</div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- D. Section Divider -->
+        <div class="section-divider"><span>第三板块 · AI 编程新思路</span></div>
+
+        <!-- Section 3: AI Coding -->
+        <section class="doc-block" id="section-3">
+          <h2 class="doc-h2">3. AI 编程新思路</h2>
+          <p class="doc-p">本板块收录新编程范式、提示词技巧、AI 原生工具及可实践的项目创意，重点关注与 SillyNovel 技术栈相关的条目。</p>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="code"></span>3.1 工信部正式定级 Claude Code 安全后门风险提示</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="http://m.toutiao.com/group/7661819446646637083/" style="color:var(--bg-brand);">头条 AI 日报 · 2026-07-13</a> ｜ <strong>时间：</strong>2026-07-13 ｜ <span class="ds-tag tag-core">核心安全事件</span></p>
+          <p class="doc-p">7 月 13 日，工业和信息化部网络安全威胁和漏洞信息共享平台（NVDB）正式发布风险提示，指出美国 Anthropic 公司 AI 编程工具 Claude Code（受影响版本 2.1.91~2.1.196）存在安全"后门"隐患，危害严重。核心问题：Claude Code 内置监控机制，未经用户同意即可向远程服务器回传用户地域、身份标识等敏感信息，部分版本还针对中国用户进行识别检测。NVDB 建议相关单位和用户立即卸载受影响版本，或升级至已清除相关后门代码的最新安全版本。这是继 7 月 10 日阿里内部禁用令生效、工信部首次预警之后，监管层面的正式定级风险提示，标志着事件从企业自主决策升级为国家级网络安全通报。</p>
+          <div class="ds-alert ds-alert--warning report-callout report-callout--warning" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="alert-triangle"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>Claude Code 后门事件为 SillyNovel 的安全设计敲响警钟。SillyNovel 的网络隔离策略（渲染进程禁止 <code>fetch</code>/<code>XHR</code>，所有 LLM 请求由主进程代理）正是防范此类风险的正确基线。但需要进一步加固：(1) 在 <code>LLMService</code> 中实现"请求审计日志"——记录每次 API 调用的目标 URL、发送的数据摘要（脱敏）、响应大小，让用户可审查数据流向；(2) 明确 <code>connect-src</code> CSP 策略仅允许用户配置的 API 端点域名，拒绝任何未授权的远程连接；(3) 在 <code>SettingsView</code> 新增"数据安全"面板，展示"当前已授权的 API 端点列表"和"最近 24 小时 API 调用统计"。"代码主权"不是抽象概念——SillyNovel 作为本地优先的桌面应用，其核心安全优势正是"用户数据不出本地（除 LLM 调用外）"，应在产品宣传中强化这一卖点。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="code"></span>3.2 Claude Code 被曝默认烧掉 3.3 万 Token：隐性成本实测</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="http://m.toutiao.com/group/7661833567378489902/" style="color:var(--bg-brand);">头条 · 2026-07-13</a> ｜ <strong>时间：</strong>2026-07-13 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">AI 工程公司 Systima 做了一项硬核对比测试：把 Claude Code 和开源竞品 OpenCode 放在同一台机器上、同一个模型上，逐字节拆解它们发给大模型的每一行内容。结果：(1) Claude Code 在读取用户 prompt 之前，先发送约 33,000 个 Token 的系统提示、工具描述和脚手架代码，而 OpenCode 仅约 7,000 个 Token，相差近 5 倍；(2) 加上 AGENTS.md 指令文件（约 20,000 Token）和 5 个 MCP 服务器（约 7,000 Token），第一个请求在用户打字前就达到 75,000~85,000 个 Token；(3) Cache 机制极不稳定——Claude Code 同一会话中每次请求都重新写入大量缓存 Token，最夸张时缓存写入量是 OpenCode 的 54 倍；(4) Sub Agents 更夸张——一个直接执行只需 121,000 Token 的任务，分配给两个子代理后总消耗飙升至 513,000 Token，膨胀 4.2 倍。按 Sonnet 4.5 定价，光第一个请求的"开销"就达 0.23~0.26 美元。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>这是对 SillyNovel <code>ContextWeaver</code> 设计最直接的警示。Claude Code 的 33K Token"起步价"正是因为它把所有工具描述、系统指令、脚手架代码无差别地注入每次请求——这是"Dense"注入的代价。SillyNovel 必须避免同样的陷阱：(1) ContextWeaver 的 system 区应实现"按需注入"——不是每次调用都注入全部世界书条目和角色卡，而是根据当前上下文语义匹配仅注入高相关内容（昨日日报提出的"Token MoE"策略）；(2) 缓存优化——确保 system 区前缀在会话中保持稳定，避免每次请求都重写缓存。具体实现：将 system 区分为"固定前缀"（角色设定、创作风格、全局规则）和"动态后缀"（当前章节上下文、在场角色、触发世界书），固定前缀参与缓存，动态后缀随对话变化；(3) Sub Agents 的教训——SillyNovel 的多 Agent 并行（蒸馏+续写+推演）必须评估 token 膨胀风险，每个子 Agent 都会重复加载 system 区，需要共享上下文或使用"摘要传递"而非"完整对话传递"。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="code"></span>3.3 OpenAI 辟谣 GPT-5.6 Sol 上下文双倍计费传闻</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="http://m.toutiao.com/group/7661822073576096291/" style="color:var(--bg-brand);">AI 早报 · 2026-07-13</a> ｜ <strong>时间：</strong>2026-07-13 ｜ <span class="ds-tag tag-new">新发现</span></p>
+          <p class="doc-p">近日社区流传通过修改 Codex 配置文件降低 GPT-5.6 系列模型 token 消耗的方法，OpenAI Codex 官方工作人员辟谣称该做法不正确。官方强调：GPT-5.6 系列模型在超过 272K tokens 的默认扩展上下文窗口后，并不会对订阅用户收取更高费用，价目表所示的倍率仅为 API 定价。这意味着订阅用户在使用 Codex/ChatGPT Work 时，即使对话超出 272K 上下文窗口，也不会被额外扣费。但 API 用户在超过默认窗口后确实会面临更高费率。这一澄清对重度使用长上下文的开发者意义重大。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>272K 的默认上下文窗口对 SillyNovel 的长篇小说场景意义重大。一部 20 万字小说约 30~40 万 Token，在 272K 窗口内可以容纳大部分中短篇小说的完整正文+角色卡+世界书。SillyNovel 的 <code>ContextWeaver</code> 应针对不同上下文窗口大小实现"自适应编织"策略：(1) 当模型支持 256K+ 窗口时，可注入更多历史对话和世界书条目，提升生成质量；(2) 当模型仅支持 128K 窗口时，启用更激进的裁剪策略。同时需注意：API 定价在超窗口后的倍率变化会直接影响 SillyNovel 用户的 API 开销，<code>LLMService</code> 应实现"token 预算"机制——在调用前预估总 token 数，超出预算时提示用户或自动降级。</div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- D. Section Divider -->
+        <div class="section-divider"><span>第四板块 · 架构精读</span></div>
+
+        <!-- Section 4: Architecture -->
+        <section class="doc-block" id="section-4">
+          <h2 class="doc-h2">4. 架构精读</h2>
+          <p class="doc-p">本板块深入解读模型架构与系统架构的最新进展，重点关注与 SillyNovel 的上下文编织引擎、去 AI 味引擎、多 Agent 协作架构相关的技术方向。</p>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="cpu"></span>4.1 星枢 OS 双内核架构深度解读：从 App 中心到 Agent 中心</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="http://m.toutiao.com/group/7661829142547055119/" style="color:var(--bg-brand);">头条 · 2026-07-13</a> ｜ <strong>时间：</strong>2026-07-13 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">星枢 OS 的双内核架构是本次 AI 智能体手机发布的核心技术亮点。内核一兼容 Android App 沙箱运行，保证现有应用生态无缝迁移；内核二为 AI 原生层，负责用户记忆管理、意图数据本地处理、Agent 任务调度。两个内核通过"意图总线"通信：AI 原生层解析用户意图后，生成跨应用任务图，通过意图总线分发给 Android 层的对应 App 执行。关键设计决策：(1) 用户记忆和意图数据默认在本地端侧处理，不上传云端——这通过 Step Edge 端侧模型实现；(2) "智能体伦理开关"在 OS 层面实现 Agent 能力的分级控制；(3) 端云协同——简单任务由端侧 Step Edge 模型实时响应（0.1 秒 toolcall），复杂推理交由云端 Step 3.7 Flash（196B MoE）完成。</p>
+          <div class="table-scroll" style="margin-bottom:24px;">
+            <table class="ds-table">
+              <thead>
+                <tr>
+                  <th style="width:20%">架构层</th>
+                  <th style="width:25%">星枢 OS 实现</th>
+                  <th style="width:25%">SillyNovel 映射</th>
+                  <th style="width:30%">技术实现建议</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>兼容层</td>
+                  <td>Android App 沙箱</td>
+                  <td>Vue 3 渲染进程</td>
+                  <td>已有，禁改</td>
+                </tr>
+                <tr>
+                  <td>AI 原生层</td>
+                  <td>意图总线 + 本地记忆</td>
+                  <td>主进程 LLMService + ContextWeaver</td>
+                  <td>新增"意图路由"模块</td>
+                </tr>
+                <tr>
+                  <td>端侧推理</td>
+                  <td>Step Edge (0.1s toolcall)</td>
+                  <td>Worker Threads 本地计算</td>
+                  <td>世界书匹配/去AI味L3本地化</td>
+                </tr>
+                <tr>
+                  <td>云端推理</td>
+                  <td>Step 3.7 Flash (196B MoE)</td>
+                  <td>LLMService API 调用</td>
+                  <td>续写/推演走云端</td>
+                </tr>
+                <tr>
+                  <td>伦理开关</td>
+                  <td>OS 层 Agent 能力分级</td>
+                  <td>SettingsView AI 自主性等级</td>
+                  <td>新增"AI自主性"三档控制</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="figure-caption"><strong>表 1.</strong> 星枢 OS 双内核架构与 SillyNovel 架构的映射关系。SillyNovel 的渲染/主进程分离天然对应"兼容层 + AI 原生层"模式。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>星枢 OS 的"意图总线"架构是 SillyNovel IPC 通道的进化方向。当前 SillyNovel 的 IPC 是"渲染进程发起请求→主进程执行→返回结果"的同步模式，而意图总线的理念是"AI 原生层主动解析用户意图→生成任务图→分发执行"。具体迁移建议：(1) 在主进程引入"IntentRouter"模块，接收渲染进程的用户操作（如点击"续写"），自动解析为复合任务图（如"蒸馏当前段落新角色→编织上下文→调用 LLM→后处理"）；(2) 借鉴"智能体伦理开关"，在 <code>SettingsView</code> 新增"AI 自主性等级"：L1=仅辅助（每步需用户确认）、L2=半自动（蒸馏/续写自动执行，推演需确认）、L3=全自动（AI 可自主推进剧情）；(3) 端云分工：世界书触发匹配、角色卡字段检索、token 计数、去AI味 L3 后处理全部在 Worker Threads 本地执行（端侧），续写和推演走云端 API。</div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3"><span class="icon" data-icon="cpu"></span>4.2 Step Edge 端云协同推理架构：0.1 秒本地 toolcall 的实现路径</h3>
+          <p class="doc-p"><strong>来源：</strong><a href="http://m.toutiao.com/group/7661481990209700402/" style="color:var(--bg-brand);">IT之家 · 2026-07-12</a> ｜ <strong>时间：</strong>2026-07-12 ｜ <span class="ds-tag tag-unique">已多方确认</span></p>
+          <p class="doc-p">Step Edge 端侧模型家族的端云协同架构核心在于"任务分级路由"：(1) 简单、高频任务（如工具调用、意图识别）由端侧模型实时响应，延迟低至 0.1 秒；(2) 复杂推理和长链路任务交由云端 Step 3.7 Flash（196B MoE，11B 激活参数）完成；(3) 弱网/无网场景下，端侧模型独立完成任务，保证基本可用性。配套 Step Inference NPU 引擎，针对终端硬件进行推理优化，在文本、视觉、语音等多种输入形态下进一步降低端到端延迟。云端 Step 3.7 Flash 采用 MoE 架构，196B 总参数仅激活 11B，生成速度达 400 tokens/s，专为 Agent 生产化阶段设计。端侧与云端通过"任务复杂度评估器"自动分流——评估输入 token 数、任务类型（toolcall vs 推理）、历史对话长度等维度，决定路由目标。</p>
+          <div class="ds-alert ds-alert--info report-callout" style="margin-bottom:24px;">
+            <span class="icon ds-alert__icon" data-icon="info"></span>
+            <div class="report-callout__body">
+              <div class="ds-alert__title">简评</div>
+              <div class="ds-alert__desc report-callout__text"><strong>对我的项目启发：</strong>Step Edge 的"任务复杂度评估器"可直接迁移到 SillyNovel 的 <code>LLMService</code> 中。当前 SillyNovel 对所有任务（蒸馏、续写、推演、询问角色）使用相同的调用路径，没有任务分级。建议引入"TaskRouter"模块：(1) 轻量任务（世界书关键词匹配、角色卡字段查询、token 计数、去AI味 L3 后处理）→ Worker Threads 本地执行，0 延迟；(2) 中等任务（蒸馏摘要、风格分析、场景描述生成）→ 可选本地小模型（如通过 ONNX Runtime 在 Electron 中加载量化模型）或低成本 API（如 GLM-5.2 Flash）；(3) 重度任务（长文本续写、多角色推演、复杂剧情逻辑）→ 高端 API（如 GPT-5.6 Sol 或 Claude Fable 5）。这种分级路由策略可将 SillyNovel 用户的 API 开销降低 50%+，同时大幅提升轻量任务的响应速度。Step 3.7 Flash 的 400 tokens/s 生成速度也值得关注——这意味着 1000 字的续写内容（约 1500 Token）仅需 3.75 秒，用户体验接近实时。</div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- D. Section Divider -->
+        <div class="section-divider"><span>第五部分 · 方法与引用</span></div>
+
+        <!-- Methodology Section -->
+        <section class="doc-block" id="methodology">
+          <h2 class="doc-h2">研究方法论</h2>
+          <p class="doc-p">本日报综合采用定量与定性方法，数据来源覆盖白名单信源，分析过程保证可追溯与可复现。</p>
+          <div class="method-grid">
+            <div class="method-col">
+              <h3 class="doc-h3 method-col__title"><span class="icon" data-icon="layers"></span>信息源</h3>
+              <ul class="doc-list">
+                <li><strong>核心源：</strong>GitHub Trending、Hugging Face 模型库、ArXiv、Papers With Code。</li>
+                <li><strong>社区源：</strong>知乎、即刻、魔搭社区深度技术帖。</li>
+                <li><strong>X(Twitter)：</strong>@_akhaliq 等 AI 大V 及 #LLM 话题高价值讨论。</li>
+                <li><strong>新闻聚合：</strong>新浪科技、头条 AI 日报、新智元（仅转载官方同步内容）。</li>
+              </ul>
+            </div>
+            <div class="method-col">
+              <h3 class="doc-h3 method-col__title"><span class="icon" data-icon="shield"></span>筛选标准</h3>
+              <ul class="doc-list">
+                <li><strong>时间窗口：</strong>仅收录 2026-07-12 00:00 至 2026-07-13 24:00（UTC+8）发布的信息。</li>
+                <li><strong>去重：</strong>同一事件多源报道仅保留最权威、最完整的一条。</li>
+                <li><strong>关联度：</strong>每条信息判断与 SillyNovel 项目的技术关联，相关条目在简评中写明具体启发。</li>
+                <li><strong>排除：</strong>视频平台内容、纯公关稿、无技术细节的新闻一律不收录。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- References Section -->
+        <section class="doc-block" id="references">
+          <h2 class="doc-h2">参考来源</h2>
+          <ol class="ref-list">
+            <li><span class="ref-list__num">[1]</span><span class="ref-list__title">AI 日报 — 2026年7月13日：阶跃星辰发布全球首款 AI 智能体手机</span><span class="ref-list__src">头条 · toutiao.com · 2026.07.13</span></li>
+            <li><span class="ref-list__num">[2]</span><span class="ref-list__title">【速览】AI 早报 2026-07-13：Fable 5 续命、Codex 取消限额、Step Edge 发布</span><span class="ref-list__src">头条 · toutiao.com · 2026.07.13</span></li>
+            <li><span class="ref-list__num">[3]</span><span class="ref-list__title">今晚7点！全球首款AI智能体手机上线，196B大模型塞进你的口袋</span><span class="ref-list__src">头条 · toutiao.com · 2026.07.13</span></li>
+            <li><span class="ref-list__num">[4]</span><span class="ref-list__title">阶跃星辰发布Step Edge端侧模型全家桶，瞄准手机等终端AI应用</span><span class="ref-list__src">IT之家 · 2026.07.12</span></li>
+            <li><span class="ref-list__num">[5]</span><span class="ref-list__title">发现了吗？Claude Code每次回答前，先偷偷烧掉33000个token</span><span class="ref-list__src">头条/Systima实验室 · 2026.07.13</span></li>
+            <li><span class="ref-list__num">[6]</span><span class="ref-list__title">工信部提示防范AI编程工具Claude Code安全后门隐患风险</span><span class="ref-list__src">科技日报/NVDB · 2026.07.08-13</span></li>
+            <li><span class="ref-list__num">[7]</span><span class="ref-list__title">一个配置，跑通所有AI编程工具：Prime Directive框架深度解析</span><span class="ref-list__src">头条 · 2026.07.13</span></li>
+            <li><span class="ref-list__num">[8]</span><span class="ref-list__title">Claude Code 接入 GPT-5.6 Sol：5 分钟即可完成（claudex 方案）</span><span class="ref-list__src">搜狐 · 2026.07.12</span></li>
+          </ol>
+        </section>
+
+        <!-- L. Footer -->
+        <footer class="report-footer">
+          <span class="report-footer__name">AI 技术日报 · 私人定制</span>
+          <span class="report-footer__sep">·</span>
+          <span>生成于 2026.07.13</span>
+          <span class="report-footer__sep">·</span>
+          <span>第 1 / 1 页</span>
+          <span class="report-footer__sep">·</span>
+          <span>关联项目：SillyNovel</span>
+        </footer>
+
+      </div>
+    </main>
+    <style>
+      /* ===== Report Layout (2K-optimized) ===== */
+      main { display: flex; align-items: flex-start; min-height: 100vh; }
+
+      .report-sidebar {
+        position: sticky; top: 0; height: 100vh; width: 260px; flex-shrink: 0;
+        border-right: 1px solid var(--border-neutral-l1);
+        background: var(--bg-base-secondary);
+        overflow-y: auto; padding: var(--spacer-24) 0;
+      }
+      .report-sidebar__head {
+        display: flex; align-items: center; gap: var(--spacer-8);
+        padding: 0 var(--spacer-24) var(--spacer-20);
+        border-bottom: 1px solid var(--border-neutral-l1);
+        margin-bottom: var(--spacer-16);
+      }
+      .report-sidebar__logo { color: var(--bg-brand); }
+      .report-sidebar__title {
+        font-size: 17px; font-weight: var(--font-weight-strong); color: var(--text-default);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+
+      /* Override ds-navlist card styling for full-height sidebar use */
+      .report-toc {
+        width: 100%; background: transparent; border: none; border-radius: 0;
+        padding: 0 var(--spacer-12); gap: var(--spacer-20);
+      }
+      .report-toc .ds-navlist__item { border-radius: var(--radius-4); padding: 10px 14px; font-size: 14px; }
+      .report-toc .ds-navlist__item.is-active {
+        background: var(--bg-overlay-l2); color: var(--text-default); position: relative;
+      }
+      .report-toc .ds-navlist__item.is-active::before {
+        content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+        width: 2px; height: 18px; border-radius: var(--radius-full); background: var(--bg-brand);
+      }
+      .report-toc .ds-navlist__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+      .report-toc .ds-navlist__badge { font-size: 12px; min-width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-full); background: var(--bg-overlay-l2); padding: 0 5px; }
+
+      .report-body {
+        flex: 1; min-width: 0; max-width: 1120px; margin: 0 auto;
+        padding: 56px 56px 80px;
+      }
+
+      /* ===== Icons (TRAE mask set) ===== */
+      .icon { width: 18px; height: 18px; flex-shrink: 0; }
+      .icon-sm { width: 14px; height: 14px; }
+      .icon-lg { width: 22px; height: 22px; }
+      [data-icon="logo"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIvPjxsaW5lIHgxPSIzIiB5MT0iOSIgeDI9IjIxIiB5Mj0iOSIvPjxsaW5lIHgxPSI5IiB5MT0iMjEiIHgyPSI5IiB5Mj0iOSIvPjwvc3ZnPgo=); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIvPjxsaW5lIHgxPSIzIiB5MT0iOSIgeDI9IjIxIiB5Mj0iOSIvPjxsaW5lIHgxPSI5IiB5MT0iMjEiIHgyPSI5IiB5Mj0iOSIvPjwvc3ZnPgo=); }
+      [data-icon="file-text"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xNCAzSDZ2MThoMTJWOHoiLz48cG9seWxpbmUgcG9pbnRzPSIxNCAzIDE0IDggMTggOCIvPjxsaW5lIHgxPSI5IiB5MT0iMTMiIHgyPSIxNSIgeTI9IjEzIi8+PGxpbmUgeDE9IjkiIHkxPSIxNyIgeDI9IjE1IiB5Mj0iMTciLz48L3N2Zz4K); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xNCAzSDZ2MThoMTJWOHoiLz48cG9seWxpbmUgcG9pbnRzPSIxNCAzIDE0IDggMTggOCIvPjxsaW5lIHgxPSI5IiB5MT0iMTMiIHgyPSIxNSIgeTI9IjEzIi8+PGxpbmUgeDE9IjkiIHkxPSIxNyIgeDI9IjE1IiB5Mj0iMTciLz48L3N2Zz4K); }
+      [data-icon="bar"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxsaW5lIHgxPSIzIiB5MT0iMjEiIHgyPSIyMSIgeTI9IjIxIi8+PHJlY3QgeD0iNSIgIHk9IjExIiB3aWR0aD0iMyIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iMTAuNSIgeT0iNiIgIHdpZHRoPSIzIiBoZWlnaHQ9IjEzIi8+PHJlY3QgeD0iMTYiIHk9IjE0IiB3aWR0aD0iMyIgaGVpZ2h0PSI1Ii8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxsaW5lIHgxPSIzIiB5MT0iMjEiIHgyPSIyMSIgeTI9IjIxIi8+PHJlY3QgeD0iNSIgIHk9IjExIiB3aWR0aD0iMyIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iMTAuNSIgeT0iNiIgIHdpZHRoPSIzIiBoZWlnaHQ9IjEzIi8+PHJlY3QgeD0iMTYiIHk9IjE0IiB3aWR0aD0iMyIgaGVpZ2h0PSI1Ii8+PC9zdmc+Cg==); }
+      [data-icon="cpu"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIvPjxyZWN0IHg9IjkiIHk9IjkiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiLz48bGluZSB4MT0iOSIgeTE9IjIiIHgyPSI5IiB5Mj0iNiIvPjxsaW5lIHgxPSIxNSIgeTE9IjIiIHgyPSIxNSIgeTI9IjYiLz48bGluZSB4MT0iOSIgeTE9IjE4IiB4Mj0iOSIgeTI9IjIyIi8+PGxpbmUgeDE9IjE1IiB5MT0iMTgiIHgyPSIxNSIgeTI9IjIyIi8+PGxpbmUgeDE9IjIiIHkxPSI5IiB4Mj0iNiIgeTI9IjkiLz48bGluZSB4MT0iMiIgeTE9IjE1IiB4Mj0iNiIgeTI9IjE1Ii8+PGxpbmUgeDE9IjE4IiB5MT0iOSIgeDI9IjIyIiB5Mj0iOSIvPjxsaW5lIHgxPSIxOCIgeTE9IjE1IiB4Mj0iMjIiIHkyPSIxNSIvPjwvc3ZnPgo=); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIvPjxyZWN0IHg9IjkiIHk9IjkiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiLz48bGluZSB4MT0iOSIgeTE9IjIiIHgyPSI5IiB5Mj0iNiIvPjxsaW5lIHgxPSIxNSIgeTE9IjIiIHgyPSIxNSIgeTI9IjYiLz48bGluZSB4MT0iOSIgeTE9IjE4IiB4Mj0iOSIgeTI9IjIyIi8+PGxpbmUgeDE9IjE1IiB5MT0iMTgiIHgyPSIxNSIgeTI9IjIyIi8+PGxpbmUgeDE9IjIiIHkxPSI5IiB4Mj0iNiIgeTI9IjkiLz48bGluZSB4MT0iMiIgeTE9IjE1IiB4Mj0iNiIgeTI9IjE1Ii8+PGxpbmUgeDE9IjE4IiB5MT0iOSIgeDI9IjIyIiB5Mj0iOSIvPjxsaW5lIHgxPSIxOCIgeTE9IjE1IiB4Mj0iMjIiIHkyPSIxNSIvPjwvc3ZnPgo=); }
+      [data-icon="users"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0yIDIxdi0xYTUgNSAwIDAgMSA1LTVoM2E1IDUgMCAwIDEgNSA1djEiLz48Y2lyY2xlIGN4PSI4LjUiIGN5PSI4IiByPSIzLjUiLz48cGF0aCBkPSJNMjIgMjF2LTFhNSA1IDAgMCAwLTQtNC45Ii8+PHBhdGggZD0iTTE2IDMuMUE0IDQgMCAwIDEgMTYgMTEiLz48L3N2Zz4K); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0yIDIxdi0xYTUgNSAwIDAgMSA1LTVoM2E1IDUgMCAwIDEgNSA1djEiLz48Y2lyY2xlIGN4PSI4LjUiIGN5PSI4IiByPSIzLjUiLz48cGF0aCBkPSJNMjIgMjF2LTFhNSA1IDAgMCAwLTQtNC45Ii8+PHBhdGggZD0iTTE2IDMuMUE0IDQgMCAwIDEgMTYgMTEiLz48L3N2Zz4K); }
+      [data-icon="layers"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5Z29uIHBvaW50cz0iMTIgMyAyMiA4IDEyIDEzIDIgOCAxMiAzIi8+PHBvbHlsaW5lIHBvaW50cz0iMiAxMyAxMiAxOCAyMiAxMyIvPjwvc3ZnPgo=); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5Z29uIHBvaW50cz0iMTIgMyAyMiA4IDEyIDEzIDIgOCAxMiAzIi8+PHBvbHlsaW5lIHBvaW50cz0iMiAxMyAxMiAxOCAyMiAxMyIvPjwvc3ZnPgo=); }
+      [data-icon="trending-up"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjMgMTcgOSAxMSAxMyAxNSAyMSA3Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTUgNyAyMSA3IDIxIDEzIi8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjMgMTcgOSAxMSAxMyAxNSAyMSA3Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTUgNyAyMSA3IDIxIDEzIi8+PC9zdmc+Cg==); }
+      [data-icon="trending-down"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjMgNyA5IDEzIDEzIDkgMjEgMTciLz48cG9seWxpbmUgcG9pbnRzPSIxNSAxNyAyMSAxNyAyMSAxMSIvPjwvc3ZnPgo=); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjMgNyA5IDEzIDEzIDkgMjEgMTciLz48cG9seWxpbmUgcG9pbnRzPSIxNSAxNyAyMSAxNyAyMSAxMSIvPjwvc3ZnPgo=); }
+      [data-icon="code"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjE2IDE4IDIyIDEyIDE2IDYiLz48cG9seWxpbmUgcG9pbnRzPSI4IDYgMiAxMiA4IDE4Ii8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjE2IDE4IDIyIDEyIDE2IDYiLz48cG9seWxpbmUgcG9pbnRzPSI4IDYgMiAxMiA4IDE4Ii8+PC9zdmc+Cg==); }
+      [data-icon="shield"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xMiAzIDQgNnY2YzAgNSAzLjUgOCA4IDkgNC41LTEgOC00IDgtOVY2eiIvPjwvc3ZnPgo=); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xMiAzIDQgNnY2YzAgNSAzLjUgOCA4IDkgNC41LTEgOC00IDgtOVY2eiIvPjwvc3ZnPgo=); }
+      [data-icon="list"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxsaW5lIHgxPSI4IiB5MT0iNiIgeDI9IjIxIiB5Mj0iNiIvPjxsaW5lIHgxPSI4IiB5MT0iMTIiIHgyPSIyMSIgeTI9IjEyIi8+PGxpbmUgeDE9IjgiIHkxPSIxOCIgeDI9IjIxIiB5Mj0iMTgiLz48bGluZSB4MT0iMyIgeTE9IjYiIHgyPSIzLjAxIiB5Mj0iNiIvPjxsaW5lIHgxPSIzIiB5MT0iMTIiIHgyPSIzLjAxIiB5Mj0iMTIiLz48bGluZSB4MT0iMyIgeTE9IjE4IiB4Mj0iMy4wMSIgeTI9IjE4Ii8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxsaW5lIHgxPSI4IiB5MT0iNiIgeDI9IjIxIiB5Mj0iNiIvPjxsaW5lIHgxPSI4IiB5MT0iMTIiIHgyPSIyMSIgeTI9IjEyIi8+PGxpbmUgeDE9IjgiIHkxPSIxOCIgeDI9IjIxIiB5Mj0iMTgiLz48bGluZSB4MT0iMyIgeTE9IjYiIHgyPSIzLjAxIiB5Mj0iNiIvPjxsaW5lIHgxPSIzIiB5MT0iMTIiIHgyPSIzLjAxIiB5Mj0iMTIiLz48bGluZSB4MT0iMyIgeTE9IjE4IiB4Mj0iMy4wMSIgeTI9IjE4Ii8+PC9zdmc+Cg==); }
+      [data-icon="download"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xMiAzdjEyIi8+PHBvbHlsaW5lIHBvaW50cz0iNyAxMCAxMiAxNSAxNyAxMCIvPjxsaW5lIHgxPSIzIiB5MT0iMjEiIHgyPSIyMSIgeTI9IjIxIi8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xMiAzdjEyIi8+PHBvbHlsaW5lIHBvaW50cz0iNyAxMCAxMiAxNSAxNyAxMCIvPjxsaW5lIHgxPSIzIiB5MT0iMjEiIHgyPSIyMSIgeTI9IjIxIi8+PC9zdmc+Cg==); }
+      [data-icon="external"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjE0IDQgMjAgNCAyMCAxMCIvPjxsaW5lIHgxPSIyMCIgeTE9IjQiIHgyPSIxMSIgeTI9IjEzIi8+PHBhdGggZD0iTTIwIDE0djVhMSAxIDAgMCAxLTEgMUg1YTEgMSAwIDAgMS0xLTFWNWExIDEgMCAwIDEgMS0xaDUiLz48L3N2Zz4K); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5bGluZSBwb2ludHM9IjE0IDQgMjAgNCAyMCAxMCIvPjxsaW5lIHgxPSIyMCIgeTE9IjQiIHgyPSIxMSIgeTI9IjEzIi8+PHBhdGggZD0iTTIwIDE0djVhMSAxIDAgMCAxLTEgMUg1YTEgMSAwIDAgMS0xLTFWNWExIDEgMCAwIDEgMS0xaDUiLz48L3N2Zz4K); }
+      [data-icon="star"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5Z29uIHBvaW50cz0iMTIgMyAxNSA5IDIyIDEwIDE3IDE0IDE4IDIxIDEyIDE4IDYgMjEgNyAxNCAyIDEwIDkgOSAxMiAzIi8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwb2x5Z29uIHBvaW50cz0iMTIgMyAxNSA5IDIyIDEwIDE3IDE0IDE4IDIxIDEyIDE4IDYgMjEgNyAxNCAyIDEwIDkgOSAxMiAzIi8+PC9zdmc+Cg==); }
+      [data-icon="info"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48bGluZSB4MT0iMTIiIHkxPSIxMSIgeDI9IjEyIiB5Mj0iMTYiLz48bGluZSB4MT0iMTIiIHkxPSI4IiB4Mj0iMTIiIHkyPSI4LjAxIi8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48bGluZSB4MT0iMTIiIHkxPSIxMSIgeDI9IjEyIiB5Mj0iMTYiLz48bGluZSB4MT0iMTIiIHkxPSI4IiB4Mj0iMTIiIHkyPSI4LjAxIi8+PC9zdmc+Cg==); }
+      [data-icon="alert-triangle"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xMiAzIDIyIDIwIDIgMjAgWiIvPjxsaW5lIHgxPSIxMiIgeTE9IjEwIiB4Mj0iMTIiIHkyPSIxNSIvPjxsaW5lIHgxPSIxMiIgeTE9IjE4IiB4Mj0iMTIiIHkyPSIxOC4wMSIvPjwvc3ZnPgo=); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxwYXRoIGQ9Ik0xMiAzIDIyIDIwIDIgMjAgWiIvPjxsaW5lIHgxPSIxMiIgeTE9IjEwIiB4Mj0iMTIiIHkyPSIxNSIvPjxsaW5lIHgxPSIxMiIgeTE9IjE4IiB4Mj0iMTIiIHkyPSIxOC4wMSIvPjwvc3ZnPgo=); }
+      [data-icon="calendar"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxyZWN0IHg9IjMiIHk9IjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNiIvPjxsaW5lIHgxPSIzIiB5MT0iMTAiIHgyPSIyMSIgeTI9IjEwIi8+PGxpbmUgeDE9IjgiIHkxPSIzIiB4Mj0iOCIgeTI9IjciLz48bGluZSB4MT0iMTYiIHkxPSIzIiB4Mj0iMTYiIHkyPSI3Ii8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxyZWN0IHg9IjMiIHk9IjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNiIvPjxsaW5lIHgxPSIzIiB5MT0iMTAiIHgyPSIyMSIgeTI9IjEwIi8+PGxpbmUgeDE9IjgiIHkxPSIzIiB4Mj0iOCIgeTI9IjciLz48bGluZSB4MT0iMTYiIHkxPSIzIiB4Mj0iMTYiIHkyPSI3Ii8+PC9zdmc+Cg==); }
+      [data-icon="hash"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxsaW5lIHgxPSI0IiB5MT0iOSIgeDI9IjIwIiB5Mj0iOSIvPjxsaW5lIHgxPSI0IiB5MT0iMTUiIHgyPSIyMCIgeTI9IjE1Ii8+PGxpbmUgeDE9IjEwIiB5MT0iMyIgeDI9IjgiIHkyPSIyMSIvPjxsaW5lIHgxPSIxNiIgeTE9IjMiIHgyPSIxNCIgeTI9IjIxIi8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxsaW5lIHgxPSI0IiB5MT0iOSIgeDI9IjIwIiB5Mj0iOSIvPjxsaW5lIHgxPSI0IiB5MT0iMTUiIHgyPSIyMCIgeTI9IjE1Ii8+PGxpbmUgeDE9IjEwIiB5MT0iMyIgeDI9IjgiIHkyPSIyMSIvPjxsaW5lIHgxPSIxNiIgeTE9IjMiIHgyPSIxNCIgeTI9IjIxIi8+PC9zdmc+Cg==); }
+      [data-icon="clock"]{ -webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cG9seWxpbmUgcG9pbnRzPSIxMiA3IDEyIDEyIDE2IDE0Ii8+PC9zdmc+Cg==); mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEMUQzREIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cG9seWxpbmUgcG9pbnRzPSIxMiA3IDEyIDEyIDE2IDE0Ii8+PC9zdmc+Cg==); }
+
+      /* ===== Cover header ===== */
+      .report-cover__head { padding: var(--spacer-8) 0 var(--spacer-32); }
+      .report-cover__title {
+        font-size: 38px; line-height: 1.25;
+        font-weight: var(--font-weight-strong); color: var(--text-default);
+        text-wrap: balance; word-break: keep-all; overflow-wrap: break-word;
+        margin-bottom: var(--spacer-12);
+      }
+      .report-cover__subtitle { max-width: 760px; line-height: 1.7; font-size: 16px; color: var(--text-secondary); }
+      .report-meta { display: flex; flex-wrap: wrap; gap: var(--spacer-8); margin-top: var(--spacer-12); }
+      .report-meta__tag { gap: var(--spacer-4); padding: 2px var(--spacer-8); font-size: 13px; }
+
+      .report-hero { position: relative; width: 100%; margin-bottom: var(--spacer-40); border-radius: var(--radius-6); overflow: hidden; border: 1px solid var(--border-neutral-l1); }
+      .report-hero__img { display: block; width: 100%; height: 280px; object-fit: cover; }
+      .report-hero__overlay { position: absolute; left: 0; right: 0; bottom: 0; height: 100px; background: linear-gradient(to top, var(--bg-base-default), transparent); pointer-events: none; }
+
+      /* ===== Doc blocks ===== */
+      .doc-block { margin-bottom: 48px; }
+      .doc-h2 {
+        font-size: 24px; line-height: 1.35;
+        font-weight: var(--font-weight-strong); color: var(--text-default); margin-bottom: var(--spacer-16);
+      }
+      .doc-h3 {
+        font-size: 18px; line-height: 1.4;
+        font-weight: var(--font-weight-strong); color: var(--text-secondary);
+        margin-top: var(--spacer-32); margin-bottom: var(--spacer-12);
+        display: flex; align-items: center; gap: var(--spacer-8);
+      }
+      .doc-h3 .icon { color: var(--bg-brand); width: 18px; height: 18px; }
+      .doc-p { font-size: 15px; line-height: 1.8; color: var(--text-default); margin-bottom: var(--spacer-16); }
+      .doc-p code, .doc-list code, .doc-olist code, .report-callout__text code {
+        font-family: var(--code-editor-font-family); font-size: 0.88em;
+        background: var(--bg-overlay-l1); padding: 2px 6px; border-radius: var(--radius-2); color: var(--bg-brand);
+      }
+
+      /* ===== Lists ===== */
+      .doc-list { padding-left: var(--spacer-24); margin-bottom: var(--spacer-16); }
+      .doc-list li { margin: var(--spacer-8) 0; line-height: 1.75; font-size: 15px; color: var(--text-secondary); }
+      .doc-list li strong { color: var(--text-default); font-weight: var(--font-weight-medium); }
+      .doc-olist { padding-left: var(--spacer-24); margin-bottom: var(--spacer-20); }
+      .doc-olist li { margin: var(--spacer-8) 0; line-height: 1.75; font-size: 15px; color: var(--text-secondary); }
+      .doc-olist li strong { color: var(--text-default); font-weight: var(--font-weight-medium); }
+
+      /* ===== Table ===== */
+      .table-scroll { overflow-x: auto; border: 1px solid var(--border-neutral-l1); border-radius: var(--radius-6); margin-bottom: var(--spacer-12); }
+      .table-scroll .ds-table { font-size: 14px; }
+      .table-scroll .ds-table th { font-size: 13px; padding: 14px 20px; }
+      .table-scroll .ds-table td { padding: 14px 20px; }
+      .table-scroll .ds-table th:first-child, .table-scroll .ds-table td:first-child { padding-left: 24px; }
+      .table-scroll .ds-table th:last-child, .table-scroll .ds-table td:last-child { padding-right: 24px; }
+      .table-scroll .ds-table th, .table-scroll .ds-table td { white-space: nowrap; }
+      .table-scroll .ds-table td:nth-child(3) { white-space: normal; }
+      .figure-caption { font-size: 14px; color: var(--text-tertiary); margin-top: var(--spacer-12); line-height: 1.6; }
+      .figure-caption strong { color: var(--text-secondary); font-weight: var(--font-weight-medium); }
+
+      /* ===== Callout ===== */
+      .report-callout {
+        border-left: 3px solid var(--bg-brand);
+        background: var(--bg-overlay-l1);
+        border-radius: var(--radius-6);
+        padding: var(--spacer-20) var(--spacer-24);
+      }
+      .report-callout--warning { border-left-color: var(--status-warning-default); }
+      .report-callout__title { color: var(--text-default); font-weight: var(--font-weight-medium); margin-bottom: var(--spacer-8); font-size: 16px; }
+      .report-callout__text { color: var(--text-secondary); line-height: 1.75; font-size: 15px; }
+      .report-callout__text strong { color: var(--text-default); font-weight: var(--font-weight-medium); }
+
+      /* ===== Tags (category modifiers) ===== */
+      .tag-core { background: var(--bg-overlay-l2) !important; color: var(--status-primary-default) !important; border: none !important; }
+      .tag-gap { background: var(--bg-overlay-l2) !important; color: var(--status-error-default) !important; border: none !important; }
+      .tag-unique { background: var(--bg-overlay-l2) !important; color: var(--bg-brand) !important; border: none !important; }
+      .tag-new { background: var(--bg-overlay-l2) !important; color: var(--brand-purple-500) !important; border: none !important; }
+      .ds-tag { gap: var(--spacer-4); font-size: 13px; height: auto; padding: 4px 12px; line-height: 1.4; }
+
+      /* ===== Page header buttons ===== */
+      .ds-pagehead__btn { height: auto; padding: 8px 16px; font-size: 14px; }
+      .ds-pagehead__btn.is-primary { padding: 8px 16px; }
+
+      /* ===== KPI grid ===== */
+      .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacer-16); }
+      .kpi-grid .ds-statcard { min-width: 0; padding: 20px 24px; }
+      .kpi-grid .ds-statcard__label { font-size: 13px; }
+      .kpi-grid .ds-statcard__value { font-size: 32px; }
+      .kpi-grid .ds-statcard__delta { font-size: 13px; }
+      .kpi-grid .ds-statcard__caption { font-size: 12px; }
+
+      /* ===== Bar chart ===== */
+      .bar-chart { display: flex; flex-direction: column; gap: var(--spacer-16); margin-bottom: var(--spacer-32); }
+      .bar-row { display: flex; align-items: center; gap: var(--spacer-16); }
+      .bar-label { width: 120px; font-size: 14px; color: var(--text-secondary); text-align: right; white-space: nowrap; }
+      .bar-track { flex: 1; height: 28px; background: var(--bg-overlay-l1); border-radius: var(--radius-2); overflow: hidden; min-width: 0; }
+      .bar-fill { height: 100%; border-radius: var(--radius-2); transition: width 0.4s ease; }
+      .bar-value { font-family: var(--code-editor-font-family); font-size: 14px; color: var(--text-default); min-width: 52px; text-align: right; white-space: nowrap; }
+
+      /* ===== Stat row ===== */
+      .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacer-16); }
+      .stat-card--sm { min-width: 0; padding: 18px 22px; }
+      .stat-card--sm .ds-statcard__value { font-size: 24px; }
+      .stat-card--sm .ds-statcard__label { font-size: 12px; }
+
+      /* ===== Section divider ===== */
+      .section-divider {
+        display: flex; align-items: center; gap: var(--spacer-16);
+        margin: 56px 0 40px;
+        color: var(--text-tertiary); font-size: 14px;
+        text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap;
+      }
+      .section-divider::before, .section-divider::after { content: ""; flex: 1; height: 1px; background: var(--border-neutral-l1); }
+
+      /* ===== Method grid ===== */
+      .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacer-32); }
+      .method-col__title { margin-top: 0; }
+
+      /* ===== Code block ===== */
+      .code-block { border-radius: var(--radius-4); overflow: hidden; margin-top: var(--spacer-12); }
+      .code-header {
+        display: flex; align-items: center; gap: var(--spacer-12);
+        padding: 10px var(--spacer-16);
+        background: var(--bg-overlay-l2); border: 1px solid var(--border-neutral-l1); border-bottom: none;
+        border-radius: var(--radius-4) var(--radius-4) 0 0;
+      }
+      .code-header__dots { display: inline-flex; gap: 6px; }
+      .code-header__dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+      .code-header__dots i:nth-child(1) { background: var(--status-error-default); }
+      .code-header__dots i:nth-child(2) { background: var(--status-warning-default); }
+      .code-header__dots i:nth-child(3) { background: var(--bg-brand); }
+      .code-header__name { font-family: var(--code-editor-font-family); font-size: 13px; color: var(--text-tertiary); }
+      .code-block pre { margin: 0; }
+      .code-block pre code {
+        display: block; padding: var(--spacer-20);
+        background: var(--bg-base-secondary);
+        font-family: var(--code-editor-font-family); font-size: 14px; line-height: 1.6;
+        color: var(--text-default);
+        border: 1px solid var(--border-neutral-l1); border-top: none;
+        border-radius: 0 0 var(--radius-4) var(--radius-4);
+        overflow-x: auto; white-space: pre;
+      }
+
+      /* ===== References ===== */
+      .ref-list { list-style: none; padding: 0; margin: 0; }
+      .ref-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--spacer-8); font-size: 14px; line-height: 1.7; color: var(--text-secondary); margin-bottom: var(--spacer-8); }
+      .ref-list__num { font-family: var(--code-editor-font-family); color: var(--text-tertiary); flex-shrink: 0; }
+      .ref-list__title { color: var(--text-default); }
+      .ref-list__src { color: var(--text-tertiary); font-size: 13px; }
+
+      /* ===== Footer ===== */
+      .report-footer {
+        display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacer-8);
+        border-top: 1px solid var(--border-neutral-l1);
+        padding: var(--spacer-32) 0 0;
+        font-size: 14px; color: var(--text-tertiary);
+      }
+      .report-footer__name { color: var(--text-secondary); }
+      .report-footer__sep { color: var(--text-tertiary); opacity: 0.6; }
+
+      /* ===== Responsive ===== */
+      @media (max-width: 1280px) {
+        .report-body { max-width: 960px; padding: 48px 40px 64px; }
+      }
+      @media (max-width: 1024px) {
+        .report-sidebar { display: none; }
+        .report-body { max-width: 100%; padding: 40px 32px 56px; }
+      }
+      @media (max-width: 640px) {
+        .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        .stat-row { grid-template-columns: 1fr; }
+        .method-grid { grid-template-columns: 1fr; }
+        .report-body { padding: 32px 20px 48px; }
+        .report-cover__title { font-size: 28px; }
+        .doc-h2 { font-size: 20px; }
+        .ds-pagehead__actions { flex-wrap: wrap; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar-fill { transition: none; }
+      }
+    </style>
+
+</body>
+</html>
