@@ -1,0 +1,417 @@
+# SillyNovel 智能体代码索引系统 — 技术方案与任务清单
+
+## 一、系统目标
+
+为 SillyNovel 项目建立一套纯机器可读的代码符号索引系统。智能体在 256K 上下文限制下处理任务时，通过查询索引定位目标符号（函数、类型、IPC 通道），只加载必要的代码片段，而非完整文件。
+
+**核心指标**：
+- 索引文件总大小 < 100KB
+- 单次查询上下文消耗 < 1000 tokens
+- 智能体不再需要加载完整文件来定位代码
+
+---
+
+## 二、系统架构
+
+```
+TypeScript 源码
+    ↓ ts-morph 扫描
+architecture-summary.json     ← 全项目符号表（机器读）
+linkages.config.json          ← 核心链路查询模板（机器读）
+    ↓ 智能体按需查询
+目标代码片段（最小加载单元）
+```
+
+智能体工作流：`接收任务 → 查 linkage → 查符号表 → 加载目标行范围 → 执行任务`
+
+---
+
+## 三、数据结构规范
+
+### 3.1 `architecture-summary.json` — 全项目符号表
+
+**键名规范（极简）**：
+
+| 键 | 全称 | 含义 |
+|----|------|------|
+| `v` | version | 格式版本号 |
+| `ts` | timestamp | 生成时间 |
+| `f` | files | 文件列表 |
+| `fn` | functions | 导出函数 |
+| `p` | parameters | 参数列表 |
+| `r` | return | 返回类型 |
+| `l` | line | 起始行号 |
+| `im` | imports | 导入路径 |
+| `e` | exports | 导出符号名 |
+| `ipc` | ipc channels | IPC 通道名 |
+| `t` | types | 类型定义 |
+| `pr` | properties | 类型属性 |
+
+**完整 JSON 结构**：
+
+```json
+{
+  "v": 1,
+  "ts": "2026-07-13T00:00:00Z",
+  "f": {
+    "src/stores/creation.ts": {
+      "fn": {
+        "buildWeaverInput": {
+          "p": ["cursorContext?:string"],
+          "r": "ContextWeaverInput",
+          "l": 278
+        },
+        "generateContinue": {
+          "p": [],
+          "r": "Promise<void>",
+          "l": 386
+        }
+      },
+      "e": ["useCreationStore"],
+      "im": ["src/stores/writing.ts", "src/stores/character.ts"]
+    },
+    "electron-main/ipc/ai.ts": {
+      "ipc": ["ai:call", "ai:call-stream", "ai:cancel"],
+      "fn": {
+        "handleAiCallStream": {
+          "p": ["event:IpcMainInvokeEvent", "payload:StreamPayload"],
+          "r": "Promise<{taskId:string}>",
+          "l": 45
+        }
+      },
+      "im": ["../services/ContextWeaver", "../services/LLMService"]
+    },
+    "electron-main/services/context-weaver/ContextWeaver.ts": {
+      "fn": {
+        "weaveContext": {
+          "p": ["input:ContextWeaverInput"],
+          "r": "Promise<WeaverOutput>",
+          "l": 28
+        },
+        "isTriggered": {
+          "p": ["entry:WorldbookEntry", "context:string"],
+          "r": "boolean",
+          "l": 210
+        }
+      },
+      "e": ["weaveContext"],
+      "im": ["./system-builders", "./user-message", "./arbitration"]
+    },
+    "electron-main/services/context-weaver/system-builders.ts": {
+      "fn": {
+        "buildCharacterInfo": {
+          "p": ["characters:CharacterCard[]"],
+          "r": "string",
+          "l": 156
+        },
+        "buildL3Block": {
+          "p": ["styleRole:StyleRole"],
+          "r": "string",
+          "l": 320
+        },
+        "buildSliderInstruction": {
+          "p": ["inst:TempCreationInstructions"],
+          "r": "string",
+          "l": 410
+        }
+      },
+      "im": ["../../types", "./slider-instructions"]
+    },
+    "src/stores/writing.ts": {
+      "fn": {
+        "continueWriting": {
+          "p": ["cursorContext?:string"],
+          "r": "Promise<void>",
+          "l": 848
+        },
+        "buildWeaverInput": {
+          "p": [],
+          "r": "ContextWeaverInput",
+          "l": 792
+        }
+      },
+      "e": ["useWritingStore"],
+      "im": ["src/stores/character.ts", "src/stores/worldbook.ts", "src/stores/style.ts"]
+    }
+  },
+  "t": {
+    "CharacterCard": {
+      "f": "electron-main/types/index.ts",
+      "l": 85,
+      "pr": {
+        "id": "string",
+        "name": "string",
+        "corePersona?": "string",
+        "appearanceJson?": "string",
+        "hiddenPersona?": "string",
+        "reactionPattern?": "string",
+        "thoughtFragment?": "string",
+        "realPersona?": "string"
+      }
+    },
+    "ContextWeaverInput": {
+      "f": "electron-main/types/index.ts",
+      "l": 156,
+      "pr": {
+        "projectId": "string",
+        "chapterId": "string",
+        "activeCharacters": "CharacterCard[]",
+        "worldbookEntries": "WorldbookEntry[]",
+        "styleRole?": "StyleRole",
+        "tempCreationInstructions?": "TempCreationInstructions"
+      }
+    },
+    "TempCreationInstructions": {
+      "f": "electron-main/types/index.ts",
+      "l": 200,
+      "pr": {
+        "narrativePace?": "number",
+        "emotionalIntensity?": "number",
+        "infoDensity?": "number",
+        "dialogueRatio?": "number",
+        "cohesionDensity?": "number",
+        "plotTwistIntensity?": "number",
+        "emotionalTone?": "string"
+      }
+    }
+  }
+}
+```
+
+### 3.2 `linkages.config.json` — 核心链路查询模板
+
+**键名规范**：
+
+| 键 | 含义 |
+|----|------|
+| `q` | 查询指令数组 |
+| `s` | 符号名 |
+| `a` | 符号类型：`t`（type）或 `fn`（function） |
+| `w` | 所在文件关键词，用于模糊匹配 `f` 的键名 |
+| `flow` | 数据流方向描述（极简文本） |
+
+**完整 JSON 结构**：
+
+```json
+{
+  "creation-continue": {
+    "q": [
+      {"s": "TempCreationInstructions", "a": "t"},
+      {"s": "buildWeaverInput", "a": "fn", "w": "creation"},
+      {"s": "buildSliderInstruction", "a": "fn", "w": "context-weaver"},
+      {"s": "weaveContext", "a": "fn", "w": "context-weaver"},
+      {"s": "handleAiCallStream", "a": "fn", "w": "ipc/ai"}
+    ],
+    "flow": [
+      "ControlPanel → creationStore → TempCreationInstructions",
+      "writingStore → ContextWeaverInput → ai:call-stream",
+      "weaveContext → buildSliderInstruction → SystemMessage"
+    ]
+  },
+  "character-injection": {
+    "q": [
+      {"s": "CharacterCard", "a": "t"},
+      {"s": "buildWeaverInput", "a": "fn", "w": "writing"},
+      {"s": "buildCharacterInfo", "a": "fn", "w": "system-builders"}
+    ],
+    "flow": [
+      "characterStore → buildWeaverInput → activeCharacters",
+      "weaveContext → buildCharacterInfo → SystemMessage"
+    ]
+  },
+  "worldbook-injection": {
+    "q": [
+      {"s": "WorldbookEntry", "a": "t"},
+      {"s": "isTriggered", "a": "fn", "w": "context-weaver"}
+    ],
+    "flow": [
+      "worldbookStore → weaveContext → isTriggered → SystemMessage/AuthorNote"
+    ]
+  },
+  "style-injection": {
+    "q": [
+      {"s": "StyleCard", "a": "t"},
+      {"s": "buildL3Block", "a": "fn", "w": "system-builders"}
+    ],
+    "flow": [
+      "styleStore → weaveContext → buildL3Block → SystemMessage"
+    ]
+  },
+  "theater": {
+    "q": [
+      {"s": "parseTheaterResponse", "a": "fn", "w": "theater"},
+      {"s": "handleTheaterSend", "a": "fn", "w": "ipc/theater"}
+    ],
+    "flow": [
+      "theaterStore → ai:call → LLM → parseTheaterResponse → ChatMessages"
+    ]
+  },
+  "distill": {
+    "q": [
+      {"s": "DistillResult", "a": "t"},
+      {"s": "isCharacterResult", "a": "fn", "w": "guards"},
+      {"s": "processDistill", "a": "fn", "w": "distill-worker"}
+    ],
+    "flow": [
+      "characterStore → distill:run → Worker → LLM → JSON解析 → DistillResult"
+    ]
+  },
+  "import-export": {
+    "q": [
+      {"s": "handleProjectExport", "a": "fn", "w": "ipc/project"},
+      {"s": "handleProjectImport", "a": "fn", "w": "ipc/project"}
+    ],
+    "flow": [
+      "导出: 查询所有表 → ZIP → .sillynovel",
+      "导入: 解包 → 事务写入 → 恢复"
+    ]
+  },
+  "crash-recovery": {
+    "q": [
+      {"s": "startSnapshot", "a": "fn", "w": "writing"},
+      {"s": "checkCrashRecovery", "a": "fn", "w": "main"}
+    ],
+    "flow": [
+      "5秒快照 → localStorage → 崩溃检测 → 恢复弹窗 → 正常退出清除"
+    ]
+  }
+}
+```
+
+---
+
+## 四、生成脚本规范
+
+### 4.1 `scripts/generate-arch-summary.ts`
+
+**功能**：扫描 `src/` 和 `electron-main/` 下所有 `.ts` 文件，生成 `architecture-summary.json`。
+
+**依赖**：`ts-morph`（`npm i -D ts-morph`）
+
+**扫描规则**：
+
+1. 遍历 `tsconfig.json` 包含的所有源文件
+2. 对每个文件提取：
+   - **导出函数**：`getName()`, `getParameters()`, `getReturnType()`, `getStartLineNumber()`
+   - **导出接口**：`getName()`, `getProperties()`, `getStartLineNumber()`
+   - **导出变量/常量**：`getVariableDeclarations()` 中 `isExported()` 的
+   - **import 路径**：`getImportDeclarations()` 的 `getModuleSpecifierValue()`
+   - **IPC 注册**：正则匹配 `ipcMain\.handle\(['"]([^'"]+)['"]`
+   - **IPC 暴露**：正则匹配 `exposeInMainWorld\(['"]([^'"]+)['"]`
+   - **Store 定义**：正则匹配 `defineStore\(['"]([^'"]+)['"]`
+3. 只包含有实际内容的文件（无函数/类型/IPC 的文件可省略）
+4. 输出路径：项目根目录 `architecture-summary.json`
+
+**关键约束**：
+- 所有键名使用 3 字符以内的缩写（如上述规范）
+- 不生成任何描述性文本、注释、推测
+- 类型定义去重（同名接口只保留一处）
+- 文件总大小控制在 100KB 以内
+
+### 4.2 `linkages.config.json`
+
+**功能**：定义核心链路的查询模板，由开发者手动维护。
+
+**初始内容**：8 条核心链路（创作续写、角色卡注入、世界书注入、风格注入、交互剧场、蒸馏提取、导入导出、崩溃恢复），具体内容见上文。
+
+**维护规则**：
+- 新增核心功能时，开发者在此文件新增一条链路配置
+- `q` 数组列出该链路涉及的所有关键符号
+- `flow` 数组提供极简的数据流方向描述
+
+### 4.3 `package.json` 脚本
+
+```json
+{
+  "scripts": {
+    "update-index": "npx ts-node scripts/generate-arch-summary.ts",
+    "postupdate-index": "echo 'Index updated: architecture-summary.json'"
+  },
+  "devDependencies": {
+    "ts-morph": "^latest"
+  }
+}
+```
+
+---
+
+## 五、CI 自动更新（可选）
+
+```yaml
+# .github/workflows/update-indexes.yml
+name: Update Code Index
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'electron-main/**'
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: npm ci
+      - run: npm run update-index
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "bot@users.noreply.github.com"
+          git add architecture-summary.json
+          git diff --staged --quiet || (git commit -m "chore: update code index" && git push)
+```
+
+---
+
+## 六、智能体使用规范
+
+**查询流程（每次处理任务时）**：
+
+1. **匹配链路**：根据任务描述（如“修复续写 bug”），在 `linkages.config.json` 中匹配相关链路 ID
+2. **提取查询指令**：读取该链路的 `q` 数组
+3. **符号表查询**：对每条查询指令，在 `architecture-summary.json` 中定位：
+   - `a=t` → 查询 `t[符号名]` → 获取类型定义位置和字段
+   - `a=fn` → 遍历 `f`，找到键名包含 `w` 且 `fn[符号名]` 存在的文件 → 获取函数位置和签名
+4. **加载代码片段**：根据查询结果中的 `l`（行号），只加载目标函数/类型的代码（通常 10-50 行）
+5. **执行任务**：在最小代码上下文中完成修复
+
+**上下文预算模型**：
+- linkages 单条目：~200 tokens
+- 符号表查询结果：~200 tokens
+- 目标代码片段：~500 tokens
+- **单次任务总计**：< 1000 tokens
+
+**对比传统方式**：
+- 加载完整 creation.ts（800行）：~6000 tokens
+- 加载完整 writing.ts（1400行）：~10000 tokens
+- 加载完整 ContextWeaver（1500行）：~12000 tokens
+- **传统总计**：~28000 tokens（超出 256K 时多任务累积效应显著）
+
+---
+
+## 七、任务清单
+
+按顺序执行以下任务，每完成一项确认后再进行下一项。
+
+| # | 任务 | 产出 | 验证方式 |
+|---|------|------|---------|
+| 1 | 安装 `ts-morph` 依赖 | `package.json` 更新 | `npm ls ts-morph` |
+| 2 | 创建 `scripts/generate-arch-summary.ts` | 扫描脚本 | 脚本语法无错误 |
+| 3 | 运行脚本，生成初始 `architecture-summary.json` | 符号表 JSON | 文件存在且 < 100KB |
+| 4 | 验证 JSON：检查是否包含 `f`、`t` 根键，至少 20 个文件条目和 10 个类型定义 | 验证通过 | 手动检查 JSON 结构 |
+| 5 | 创建 `linkages.config.json` | 链路配置 | 包含 8 条链路定义 |
+| 6 | 在 `package.json` 添加 `update-index` 脚本 | 脚本配置 | `npm run update-index` 可执行 |
+| 7 | 用一条测试任务验证索引可用性：查询 `buildSliderInstruction` 的位置 | 返回 `system-builders.ts` 路径和行号 | 行号与实际代码一致 |
+| 8 | （可选）创建 CI workflow | `.github/workflows/update-indexes.yml` | CI 通过 |
+
+---
+
+**执行约束**：
+- 所有 JSON 键名使用 3 字符以内缩写
+- 不生成任何 Markdown 文档
+- 不添加任何描述性文字到 JSON 中
+- `architecture-summary.json` 控制在 100KB 以内
+- 每个任务完成后确认再进行下一步

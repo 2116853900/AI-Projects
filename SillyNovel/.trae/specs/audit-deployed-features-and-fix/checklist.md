@@ -1,0 +1,19 @@
+- [x] ContextWeaver buildAuthorFingerprintSection 空字段处理正确，无"是：。"空内容
+- [x] ContextWeaver buildStructuralStyleSection 空字段处理正确
+- [x] ContextWeaver 三层注入顺序正确（思想→结构→技术）
+- [x] styleCardToRow JSON 序列化正确，NULL 处理正确
+- [x] styleRowToCard JSON 反序列化正确，NULL→undefined
+- [x] StyleAnalyzer 三层解析兼容旧格式，字段校验完整
+- [x] StructuralStyleEditor 双向绑定正确，防抖保存生效
+- [x] AuthorFingerprintEditor 双向绑定正确，主题词数组转换正确
+- [x] formatDocument 竞态保护生效，AI 调用参数正确
+- [x] exportProject/importProject 数据完整，冲突解决正确
+- [x] App.vue 关闭确认自动保存、对话框交互、键盘支持正确
+- [x] DeepAnalysisPanel 预估计算、暂停/取消、成果卡片正确
+- [x] FontSettingsPopover CSS 变量、持久化、实时应用正确
+- [x] continueWriting 角色/世界书注入、深拷贝、竞态保护正确
+- [x] ContinueContextPopover 数据加载、选择器交互正确
+- [x] EditorPane 风格实验室集成正确，handleContinue 适配正确
+- [x] UI 界面布局合理，设计令牌一致，响应式正常
+- [x] npm run build 零错误
+- [x] npm run repack 打包验证通过

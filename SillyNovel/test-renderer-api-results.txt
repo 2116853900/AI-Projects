@@ -1,0 +1,9 @@
+=== Renderer API Verification ===
+[PASS] window.silly exists: object
+[PASS] window.silly.settings exists: object
+[PASS] window.silly.settings.get exists: function
+[PASS] window.silly.settings.get(apiConfig): OK: {"endpoint":"https://api.deepseek.com/v1","model":"deepseek-chat","apiKey":"","maxConcurrency":3,"timeout":30000}
+[PASS] window.silly.app.getVersion(): OK: "31.7.7"
+[PASS] typeof require (should be undefined): undefined
+[PASS] typeof process (should be undefined): undefined
+=== Done ===

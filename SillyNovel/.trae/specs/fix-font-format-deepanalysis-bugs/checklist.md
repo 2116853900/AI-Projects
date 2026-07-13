@@ -1,0 +1,13 @@
+- [x] 字号滑块旁有数字输入框，范围 10-48px，输入值与滑块联动
+- [x] NaiveUI 组件（NSlider/NSelect/NRadio）跟随 Carmine Red 主色调，无蓝色/绿色回退
+- [x] 排版预览面板（FormatPreviewPanel.vue）已删除，无残留引用
+- [x] 排版前文本超过 6000 字时拒绝执行并提示用户分段排版
+- [x] 排版 LLM 调用使用 maxTokens=8192
+- [x] 排版结果长度 < 原文 × 0.7 时弹窗警告截断风险
+- [x] 排版成功后直接应用结果，提示"可按 Ctrl+Z 撤销"
+- [x] previousContent 保留用于撤销
+- [x] executeDistill 中 maxTokens 按 mode 动态设置（character/worldbuilding=16384, style=8192）
+- [x] character/worldbuilding 解析有段间回退机制
+- [x] 深度分析 'all' 模式部分失败时显式提示哪些模式失败，不显示"深度分析完成"
+- [x] vue-tsc --noEmit 零错误
+- [x] repack.mjs 打包成功并启动验证

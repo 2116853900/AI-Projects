@@ -1,0 +1,21 @@
+# Checklist
+
+- [x] continueWriting 在不传参数时不抛异常,回退到 editorContent.value
+- [x] EditorSurface.vue 的 .editor-surface 背景为纯 var(--bg-base-default),无 linear-gradient
+- [x] FloatingToolbar.vue 默认位置在左上角(top:8px, left:8px)
+- [x] FloatingToolbar.vue 拖拽松手后靠近左边缘(≤12px)时添加 docked-left class
+- [x] FloatingToolbar.vue 拖拽松手后靠近右边缘(≤12px)时添加 docked-right class
+- [x] AppRail.vue 的 5 个主项 title 统一为:写作编辑器/角色工坊/世界书房/风格实验室/交互剧场
+- [x] AppRail.vue 的 5 个主项都有 rail-item-label 标签注解(写作/角色/世界书/风格/剧场)
+- [x] AppRail.vue 的设置项无 label 标签
+- [x] CharacterCard.vue 的 .character-card:hover 有 translateY(-2px) 和 box-shadow
+- [x] CharacterCard.vue 的 .card-hover-actions 有 transform 过渡(0.25s ease)
+- [x] CharacterCard.vue 的 .card-action-btn:hover 有 scale(1.1)
+- [x] src/ 目录下 Vue 组件无硬编码 rgba(0,0,0,*) 颜色(tokens.css 除外)
+- [x] src/ 目录下 Vue 组件无 rgba(255,255,255,0.01) 颜色
+- [x] 角色专属色 rgba(191,165,255,0.15) 和 rgba(124,184,255,0.15) 保留未替换
+- [x] TensionChart.vue 无硬编码颜色(或已替换为 CSS 变量)
+- [x] vue-tsc --noEmit 通过,零错误
+- [x] vite build 构建成功
+- [x] npm run repack 打包成功
+- [x] 未修改任何排版布局、框大小、范围边界
