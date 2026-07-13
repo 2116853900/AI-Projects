@@ -54,7 +54,7 @@
     "appId": "com.sillynovel.app",
     "productName": "SillyNovel",
     "directories": {
-      "output": "release2",
+      "output": "release3",
       "buildResources": "build-resources"
     },
     "files": [
