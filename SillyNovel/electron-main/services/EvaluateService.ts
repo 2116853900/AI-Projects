@@ -16,6 +16,7 @@
 
 import * as fs from 'fs'
 import * as path from 'path'
+import { fileURLToPath } from 'node:url'
 import { logger } from './Logger'
 import type { CharacterCard, WorldbookEntry, StyleDistillResult, StyleFingerprint, StructuralStyle, AuthorFingerprint, NarrativeConstraint } from '../types'
 
@@ -369,9 +370,17 @@ export interface EvalResult {
 
 // 加载黄金标准 JSON
 function loadGoldenStandard(): { characters: CharacterCard[]; worldbook: WorldbookEntry[]; style: StyleDistillResult } | null {
-  const goldenPath = path.join(__dirname, '..', '..', 'UI', 'mirror_golden_standard.json')
-  if (!fs.existsSync(goldenPath)) {
-    logger.warn('EvaluateService', `黄金标准文件不存在: ${goldenPath}`)
+  // ESM/打包兼容: 生产构建后代码在 dist-electron/main.js，UI 资源不在相对路径内
+  // 多候选: 源码树、打包后资源、cwd
+  const currentDir = path.dirname(fileURLToPath(import.meta.url))
+  const candidates = [
+    path.join(currentDir, '..', '..', 'UI', 'mirror_golden_standard.json'),
+    path.join(currentDir, '..', 'UI', 'mirror_golden_standard.json'),
+    path.join(process.cwd(), 'UI', 'mirror_golden_standard.json'),
+  ]
+  const goldenPath = candidates.find((p) => fs.existsSync(p))
+  if (!goldenPath) {
+    logger.warn('EvaluateService', `黄金标准文件不存在, 已尝试: ${candidates.join(' | ')}`)
     return null
   }
   try {

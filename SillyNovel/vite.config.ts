@@ -54,7 +54,14 @@ export default defineConfig({
           build: {
             outDir: 'dist-electron',
             rollupOptions: {
-              external: ['better-sqlite3', 'electron-store'],
+              // piscina 必须 external:它内部用 CJS __dirname 定位 dist/worker.js,
+              // 打进 ESM main.js 会在启动时 ReferenceError: __dirname is not defined
+              external: [
+                'better-sqlite3',
+                'electron-store',
+                'piscina',
+                '@napi-rs/nice',
+              ],
             },
           },
         },
@@ -73,7 +80,12 @@ export default defineConfig({
           build: {
             outDir: 'dist-electron',
             rollupOptions: {
-              external: ['better-sqlite3', 'electron-store'],
+              external: [
+                'better-sqlite3',
+                'electron-store',
+                'piscina',
+                '@napi-rs/nice',
+              ],
             },
           },
         },

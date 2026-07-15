@@ -16,6 +16,7 @@ import Piscina from 'piscina'
 import { MessageChannel, type MessagePort } from 'worker_threads'
 import { fileURLToPath } from 'node:url'
 import * as path from 'node:path'
+import * as fs from 'node:fs'
 import { logger } from '../services/Logger'
 import { getLLMService } from '../services/LLMService'
 import type { ApiConfig } from '../services/ConfigStore'
@@ -69,16 +70,23 @@ export class AgentWorkerPool {
   /**
    * 获取 Worker 文件路径
    *
-   * pool.ts 编译后在 dist-electron/agents/pool.js
-   * workers 编译后在 dist-electron/workers/
-   * 项目使用 asar: false，开发和生产环境路径一致
+   * 生产构建:vite 把 agents 打进 dist-electron/main.js，workers 在 dist-electron/workers/
+   * 开发/未打包:可能在 dist-electron/agents/pool.js 或 electron-main/agents/pool.ts
+   * 项目使用 asar: false，多候选路径兼容两种布局
    */
   private getWorkerPath(agentType: AgentType): string {
     // distill 类型的 Worker 文件是 distill-worker-entry.js（非 distill-worker.js）
     const filename = agentType === 'distill' ? 'distill-worker-entry.js' : `${agentType}-worker.js`
-    const __filename = fileURLToPath(import.meta.url)
-    const __dirname = path.dirname(__filename)
-    return path.join(__dirname, '..', 'workers', filename)
+    const currentDir = path.dirname(fileURLToPath(import.meta.url))
+    const candidates = [
+      // main.js 与 workers/ 同级（生产打包）
+      path.join(currentDir, 'workers', filename),
+      // agents/pool.js 相对 workers/（若按目录输出）
+      path.join(currentDir, '..', 'workers', filename),
+      // 当前目录即 workers/
+      path.join(currentDir, filename),
+    ]
+    return candidates.find((p) => fs.existsSync(p)) || candidates[0]
   }
 
   /**
